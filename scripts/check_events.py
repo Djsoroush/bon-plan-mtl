@@ -1,0 +1,93 @@
+"""Checks events.json before it is saved, so a bad edit can't break the site.
+
+Run: python3 scripts/check_events.py   (prints problems; exit code 1 if any)
+"""
+import datetime as dt
+import json
+import sys
+
+CATS = {"free", "shows", "music", "nights"}
+TAGS = {"free", "best", "promo", "value", "popular", "unique", "selling", "onenight", None}
+BAD_URL_ENDINGS = ("/programming", "/programmation", "/free-activities", "/activites-gratuites", "/en", "/fr", "/en/", "/fr/")
+errors = []
+
+
+def err(where, msg):
+    errors.append(f"{where}: {msg}")
+
+
+def date(where, value, field):
+    try:
+        return dt.date.fromisoformat(value)
+    except (TypeError, ValueError):
+        err(where, f"{field} must be YYYY-MM-DD, got {value!r}")
+
+
+def pair(where, obj, field):
+    v = obj.get(field)
+    if not (isinstance(v, dict) and isinstance(v.get("en"), str) and isinstance(v.get("fr"), str) and v["en"] and v["fr"]):
+        err(where, f"{field} needs non-empty 'en' and 'fr' text")
+
+
+try:
+    data = json.load(open("events.json", encoding="utf-8"))
+except Exception as e:  # noqa: BLE001
+    sys.exit(f"events.json is not valid JSON: {e}")
+
+for key in ("updated", "events", "codes", "sales"):
+    if key not in data:
+        err("events.json", f"missing top-level '{key}'")
+date("events.json", data.get("updated"), "updated")
+
+seen = set()
+for i, e in enumerate(data.get("events", [])):
+    w = f"event {i} ({e.get('id', '?')})"
+    if not e.get("id"):
+        err(w, "missing id")
+    elif e["id"] in seen:
+        err(w, "duplicate id")
+    seen.add(e.get("id"))
+    if e.get("category") not in CATS:
+        err(w, f"category must be one of {sorted(CATS)}")
+    if e.get("tag") not in TAGS:
+        err(w, f"unknown tag {e.get('tag')!r}")
+    for f in ("title", "desc", "when", "price"):
+        pair(w, e, f)
+    if not isinstance(e.get("where"), str) or not e["where"]:
+        err(w, "missing where")
+    s, en = date(w, e.get("start"), "start"), date(w, e.get("end"), "end")
+    if s and en and en < s:
+        err(w, "end is before start")
+    date(w, e.get("added"), "added")
+    r = e.get("recurring")
+    if r not in (None, "any") and not (isinstance(r, str) and r.startswith("weekly:") and r[7:].isdigit() and 0 <= int(r[7:]) <= 6):
+        err(w, "recurring must be null, 'any' or 'weekly:0'…'weekly:6'")
+    if e.get("lang") not in (None, "fr"):
+        err(w, "lang must be null or 'fr'")
+    m = e.get("min")
+    if m is not None and not isinstance(m, (int, float)):
+        err(w, "min must be a number or null")
+    url = e.get("url", "")
+    if not isinstance(url, str) or not url.startswith("https://"):
+        err(w, "url must start with https://")
+    elif e.get("source") != "ticketmaster" and url.rstrip("/").endswith(tuple(x.rstrip("/") for x in BAD_URL_ENDINGS)):
+        err(w, f"url looks like a general listing page, not the event's own page: {url}")
+
+for i, c in enumerate(data.get("codes", [])):
+    w = f"code {i} ({c.get('org', '?')})"
+    if not c.get("org"):
+        err(w, "missing org")
+    pair(w, c, "offer")
+    pair(w, c, "note")
+    if c.get("ends") is not None:
+        date(w, c["ends"], "ends")
+
+for i, s in enumerate(data.get("sales", [])):
+    for f in ("when", "name", "note"):
+        pair(f"sale {i}", s, f)
+
+if errors:
+    print("Problems found:")
+    print("\n".join(" - " + x for x in errors))
+    sys.exit(1)
+print(f"OK: {len(data['events'])} events, {len(data['codes'])} codes, {len(data['sales'])} sale-calendar items.")

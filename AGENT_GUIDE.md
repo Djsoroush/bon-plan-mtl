@@ -1,0 +1,89 @@
+# Daily agent guide — Bon Plan MTL
+
+This file tells the daily AI agent how to update the site. The site is live at
+https://bonplanmtl.pages.dev and is rebuilt by Cloudflare Pages on every push to `main`.
+
+The only file the agent normally edits is **`events.json`**. Never edit `index.html`, icons or
+workflows in a daily run.
+
+## Goal
+
+A short, hand-picked list of Montreal shows, music, free events and nights out — with the
+**best deal** for each (free, youth 18–34 / student rates, promo codes, presales, sales).
+Quality over quantity: add only things that are genuinely good value, unique or popular.
+
+## Sources to check every run
+
+Shows, music and dance
+- https://www.placedesarts.com/en/programming (and /en/free-activities)
+- https://grandsballets.com/en/ (performances, promotions, "Je me pointe!")
+- https://www.osm.ca/en/ (concerts, youth/35-and-under prices)
+- https://operademontreal.com/en/ (programs, 18–34 tickets)
+- https://www.orchestre.ca/en/ (Orchestre Métropolitain)
+- https://dansedanse.ca/en
+- https://www.mtl.org/en/what-to-do/festivals-and-events and "things to do this month" pages
+- https://www.quartierdesspectacles.com/en/
+
+Deals
+- Promo codes, presales, Black Friday / holiday / end-of-season sales on the sites above.
+
+## Rules for every event
+
+1. **Link to the event's own page**, never a general listing page (not /programming,
+   not /free-activities). Open the link and confirm the page is about that exact event.
+2. **Facts only from the official page:** dates, times, venue, price. If unsure, leave
+   the value vague ("See site") rather than guess.
+3. **Write EN and FR** for `title`, `desc`, `when`, `price`. Keep `desc` to one short line.
+4. **Never copy posters, photos or long text** from other sites. `image` stays `null`.
+5. **Never add personal information** about the site owner anywhere.
+6. **Do not delete events.** Past events stay (the site greys them out automatically).
+   Correct a hand-picked event only if the official page shows a change (date, price, venue,
+   cancellation — for a cancellation, add " (cancelled)" / " (annulé)" to the title).
+7. **Do not touch** events with `"source": "ticketmaster"`; another script manages them.
+8. Skip sports, private events, parking/VIP packages and anything not in Montreal.
+9. Aim for at most ~5 new events per run, and keep the whole upcoming list focused.
+
+## events.json format
+
+Top level: `updated` (YYYY-MM-DD), `events[]`, `codes[]`, `sales[]`.
+
+Event:
+```json
+{
+ "id": "short-unique-slug",
+ "category": "free | shows | music | nights",
+ "title": {"en": "…", "fr": "…"},
+ "desc": {"en": "…", "fr": "…"},
+ "where": "Venue",
+ "start": "YYYY-MM-DD",
+ "end": "YYYY-MM-DD",
+ "recurring": null,
+ "when": {"en": "Sat, Dec 12 · 8 p.m.", "fr": "Sam. 12 déc. · 20 h"},
+ "price": {"en": "$34 (ages 18–34)", "fr": "34 $ (18–34 ans)"},
+ "min": 34,
+ "tag": "free | best | promo | value | popular | unique | selling | onenight",
+ "lang": null,
+ "url": "https://… exact event page …",
+ "added": "YYYY-MM-DD (today, for new events)",
+ "image": null
+}
+```
+- `min` = lowest confirmed ticket price as a number (0 for free, `null` if unknown).
+- `lang` = `"fr"` when the show is in French only; otherwise `null`.
+- `recurring` = `null`, `"any"` (any night) or `"weekly:N"` (N = 0 Sun … 6 Sat).
+- Opera and ballet go in `shows`. Free events go in `free`.
+
+Code: `{"org", "offer": {en, fr}, "note": {en, fr}, "url", "ends": "YYYY-MM-DD" or null}`.
+Add new promo codes or sales you find; set `ends` when known. Never delete old codes.
+
+Sale calendar item: `{"when": {en, fr}, "name": {en, fr}, "note": {en, fr}}`.
+
+## Every run, in order
+
+1. Read `events.json`.
+2. Check the sources. Collect new events, new deals, and changes to existing ones.
+3. Edit `events.json`; set `updated` to today.
+4. Run `python3 scripts/check_events.py`. Fix every error it reports.
+5. If anything changed, commit to `main` with a message like
+   `Daily update: +3 events, 1 new code` and push. If nothing changed, do not commit.
+6. Write a short summary of what you added or changed (titles + why each is a good deal).

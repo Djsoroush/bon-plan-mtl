@@ -1,0 +1,781 @@
+{
+ "updated": "2026-12-05",
+ "events": [
+  {
+   "id": "choralies",
+   "category": "free",
+   "title": {
+    "en": "Les Choralies",
+    "fr": "Les Choralies"
+   },
+   "desc": {
+    "en": "Choirs in a historic chapel, with hot chocolate outside",
+    "fr": "Des chorales dans une chapelle historique, chocolat chaud à l’extérieur"
+   },
+   "where": "Chapelle Notre-Dame-de-Bon-Secours",
+   "start": "2026-12-05",
+   "end": "2026-12-20",
+   "recurring": null,
+   "when": {
+    "en": "Sat & Sun · 1:30 and 3 p.m.",
+    "fr": "Sam. et dim. · 13 h 30 et 15 h"
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/les-choralies-montreal",
+   "added": "2026-12-05",
+   "image": null,
+   "min": 0
+  },
+  {
+   "id": "xmas-market",
+   "category": "free",
+   "title": {
+    "en": "Great Christmas Market",
+    "fr": "Grand Marché de Noël"
+   },
+   "desc": {
+    "en": "Chalets, crafts and hot drinks next to Place des Arts",
+    "fr": "Chalets, artisans et boissons chaudes près de la Place des Arts"
+   },
+   "where": "Quartier des Spectacles",
+   "start": "2026-11-13",
+   "end": "2027-01-03",
+   "recurring": null,
+   "when": {
+    "en": "Every day until Jan 3",
+    "fr": "Tous les jours jusqu’au 3 janv."
+   },
+   "price": {
+    "en": "Free entry",
+    "fr": "Entrée libre"
+   },
+   "tag": "free",
+   "lang": null,
+   "url": "https://mtl.org/en/what-to-do/festivals-and-events/great-christmas-market",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 0
+  },
+  {
+   "id": "xmas-village",
+   "category": "free",
+   "title": {
+    "en": "Christmas Village at Atwater Market",
+    "fr": "Village de Noël du marché Atwater"
+   },
+   "desc": {
+    "en": "Free holiday activities and a market by the canal",
+    "fr": "Activités des Fêtes gratuites et marché près du canal"
+   },
+   "where": "Atwater Market",
+   "start": "2026-11-26",
+   "end": "2026-12-24",
+   "recurring": null,
+   "when": {
+    "en": "Weekends · until Dec 24",
+    "fr": "Les fins de semaine · jusqu’au 24 déc."
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.quebecvacances.com/en/events/village-de-noel-de-montreal",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 0
+  },
+  {
+   "id": "mossbed",
+   "category": "free",
+   "title": {
+    "en": "Mossbed",
+    "fr": "Mossbed"
+   },
+   "desc": {
+    "en": "An immersive sound-art installation",
+    "fr": "Une installation sonore immersive"
+   },
+   "where": "Place des Arts",
+   "start": "2026-10-16",
+   "end": "2027-02-21",
+   "recurring": null,
+   "when": {
+    "en": "Until Feb 21",
+    "fr": "Jusqu’au 21 févr."
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/mossbed",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 0
+  },
+  {
+   "id": "diese-onze",
+   "category": "nights",
+   "title": {
+    "en": "Live jazz at Dièse Onze",
+    "fr": "Jazz live au Dièse Onze"
+   },
+   "desc": {
+    "en": "An intimate basement jazz club on Saint-Denis",
+    "fr": "Un club de jazz intime en sous-sol, rue Saint-Denis"
+   },
+   "where": "Dièse Onze",
+   "start": "2026-01-01",
+   "end": "2027-12-31",
+   "recurring": "any",
+   "when": {
+    "en": "Most nights · closed Wed",
+    "fr": "Presque tous les soirs · fermé le mer."
+   },
+   "price": {
+    "en": "Low cover",
+    "fr": "Petit prix d’entrée"
+   },
+   "tag": "value",
+   "lang": null,
+   "url": "https://www.google.com/maps/search/?api=1&query=Diese+Onze+Montreal",
+   "added": "2026-12-01",
+   "image": null,
+   "min": null
+  },
+  {
+   "id": "trivia",
+   "category": "nights",
+   "title": {
+    "en": "Bilingual trivia night",
+    "fr": "Soirée quiz bilingue"
+   },
+   "desc": {
+    "en": "Free trivia in English and French, solo or as a team",
+    "fr": "Quiz gratuit en anglais et en français, seul ou en équipe"
+   },
+   "where": "Bar de Courcelle",
+   "start": "2026-01-01",
+   "end": "2027-12-31",
+   "recurring": "weekly:1",
+   "when": {
+    "en": "Mondays",
+    "fr": "Les lundis"
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "tag": "free",
+   "lang": null,
+   "url": "https://ma.to/venue/bardecourcelle",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 0
+  },
+  {
+   "id": "nutcracker",
+   "category": "shows",
+   "title": {
+    "en": "The Nutcracker",
+    "fr": "Casse-Noisette"
+   },
+   "desc": {
+    "en": "Les Grands Ballets’ holiday classic with a live orchestra",
+    "fr": "Le classique des Fêtes des Grands Ballets, avec orchestre"
+   },
+   "where": "Place des Arts",
+   "start": "2026-12-05",
+   "end": "2026-12-30",
+   "recurring": null,
+   "when": {
+    "en": "Until Dec 30 · matinees cost less",
+    "fr": "Jusqu’au 30 déc. · matinées moins chères"
+   },
+   "price": {
+    "en": "From $79",
+    "fr": "Dès 79 $"
+   },
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/nutcracker-grands-ballets",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 79
+  },
+  {
+   "id": "messiah",
+   "category": "music",
+   "title": {
+    "en": "Handel’s Messiah",
+    "fr": "Le Messie de Haendel"
+   },
+   "desc": {
+    "en": "Ensemble Caprice’s holiday tradition: Handel’s famous oratorio",
+    "fr": "La tradition des Fêtes de l’Ensemble Caprice : le célèbre oratorio de Haendel"
+   },
+   "where": "Maison symphonique",
+   "start": "2026-12-11",
+   "end": "2026-12-11",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Dec 11 · 7:30 p.m.",
+    "fr": "Ven. 11 déc. · 19 h 30"
+   },
+   "price": {
+    "en": "$39.95–125 · student rate",
+    "fr": "39,95–125 $ · tarif étudiant"
+   },
+   "tag": "value",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/handels-messiah",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 39.95
+  },
+  {
+   "id": "wainwright",
+   "category": "music",
+   "title": {
+    "en": "Martha & Rufus Wainwright",
+    "fr": "Martha & Rufus Wainwright"
+   },
+   "desc": {
+    "en": "Winter Harmonies with guests, a benefit for Centennial Academy",
+    "fr": "Winter Harmonies avec invités, au profit de l’Académie Centennial"
+   },
+   "where": "Monument-National (Ludger-Duvernay)",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Dec 13 · 6 p.m.",
+    "fr": "Dim. 13 déc. · 18 h"
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://themontrealeronline.com/2026/11/martha-and-rufus-wainwright-holiday-concert/",
+   "added": "2026-12-01",
+   "image": null,
+   "min": null
+  },
+  {
+   "id": "chouinard",
+   "category": "shows",
+   "title": {
+    "en": "Marie Chouinard: Mouvements",
+    "fr": "Marie Chouinard : Mouvements"
+   },
+   "desc": {
+    "en": "Contemporary dance from Henri Michaux’s ink drawings",
+    "fr": "Danse contemporaine inspirée des dessins d’Henri Michaux"
+   },
+   "where": "Monument-National",
+   "start": "2026-12-16",
+   "end": "2026-12-19",
+   "recurring": null,
+   "when": {
+    "en": "Dec 16–19 · artist talk Dec 16 & 18",
+    "fr": "16 au 19 déc. · rencontre les 16 et 18"
+   },
+   "price": {
+    "en": "$75–89",
+    "fr": "75–89 $"
+   },
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/marie-chouinard-henri-michaux",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 75
+  },
+  {
+   "id": "om-holiday",
+   "category": "music",
+   "title": {
+    "en": "Holiday Melodies · Orchestre Métropolitain",
+    "fr": "Des airs de fêtes · Orchestre Métropolitain"
+   },
+   "desc": {
+    "en": "Yannick Nézet-Séguin’s big festive concert",
+    "fr": "Le grand concert festif de Yannick Nézet-Séguin"
+   },
+   "where": "Maison symphonique",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "recurring": null,
+   "when": {
+    "en": "Sat Dec 19 · 7:30 p.m. · Sun Dec 20 · 11 a.m. & 3 p.m.",
+    "fr": "Sam. 19 déc. · 19 h 30 · dim. 20 déc. · 11 h et 15 h"
+   },
+   "price": {
+    "en": "$79.81–155.40 · youth & student rates",
+    "fr": "79,81–155,40 $ · tarifs jeunes et étudiants"
+   },
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/holiday-melodies",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 79.81
+  },
+  {
+   "id": "petit-prince",
+   "category": "shows",
+   "title": {
+    "en": "Le Petit Prince",
+    "fr": "Le Petit Prince"
+   },
+   "desc": {
+    "en": "The classic story on stage, in French",
+    "fr": "Le classique sur scène, en français"
+   },
+   "where": "Monument-National",
+   "start": "2026-12-27",
+   "end": "2026-12-28",
+   "recurring": null,
+   "when": {
+    "en": "Dec 27–28",
+    "fr": "27 et 28 déc."
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "tag": "unique",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/le-petit-prince-antoine-de-saint-exupery",
+   "added": "2026-12-01",
+   "image": null,
+   "min": null
+  },
+  {
+   "id": "lotr",
+   "category": "music",
+   "title": {
+    "en": "Lord of the Rings in Concert",
+    "fr": "Le Seigneur des anneaux en concert"
+   },
+   "desc": {
+    "en": "The Return of the King with a live orchestra",
+    "fr": "Le Retour du roi avec orchestre sur scène"
+   },
+   "where": "Place des Arts",
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "recurring": null,
+   "when": {
+    "en": "Jan 8–10",
+    "fr": "8 au 10 janv."
+   },
+   "price": {
+    "en": "Limited seats",
+    "fr": "Places limitées"
+   },
+   "tag": "selling",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/lord-rings-return-king-concert",
+   "added": "2026-12-01",
+   "image": null,
+   "min": null
+  },
+  {
+   "id": "lumino",
+   "category": "free",
+   "title": {
+    "en": "Lumino",
+    "fr": "Lumino"
+   },
+   "desc": {
+    "en": "Free outdoor light installations for winter evenings",
+    "fr": "Installations lumineuses gratuites pour les soirées d’hiver"
+   },
+   "where": "Place des Arts esplanade",
+   "start": "2027-01-21",
+   "end": "2027-03-07",
+   "recurring": null,
+   "when": {
+    "en": "Jan 21 – Mar 7",
+    "fr": "21 janv. au 7 mars"
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.bonjourquebec.com/en-us/listing/events/lumino/0s4d",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 0
+  },
+  {
+   "id": "rosenkavalier",
+   "category": "shows",
+   "title": {
+    "en": "Der Rosenkavalier",
+    "fr": "Der Rosenkavalier"
+   },
+   "desc": {
+    "en": "Richard Strauss’s opera by Opéra de Montréal",
+    "fr": "L’opéra de Richard Strauss par l’Opéra de Montréal"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-28",
+   "end": "2027-01-31",
+   "recurring": null,
+   "when": {
+    "en": "Thu Jan 28 · 7 p.m. · Sun Jan 31 · 2 p.m.",
+    "fr": "Jeu. 28 janv. · 19 h · dim. 31 janv. · 14 h"
+   },
+   "price": {
+    "en": "$34 (ages 18–34) · regular $92–265",
+    "fr": "34 $ (18–34 ans) · régulier 92–265 $"
+   },
+   "tag": "best",
+   "lang": null,
+   "url": "https://operademontreal.com/en/programs/der-rosenkavalier",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 34
+  },
+  {
+   "id": "pellerin",
+   "category": "shows",
+   "title": {
+    "en": "Fred Pellerin: Au nom du père",
+    "fr": "Fred Pellerin : Au nom du père"
+   },
+   "desc": {
+    "en": "Quebec’s beloved storyteller, all in French",
+    "fr": "Le conteur québécois adoré, entièrement en français"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-02-12",
+   "end": "2027-05-07",
+   "recurring": null,
+   "when": {
+    "en": "Feb 12 – May 7 · 6 shows",
+    "fr": "12 févr. au 7 mai · 6 représentations"
+   },
+   "price": {
+    "en": "$73.74–85.23",
+    "fr": "73,74–85,23 $"
+   },
+   "tag": "unique",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/fred-pellerin",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 73.74
+  },
+  {
+   "id": "cinderella",
+   "category": "shows",
+   "title": {
+    "en": "Cinderella",
+    "fr": "Cendrillon"
+   },
+   "desc": {
+    "en": "Les Grands Ballets’ fairy-tale ballet",
+    "fr": "Le ballet conte de fées des Grands Ballets"
+   },
+   "where": "Place des Arts",
+   "start": "2027-02-24",
+   "end": "2027-02-28",
+   "recurring": null,
+   "when": {
+    "en": "Feb 24–28",
+    "fr": "24 au 28 févr."
+   },
+   "price": {
+    "en": "30% off · Je me pointe!",
+    "fr": "30 % de rabais · Je me pointe!"
+   },
+   "tag": "promo",
+   "lang": null,
+   "url": "https://grandsballets.com/en/performances/detail/cinderella/",
+   "added": "2026-12-01",
+   "image": null,
+   "min": null
+  },
+  {
+   "id": "concordia-57",
+   "category": "free",
+   "title": {
+    "en": "5 à 7 with Concordia",
+    "fr": "5 à 7 avec Concordia"
+   },
+   "desc": {
+    "en": "Free after-work jazz with Concordia musicians",
+    "fr": "Jazz gratuit après le travail avec des musiciens de Concordia"
+   },
+   "where": "Place des Arts",
+   "start": "2027-04-01",
+   "end": "2027-04-03",
+   "recurring": null,
+   "when": {
+    "en": "Apr 1–3",
+    "fr": "1er au 3 avr."
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/cinq-sept-musicaux-place-des-arts",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 0
+  },
+  {
+   "id": "chatterley",
+   "category": "shows",
+   "title": {
+    "en": "Lady Chatterley",
+    "fr": "Lady Chatterley"
+   },
+   "desc": {
+    "en": "Cathy Marston’s ballet after D. H. Lawrence’s novel",
+    "fr": "Le ballet de Cathy Marston d’après le roman de D. H. Lawrence"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-04-22",
+   "end": "2027-04-25",
+   "recurring": null,
+   "when": {
+    "en": "Apr 22–25",
+    "fr": "22 au 25 avr."
+   },
+   "price": {
+    "en": "30% off · Je me pointe!",
+    "fr": "30 % de rabais · Je me pointe!"
+   },
+   "tag": "promo",
+   "lang": null,
+   "url": "https://grandsballets.com/en/performances/detail/lady-chatterley",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 69.3
+  },
+  {
+   "id": "rigoletto",
+   "category": "shows",
+   "title": {
+    "en": "Rigoletto",
+    "fr": "Rigoletto"
+   },
+   "desc": {
+    "en": "Verdi’s opera, with French and English surtitles",
+    "fr": "L’opéra de Verdi, avec surtitres"
+   },
+   "where": "Place des Arts",
+   "start": "2027-05-01",
+   "end": "2027-05-09",
+   "recurring": null,
+   "when": {
+    "en": "May 1–9",
+    "fr": "1er au 9 mai"
+   },
+   "price": {
+    "en": "$34 (ages 18–34)",
+    "fr": "34 $ (18–34 ans)"
+   },
+   "tag": "best",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/rigoletto-giuseppe-verdi",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 34
+  },
+  {
+   "id": "alice",
+   "category": "shows",
+   "title": {
+    "en": "Alice in Wonderland",
+    "fr": "Alice au pays des merveilles"
+   },
+   "desc": {
+    "en": "André Santos’s new ballet, Les Grands Ballets’ season finale",
+    "fr": "Le nouveau ballet d’André Santos, finale de saison des Grands Ballets"
+   },
+   "where": "Place des Arts",
+   "start": "2027-06-03",
+   "end": "2027-06-06",
+   "recurring": null,
+   "when": {
+    "en": "Jun 3–6",
+    "fr": "3 au 6 juin"
+   },
+   "price": {
+    "en": "30% off · Je me pointe!",
+    "fr": "30 % de rabais · Je me pointe!"
+   },
+   "tag": "promo",
+   "lang": null,
+   "url": "https://grandsballets.com/en/performances/detail/alice-in-wonderland/",
+   "added": "2026-12-01",
+   "image": null,
+   "min": 69.3
+  },
+  {
+   "id": "holly-cole",
+   "category": "music",
+   "title": {
+    "en": "Holly Cole: Swinging Christmas",
+    "fr": "Holly Cole : Swinging Christmas"
+   },
+   "desc": {
+    "en": "Jazz holiday concert",
+    "fr": "Concert de jazz des Fêtes"
+   },
+   "where": "Théâtre Outremont",
+   "start": "2026-12-04",
+   "end": "2026-12-04",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Dec 4",
+    "fr": "Ven. 4 déc."
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://www.mtl.org/en/experience/montreal-christmas-concerts",
+   "added": "2026-11-30",
+   "image": null,
+   "min": null
+  }
+ ],
+ "codes": [
+  {
+   "org": "Opéra de Montréal",
+   "offer": {
+    "en": "$34 tickets",
+    "fr": "Billets à 34 $"
+   },
+   "note": {
+    "en": "Ages 18–34",
+    "fr": "18–34 ans"
+   },
+   "url": "https://operademontreal.com/en/single-tickets",
+   "code": null,
+   "ends": null
+  },
+  {
+   "org": "Les Grands Ballets",
+   "offer": {
+    "en": "30% off",
+    "fr": "30 % de rabais"
+   },
+   "note": {
+    "en": "$15 Je me pointe! membership, ages 18–34",
+    "fr": "Abonnement Je me pointe! 15 $, 18–34 ans"
+   },
+   "url": "https://grandsballets.com/en/tickets/packages/program-for-youth-34-and-under/",
+   "code": null,
+   "ends": "2027-06-06"
+  },
+  {
+   "org": "OSM",
+   "offer": {
+    "en": "35 & under",
+    "fr": "35 ans et moins"
+   },
+   "note": {
+    "en": "Last season $30 · confirm this season",
+    "fr": "L’an dernier 30 $ · à confirmer"
+   },
+   "url": "https://www.osm.ca/en/35years",
+   "code": null,
+   "ends": null
+  },
+  {
+   "org": "Place des Arts",
+   "offer": {
+    "en": "Black Friday",
+    "fr": "Vendredi fou"
+   },
+   "note": {
+    "en": "Up to 50% off",
+    "fr": "Jusqu’à 50 % de rabais"
+   },
+   "url": "https://placedesarts.com/en/black-friday",
+   "code": null,
+   "ends": "2026-12-02"
+  }
+ ],
+ "sales": [
+  {
+   "when": {
+    "en": "Late Sept – mid Nov",
+    "fr": "Fin sept. – mi-nov."
+   },
+   "name": {
+    "en": "Harvest Season",
+    "fr": "Saison des récoltes"
+   },
+   "note": {
+    "en": "Selected seats",
+    "fr": "Places sélectionnées"
+   }
+  },
+  {
+   "when": {
+    "en": "Late Nov – early Dec",
+    "fr": "Fin nov. – début déc."
+   },
+   "name": {
+    "en": "Black Friday",
+    "fr": "Vendredi fou"
+   },
+   "note": {
+    "en": "Up to 50% off",
+    "fr": "Jusqu’à 50 % de rabais"
+   }
+  },
+  {
+   "when": {
+    "en": "May",
+    "fr": "Mai"
+   },
+   "name": {
+    "en": "Mother’s Day",
+    "fr": "Fête des Mères"
+   },
+   "note": {
+    "en": "Offers up to 50% off",
+    "fr": "Offres jusqu’à 50 % de rabais"
+   }
+  },
+  {
+   "when": {
+    "en": "Spring",
+    "fr": "Printemps"
+   },
+   "name": {
+    "en": "Season launch",
+    "fr": "Lancement de saison"
+   },
+   "note": {
+    "en": "Presales for newsletter subscribers",
+    "fr": "Préventes pour les abonnés"
+   }
+  }
+ ]
+}

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<title>Bon Plan MTL</title>
+<meta name="description" content="Hand-picked Montreal shows, music, free events and deals.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Bon Plan">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15171C; --muted:#4A505A; --line:#E4E6EA; --soft:#F3F4F6; --accent:#C2410C; --accent-dark:#9A3412;
+  --good:#1E7B4F; --blue:#1F6FB2; --french:#1F49A6; --grey:#8A8F99;
+  --serif:"Fraunces", Georgia, serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#FFFFFF;line-height:1.45}
+a{color:var(--accent)} a:hover{color:var(--accent-dark)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+header.top{border-bottom:1px solid var(--line);background:#FFFFFF;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px 28px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;flex-grow:1;text-decoration:none;color:var(--ink)}
+.brand svg{width:80px;height:46px;flex-shrink:0}
+.brand span{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1}
+nav.main{display:flex;gap:4px 22px;font-weight:500;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:10px 0}
+.lang{display:flex;gap:2px;background:var(--soft);border-radius:10px;padding:3px}
+.lang button{height:34px;min-width:40px;padding:0 10px;border:0;border-radius:8px;font-size:13px;font-weight:700;background:transparent}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#FFFFFF}
+
+/* hero */
+.hero{background:linear-gradient(#1E7B4F,#1E7B4F) bottom/100% 10px no-repeat,var(--soft);position:relative;overflow:hidden}
+.hero .bg{position:absolute;left:0;right:0;bottom:0;pointer-events:none;display:flex;justify-content:center}
+.hero .bg svg{width:100%;min-width:900px;max-width:1440px;height:auto;aspect-ratio:1600/260;display:block;overflow:visible}
+.hero .wrap{position:relative}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:36px;align-items:center;padding-top:44px;padding-bottom:clamp(160px,13vw,200px)}
+.hero .text{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
+.kicker{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(36px,5vw,56px);line-height:1.05}
+.intro{margin:0;font-size:18px;color:var(--muted);max-width:520px}
+.search{display:flex;align-items:center;gap:10px;height:50px;border:1px solid #C9CDD4;border-radius:12px;padding:0 14px;background:#FFFFFF;max-width:520px}
+.search svg{width:20px;height:20px;flex-shrink:0}
+.search input{flex-grow:1;border:0;outline:none;font-size:16px;font-family:inherit;background:transparent;min-width:0}
+.pick{flex:1 1 400px;display:flex;flex-direction:column;background:#FFFFFF;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.pick .art{height:240px}
+.pick .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.pick .label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.pick .title{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.1}
+.pick .meta{font-size:15px;color:var(--muted)}
+
+/* sections */
+section.block .wrap{padding-top:40px;padding-bottom:12px;display:flex;flex-direction:column;gap:16px}
+h2{margin:0;font-family:var(--serif);font-size:32px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.code{flex:1 1 220px;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:#FFFFFF}
+.code .org{font-size:13px;font-weight:600;color:var(--muted)}
+.code .offer{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--accent)}
+.code .note{font-size:14px;color:var(--muted)}
+.code.ended{background:var(--soft)} .code.ended .offer{color:var(--grey)}
+
+.headline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.headline .sub{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:44px;padding:0 16px;border-radius:22px;font-size:15px;font-weight:600;background:#FFFFFF;border:1px solid #C9CDD4}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters label.sel{display:flex;align-items:center;gap:6px;height:40px;padding:0 6px 0 12px;border:1px solid #C9CDD4;border-radius:10px;background:#FFFFFF;font-size:13px;color:var(--muted)}
+.filters select{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--ink);height:38px;cursor:pointer;outline-offset:2px}
+.filters label.sel.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.filters .tog{height:40px;padding:0 13px;border-radius:10px;border:1px solid #C9CDD4;background:#FFFFFF;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.filters .tog[aria-pressed="true"]{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.filters .reset{height:40px;padding:0 10px;border:0;background:transparent;font-size:14px;font-weight:600;text-decoration:underline;color:var(--muted)}
+
+.group{display:flex;flex-direction:column;gap:14px;padding-top:14px}
+.group .gh{display:flex;align-items:center;gap:12px}
+.group h3{margin:0;font-family:var(--serif);font-size:24px}
+.group .count{font-size:14px;color:var(--muted)}
+.group .rule{flex-grow:1;height:1px;background:var(--line)}
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.card{flex:1 1 320px;max-width:100%;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#FFFFFF}
+.card.past{opacity:.55}
+.card .thumb{position:relative;height:170px}
+.art svg{display:block;width:100%;height:100%}
+.date{position:absolute;left:12px;top:12px;background:#FFFFFF;border-radius:10px;width:58px;padding:6px 0;display:flex;flex-direction:column;align-items:center}
+.date .m{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--accent)}
+.date .d{font-size:24px;font-weight:700;line-height:1}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
+.badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;color:#FFFFFF;background:var(--muted)}
+.badge.hot{background:var(--accent)} .badge.next{background:#B45309} .badge.any{background:var(--good)} .badge.ended{background:var(--grey)}
+.badge.new{background:var(--blue)} .badge.last{background:#B3141A}
+.badge.fr{background:#FFFFFF;color:var(--french);border:1px solid var(--french);padding:2px 8px}
+.cat{font-size:13px;font-weight:600;color:var(--muted)}
+.card h4{margin:0;font-family:var(--serif);font-size:23px;line-height:1.2}
+.card .meta{font-size:14px;color:var(--muted)}
+.card .price{font-size:15px;font-weight:600}
+.card .tag{font-size:14px;font-weight:600;color:var(--muted)} .card .tag.good{color:var(--good)}
+.card .go{margin-top:auto;padding-top:10px}
+.card .go a{height:44px;border-radius:10px;background:var(--ink);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+.empty{padding:24px 0;font-size:16px;color:var(--muted)}
+
+.cal{background:var(--soft);margin-top:36px}
+.cal .item{flex:1 1 220px;background:#FFFFFF;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.cal .when{font-size:13px;font-weight:600;color:var(--muted)}
+.cal .name{font-family:var(--serif);font-size:20px;font-weight:700}
+.cal .note{font-size:14px;color:var(--muted)}
+.cal .wrap{padding-bottom:40px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.tip{display:none}
+
+/* phone */
+@media (max-width:700px){
+  header.top .wrap{gap:10px}
+  .brand svg{width:62px;height:36px}
+  .brand span{font-size:22px}
+  nav.main{display:none}
+  .hero .wrap{padding-top:22px;padding-bottom:max(84px,18vw);gap:20px}
+  .hero .bg svg{min-width:0}
+  .intro{font-size:16px}
+  .pick .art{height:150px}
+  .pick .title{font-size:24px}
+  h2{font-size:24px}
+  section.block .wrap{padding-top:26px}
+  .row.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+  .row.scroll .code{flex:0 0 190px;scroll-snap-align:start}
+  .code .offer{font-size:21px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .chips button{flex-shrink:0;height:40px;font-size:14px;padding:0 13px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .filters > *{flex-shrink:0}
+  .group h3{font-size:19px}
+  .cards{gap:12px}
+  .card{flex:1 1 100%;flex-direction:row;align-items:center;gap:12px;border:0;border-radius:0;overflow:visible}
+  .card .thumb{width:92px;height:100px;flex-shrink:0;border-radius:12px;overflow:hidden}
+  .date{left:6px;top:6px;width:42px;padding:3px 0;border-radius:8px}
+  .date .m{font-size:9px} .date .d{font-size:17px}
+  .card .body{padding:0;gap:3px}
+  .card h4{font-family:var(--sans);font-size:16px;font-weight:600}
+  .card .meta{font-size:13px}
+  .card .price{font-size:14px}
+  .card .desc,.card .cat,.card .tag{display:none}
+  .card .go{display:none}
+  .card .stretch{position:absolute;inset:0}
+  .card{position:relative}
+  .tip{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13px;margin-top:20px}
+}
+@media (min-width:701px){ .card .stretch{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Bon Plan MTL">
+      <svg viewBox="8 26 84 48" aria-hidden="true"><path d="M14 30h72v12a8 8 0 0 0 0 16v12H14V58a8 8 0 0 0 0-16z" fill="#C2410C"/><path d="M50 36c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#FFFFFF"/><circle cx="50" cy="47" r="4.5" fill="#C2410C"/></svg>
+      <span>Bon Plan MTL</span>
+    </a>
+    <nav class="main" aria-label="Sections">
+      <a href="#up" data-t="navUp"></a>
+      <a href="#codes" data-t="navCodes"></a>
+      <a href="#calendar" data-t="navCal"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="fr">FR</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="bg"><svg viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><rect x="0" y="246" width="1600" height="14" fill="#1E7B4F"></rect><g transform="translate(0 250)" opacity="1"><g transform="translate(-40 0) scale(1.25)"><path d="M0 0C70-60 190-112 300-108C410-104 490-50 580 0Z" fill="#2E8B8B"></path><path d="M292 -178h8v72h-8z" fill="#15171C"></path><path d="M270 -160h52v7h-52z" fill="#15171C"></path></g><g transform="translate(640 0) scale(0.8)"><path d="M0 -32h56v32h-56z" fill="#F2C14E"></path><path d="M62 -32h64v32h-64z" fill="#E4E6EA"></path><path d="M130 -32h56v32h-56z" fill="#F2C14E"></path><path d="M28 -64h56v32h-56z" fill="#E4E6EA"></path><path d="M96 -64h56v32h-56z" fill="#F2C14E"></path><path d="M10 -96h56v32h-56z" fill="#E4E6EA"></path><path d="M116 -96h56v32h-56z" fill="#F2C14E"></path><path d="M62 -128h56v32h-56z" fill="#E4E6EA"></path></g><g transform="translate(980 0) scale(0.95)"><path d="M0 -48h470v8h-470z" fill="#15171C"></path><path d="M40 -40h14v40h-14z" fill="#15171C"></path><path d="M124 -40h14v40h-14z" fill="#15171C"></path><path d="M322 -40h14v40h-14z" fill="#15171C"></path><path d="M410 -40h14v40h-14z" fill="#15171C"></path><path d="M130 -44L150 -66.68L170 -84.32000000000002L190 -96.91999999999999L210 -104.48L230 -107L250 -104.48L270 -96.92000000000002L290 -84.32L310 -66.67999999999999L330 -44M130 -44L150 -55.879999999999995L170 -65.12000000000002L190 -71.71999999999998L210 -75.68L230 -77L250 -75.67999999999999L270 -71.72L290 -65.12L310 -55.879999999999995L330 -44M130 -44L130 -44M130 -44L150 -55.879999999999995M150 -66.68L150 -55.879999999999995M150 -66.68L170 -65.12000000000002M170 -84.32000000000002L170 -65.12000000000002M170 -84.32000000000002L190 -71.71999999999998M190 -96.91999999999999L190 -71.71999999999998M190 -96.91999999999999L210 -75.68M210 -104.48L210 -75.68M210 -104.48L230 -77M230 -107L230 -77M230 -107L250 -75.67999999999999M250 -104.48L250 -75.67999999999999M250 -104.48L270 -71.72M270 -96.92000000000002L270 -71.72M270 -96.92000000000002L290 -65.12M290 -84.32L290 -65.12M290 -84.32L310 -55.879999999999995M310 -66.67999999999999L310 -55.879999999999995M310 -66.67999999999999L330 -44M330 -44L330 -44" fill="none" stroke="#15171C" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path><path d="M330-44L330-60L346-60L346-44M124-44L124-60L140-60L140-44" fill="none" stroke="#15171C" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></g><g transform="translate(940 0) scale(0.9)"><path d="M20 0V-18M0-18L20-70L40-18Z" fill="#1E7B4F"></path></g><g transform="translate(1420 0) scale(0.95)"><clipPath id="bio3"><circle cx="80" cy="-82" r="74"></circle></clipPath><path d="M6 -82a74 74 0 1 0 148 0a74 74 0 1 0 -148 0z" fill="#F2C14E"></path><g clip-path="url(#bio3)"><path d="M-20 -232H180M-170 -255l200 346M30 -255l-200 346M-20 -217H180M-155 -255l200 346M45 -255l-200 346M-20 -202H180M-140 -255l200 346M60 -255l-200 346M-20 -187H180M-125 -255l200 346M75 -255l-200 346M-20 -172H180M-110 -255l200 346M90 -255l-200 346M-20 -157H180M-95 -255l200 346M105 -255l-200 346M-20 -142H180M-80 -255l200 346M120 -255l-200 346M-20 -127H180M-65 -255l200 346M135 -255l-200 346M-20 -112H180M-50 -255l200 346M150 -255l-200 346M-20 -97H180M-35 -255l200 346M165 -255l-200 346M-20 -82H180M-20 -255l200 346M180 -255l-200 346M-20 -67H180M-5 -255l200 346M195 -255l-200 346M-20 -52H180M10 -255l200 346M210 -255l-200 346M-20 -37H180M25 -255l200 346M225 -255l-200 346M-20 -22H180M40 -255l200 346M240 -255l-200 346M-20 -7H180M55 -255l200 346M255 -255l-200 346M-20 8H180M70 -255l200 346M270 -255l-200 346M-20 23H180M85 -255l200 346M285 -255l-200 346M-20 38H180M100 -255l200 346M300 -255l-200 346M-20 53H180M115 -255l200 346M315 -255l-200 346M-20 68H180M130 -255l200 346M330 -255l-200 346" fill="none" stroke="#C2410C" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></g><path d="M40 -10h80v10h-80z" fill="#C9CDD4"></path></g><g transform="translate(520 0) scale(0.85)"><path d="M36 -96h128v96h-128z" fill="#E9DCC9"></path><path d="M36-96L100-136L164-96Z" fill="#2B2140"></path><path d="M0 -168h44v168h-44z" fill="#E9DCC9"></path><path d="M156 -168h44v168h-44z" fill="#E9DCC9"></path><path d="M0-168L22-186L44-168Z" fill="#2B2140"></path><path d="M156-168L178-186L200-168Z" fill="#2B2140"></path><circle cx="100" cy="-86" r="14" fill="#2B2140"></circle><path d="M68 0V-30A12 12 0 0 1 92-30V0M108 0V-30A12 12 0 0 1 132-30V0M14-110V-140M30-110V-140M170-110V-140M186-110V-140" fill="none" stroke="#2B2140" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></g><g transform="translate(410 0) scale(0.82)"><path d="M0 -200h110v200h-110z" fill="#2B2140"></path><path d="M30 -214h50v214h-50z" fill="#3D3160"></path><path d="M10-190V-6M20-190V-6M90-190V-6M100-190V-6" fill="none" stroke="#2B2140" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></g><g transform="translate(230 0) scale(0.8)"><path d="M0 -64h170v64h-170z" fill="#E9DCC9"></path><path d="M50 -100h70v36h-70z" fill="#E9DCC9"></path><path d="M44-100C44-160 126-160 126-100Z" fill="#F2C14E"></path><path d="M80 -164h10v22h-10z" fill="#E9DCC9"></path><path d="M83 -182h4v18h-4z" fill="#2B2140"></path><path d="M77 -176h16v4h-16z" fill="#2B2140"></path><path d="M20-12V-50M40-12V-50M130-12V-50M150-12V-50M60-74H110" fill="none" stroke="#2B2140" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></g><g transform="translate(1260 0) scale(0.85)"><path d="M60 0C80-58 250-64 290-26L298 0Z" fill="#E4E6EA"></path><path d="M95-30C140-46 230-46 270-24" fill="none" stroke="#2B2140" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path><path d="M14 0L56 0L168-176L176-198L150-202L136-184Z" fill="#C2410C"></path><path d="M168-176L290-36M160-186L270-40" fill="none" stroke="#15171C" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></g><g transform="translate(790 0) scale(0.95)"><path d="M4 -96a66 66 0 1 0 132 0a66 66 0 1 0 -132 0M70 -96L136.0 -96.0M70 -96L127.2 -63.0M70 -96L103.0 -38.8M70 -96L70.0 -30.0M70 -96L37.0 -38.8M70 -96L12.8 -63.0M70 -96L4.0 -96.0M70 -96L12.8 -129.0M70 -96L37.0 -153.2M70 -96L70.0 -162.0M70 -96L103.0 -153.2M70 -96L127.2 -129.0M30 0L70 -96L110 0" fill="none" stroke="#C2410C" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path><path d="M136 -96a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M126.35382907247958 -60.00000000000001a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M100 -33.64617092752042a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M64 -24a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M28.000000000000014 -33.646170927520416a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M1.6461709275204157 -60.00000000000001a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M-8 -95.99999999999999a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M1.6461709275204015 -131.99999999999997a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M27.99999999999997 -158.35382907247956a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M63.999999999999986 -168a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M100 -158.35382907247958a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path><path d="M126.35382907247956 -132.00000000000003a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#F2C14E"></path></g><g transform="translate(1385 0) scale(0.8)"><path d="M20 0V-18M0-18L20-70L40-18Z" fill="#1E7B4F"></path></g></g></svg></div>
+    <div class="wrap">
+      <div class="text">
+        <div class="kicker" data-t="kicker"></div>
+        <h1 data-t="h1"></h1>
+        <p class="intro" data-t="intro"></p>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4A505A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 1 0 0 14zM21 21l-5-5"/></svg>
+          <span class="sr" data-t="searchLabel"></span>
+          <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+        </label>
+      </div>
+      <a class="pick" id="pick" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </section>
+
+  <section class="block" id="codes">
+    <div class="wrap">
+      <h2 data-t="codes"></h2>
+      <div class="row scroll" id="codeList"></div>
+    </div>
+  </section>
+
+  <section class="block" id="up">
+    <div class="wrap">
+      <div class="headline">
+        <h2 data-t="navUp"></h2>
+        <span class="sub" id="showing"></span>
+      </div>
+      <div class="chips" role="group" id="chips"></div>
+      <div class="filters" id="filters"></div>
+      <div id="groups"></div>
+      <div class="tip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span data-t="tip"></span></div>
+    </div>
+  </section>
+
+  <section class="block cal" id="calendar">
+    <div class="wrap">
+      <h2 data-t="navCal"></h2>
+      <p class="intro" style="font-size:15px" data-t="wait"></p>
+      <div class="row" id="salesList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot1"></span>
+    <span id="updated"></span>
+  </div>
+</footer>
+
+<script>
+/*CORE-START*/
+var CORE = (function () {
+  var DAY = 864e5;
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function diff(a, b) { return Math.round((a - b) / DAY); }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+
+  // Work out where an event stands on a given day.
+  function status(e, today) {
+    var start = parse(e.start), end = parse(e.end || e.start);
+    if (diff(end, today) < 0) return { kind: 'past', date: end, days: diff(end, today) };
+    if (e.recurring === 'any') return { kind: 'any', date: today, days: 0 };
+    if (e.recurring && e.recurring.indexOf('weekly:') === 0) {
+      var wd = +e.recurring.split(':')[1];
+      var from = diff(start, today) > 0 ? start : today;
+      var next = addDays(from, (wd - from.getDay() + 7) % 7);
+      return { kind: 'upcoming', date: next, days: diff(next, today), weekly: true };
+    }
+    if (diff(start, today) <= 0) return { kind: 'now', date: today, days: 0, left: diff(end, today) };
+    return { kind: 'upcoming', date: start, days: diff(start, today) };
+  }
+  function bucket(st) {
+    if (st.kind === 'past') return 'past';
+    if (st.kind === 'now' || st.kind === 'any') return 'now';
+    if (st.days <= 7) return 'week';
+    if (st.days <= 14) return 'twoweeks';
+    return 'later';
+  }
+  function soonKey(st, today) {
+    if (st.kind === 'past') return 'ended';
+    if (st.kind === 'any') return 'anyNight';
+    if (st.kind === 'now') return 'now';
+    if (st.days === 0) return 'today';
+    if (st.days === 1) return 'tomorrow';
+    if (st.days <= 7) return 'thisWeek';
+    if (st.days <= 14) return 'nextWeek';
+    return 'month';
+  }
+  function isNew(e, today) { return !!e.added && diff(today, parse(e.added)) <= 2 && diff(today, parse(e.added)) >= 0; }
+  function lastChance(e, st) { return st.kind === 'now' && !e.recurring && st.left <= 3; }
+  function weekend(today) {
+    var dow = today.getDay();
+    var sat = dow === 0 ? addDays(today, -1) : addDays(today, (6 - dow + 7) % 7);
+    return [sat, addDays(sat, 1)];
+  }
+  function activeOn(e, d) {
+    var start = parse(e.start), end = parse(e.end || e.start);
+    if (diff(d, start) < 0 || diff(end, d) < 0) return false;
+    if (e.recurring === 'any') return true;
+    if (e.recurring && e.recurring.indexOf('weekly:') === 0) return d.getDay() === +e.recurring.split(':')[1];
+    return true;
+  }
+  // Pick of the weekend: something on this Sat/Sun, favouring free events, deals and shows ending soon.
+  function pick(events, today) {
+    var we = weekend(today).filter(function (d) { return diff(d, today) >= 0; });
+    var best = null, bestScore = -1;
+    events.forEach(function (e) {
+      if (!we.some(function (d) { return activeOn(e, d); })) return;
+      var st = status(e, today), s = 0;
+      if (e.tag === 'free') s += 3;
+      if (e.tag === 'best' || e.tag === 'promo' || e.tag === 'value') s += 2;
+      if (e.tag === 'popular' || e.tag === 'unique') s += 1;
+      if (st.kind === 'upcoming' && st.days <= 2) s += 2;
+      if (lastChance(e, st)) s += 2;
+      if (e.recurring) s -= 2;
+      if (s > bestScore || (s === bestScore && best && parse(e.end) < parse(best.end))) { best = e; bestScore = s; }
+    });
+    return best;
+  }
+  return { parse: parse, iso: iso, diff: diff, status: status, bucket: bucket, soonKey: soonKey, isNew: isNew, lastChance: lastChance, pick: pick, weekend: weekend, activeOn: activeOn };
+})();
+/*CORE-END*/
+
+(function () {
+  var T = {
+    en: { navUp: 'Coming up', navCodes: 'Codes & sales', navCal: 'Sale calendar', kicker: 'Montreal · this season', h1: 'Free, cheap and unforgettable.',
+      intro: 'Hand-picked shows, music and nights out, with the best deal for each. Every card links to the official site.',
+      searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', official: 'Official site',
+      wait: 'If a show isn’t urgent, wait for these sales.', foot1: 'Bon Plan MTL · a free guide to Montreal culture', updated: 'Updated', confirm: 'Always confirm on the official site before you buy.',
+      tip: 'Tip: tap Share → Add to Home Screen to open this like an app.', empty: 'No events match. Try another word or filter.', showing: 'soonest first',
+      groups: { now: 'Now on', week: 'This week', twoweeks: 'Next two weeks', later: 'Later', past: 'Past events' },
+      soon: { now: 'Happening now', anyNight: 'Any night', today: 'Today', tomorrow: 'Tomorrow', thisWeek: 'This week', nextWeek: 'Next week', ended: 'Ended' },
+      badge: { now: 'NOW', any: 'ANY' }, newTag: 'New', lastTag: 'Last chance', frTag: 'In French', event: 'event', events: 'events', ended: 'Ended',
+      chips: { all: 'All', free: 'Free', shows: 'Shows', music: 'Music', nights: 'Nights out' },
+      cats: { free: 'Free', shows: 'Shows', music: 'Music', nights: 'Nights out' },
+      f: { sort: 'Sort', price: 'Price', when: 'When', deals: 'Deals & youth rates', hidePast: 'Hide past', reset: 'Reset', results: 'Results',
+        sorts: { soon: 'Soonest', low: 'Price: low to high', high: 'Price: high to low', added: 'Newly added', ending: 'Ending soon' },
+        prices: { any: 'Any', free: 'Free', u25: 'Under $25', u50: 'Under $50', u100: 'Under $100' },
+        whens: { any: 'Any time', today: 'Today', weekend: 'This weekend', week: 'Next 7 days', month: 'Next 30 days', three: 'Next 3 months' } },
+      tags: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 'Great value', popular: 'Popular', unique: 'Unique', selling: 'Selling fast', onenight: 'One night only' } },
+    fr: { navUp: 'À venir', navCodes: 'Codes et soldes', navCal: 'Calendrier des soldes', kicker: 'Montréal · cette saison', h1: 'Gratuit, abordable et inoubliable.',
+      intro: 'Spectacles, musique et sorties choisis à la main, avec le meilleur rabais pour chacun. Chaque carte mène au site officiel.',
+      searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', official: 'Site officiel',
+      wait: 'Si un spectacle n’est pas urgent, attendez ces soldes.', foot1: 'Bon Plan MTL · un guide gratuit de la culture à Montréal', updated: 'Mis à jour le', confirm: 'Confirmez toujours sur le site officiel avant d’acheter.',
+      tip: 'Astuce : touchez Partager → Sur l’écran d’accueil pour l’ouvrir comme une app.', empty: 'Aucun événement trouvé. Essayez un autre mot ou filtre.', showing: 'les plus proches d’abord',
+      groups: { now: 'En cours', week: 'Cette semaine', twoweeks: 'Dans deux semaines', later: 'Plus tard', past: 'Événements passés' },
+      soon: { now: 'En cours', anyNight: 'Tous les soirs', today: 'Aujourd’hui', tomorrow: 'Demain', thisWeek: 'Cette semaine', nextWeek: 'Semaine prochaine', ended: 'Terminé' },
+      badge: { now: 'AUJ', any: 'TOUS' }, newTag: 'Nouveau', lastTag: 'Dernière chance', frTag: 'En français', event: 'événement', events: 'événements', ended: 'Terminé',
+      chips: { all: 'Tout', free: 'Gratuit', shows: 'Spectacles', music: 'Musique', nights: 'Sorties' },
+      cats: { free: 'Gratuit', shows: 'Spectacles', music: 'Musique', nights: 'Sorties' },
+      f: { sort: 'Trier', price: 'Prix', when: 'Quand', deals: 'Rabais et tarifs jeunes', hidePast: 'Masquer les passés', reset: 'Réinitialiser', results: 'Résultats',
+        sorts: { soon: 'Les plus proches', low: 'Prix : croissant', high: 'Prix : décroissant', added: 'Ajouts récents', ending: 'Se termine bientôt' },
+        prices: { any: 'Tous', free: 'Gratuit', u25: 'Moins de 25 $', u50: 'Moins de 50 $', u100: 'Moins de 100 $' },
+        whens: { any: 'N’importe quand', today: 'Aujourd’hui', weekend: 'Ce week-end', week: '7 prochains jours', month: '30 prochains jours', three: '3 prochains mois' } },
+      tags: { free: 'Gratuit', best: 'Meilleure offre', promo: 'Promotion', value: 'Bon rapport qualité-prix', popular: 'Populaire', unique: 'Unique', selling: 'Part vite', onenight: 'Un seul soir' } }
+  };
+  var MON = { en: ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], fr: ['JANV','FÉVR','MARS','AVR','MAI','JUIN','JUIL','AOÛT','SEPT','OCT','NOV','DÉC'] };
+  var MONTHS = { en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    fr: ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'] };
+  var GOOD = { free: 1, best: 1, promo: 1, value: 1 };
+  var ART = {
+    shows: { bg: '#2B2140', p: 'M0 0Q46 120 0 240ZM400 0Q354 120 400 240Z', pf: '#8E2C48', c1: [200, 262, 170, '#C2410C'], c2: [200, 262, 112, '#2B2140'], b: [204, 36, '#F2C14E'] },
+    music: { bg: '#14323A', p: 'M40 70h14v110H40zM78 46h14v134H78zM116 92h14v88h-14zM154 60h14v120h-14z', pf: '#F2EDE4', c1: [292, 118, 88, '#2E8B8B'], c2: [292, 118, 38, '#F2C14E'], b: [186, 6, '#F2EDE4'] },
+    free: { bg: '#F2C14E', p: 'M262 150h22v22h-22zM334 118h14v14h-14zM222 58h10v10h-10z', pf: '#2B2140', c1: [124, 116, 70, '#C2410C'], c2: [304, 70, 30, '#FFFFFF'], b: [192, 48, '#1E7B4F'] },
+    nights: { bg: '#1B1E3A', p: 'M20 204v-62h40v62zM70 204v-92h30v92zM110 204v-42h50v42zM170 204v-76h26v76zM206 204v-54h34v54z', pf: '#3A3F70', c1: [298, 88, 50, '#F2EDE4'], c2: [318, 76, 46, '#1B1E3A'], b: [204, 36, '#2B2F55'] },
+    deals: { bg: '#F4E1D2', p: 'M40 44h150v84H40z', pf: '#FFFFFF', c1: [330, 62, 92, '#C2410C'], c2: [330, 62, 40, '#F4E1D2'], b: [156, 30, '#2B2140'] }
+  };
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgArt(cat) {
+    var a = ART[cat] || ART.shows, s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 400 240'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice'); s.setAttribute('aria-hidden', 'true');
+    function add(tag, attrs) { var el = document.createElementNS(NS, tag); for (var k in attrs) el.setAttribute(k, attrs[k]); s.appendChild(el); }
+    add('rect', { width: 400, height: 240, fill: a.bg });
+    add('path', { d: a.p, fill: a.pf });
+    add('circle', { cx: a.c1[0], cy: a.c1[1], r: a.c1[2], fill: a.c1[3] });
+    add('circle', { cx: a.c2[0], cy: a.c2[1], r: a.c2[2], fill: a.c2[3] });
+    add('rect', { y: a.b[0], width: 400, height: a.b[1], fill: a.b[2] });
+    return s;
+  }
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === 'class') el.className = attrs[k]; else if (k === 'text') el.textContent = attrs[k]; else el.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) el.appendChild(c); });
+    return el;
+  }
+
+  // Today's date. For testing, add ?today=2027-01-10 to the address.
+  var qs = new URLSearchParams(location.search);
+  var TODAY = qs.get('today') ? CORE.parse(qs.get('today')) : (function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
+
+  var saved = null; try { saved = localStorage.getItem('bpm-lang'); } catch (e) {}
+  var state = { lang: saved || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'), chip: 'all', q: '', sort: 'soon', price: 'any', when: 'any', deals: false, hidePast: false };
+  var DEFAULTS = { chip: 'all', sort: 'soon', price: 'any', when: 'any', deals: false, hidePast: false };
+  var DATA = null;
+
+  function t() { return T[state.lang]; }
+  function L(o) { return (o && (o[state.lang] || o.en)) || ''; }
+
+  function view(e) {
+    var st = CORE.status(e, TODAY), tt = t();
+    var key = CORE.soonKey(st, TODAY);
+    var soon = key === 'month' ? MONTHS[state.lang][st.date.getMonth()] + (st.date.getFullYear() !== TODAY.getFullYear() ? ' ' + st.date.getFullYear() : '') : tt.soon[key];
+    var cls = { now: 'hot', today: 'hot', tomorrow: 'hot', thisWeek: 'hot', nextWeek: 'next', anyNight: 'any', ended: 'ended' }[key] || '';
+    var mon = st.kind === 'now' ? tt.badge.now : st.kind === 'any' ? tt.badge.any : MON[state.lang][st.date.getMonth()];
+    var day = (st.kind === 'now' || st.kind === 'any') ? '•' : String(st.date.getDate());
+    return { e: e, st: st, bucket: CORE.bucket(st), soon: soon, cls: cls, mon: mon, day: day, isNew: CORE.isNew(e, TODAY), last: CORE.lastChance(e, st) };
+  }
+
+  function matches(v) {
+    var e = v.e, c = state.chip;
+    if (c === 'free' && e.min !== 0 && e.tag !== 'free') return false;
+    if (['shows', 'music', 'nights'].indexOf(c) >= 0 && e.category !== c) return false;
+    if (state.deals && !isDeal(e)) return false;
+    if (state.hidePast && v.bucket === 'past') return false;
+    var lim = { free: 0, u25: 25, u50: 50, u100: 100 }[state.price];
+    if (lim !== undefined && (e.min === null || e.min === undefined || e.min > lim)) return false;
+    if (state.when !== 'any') {
+      if (v.bucket === 'past') return false;
+      var days = state.when === 'weekend' ? CORE.weekend(TODAY).filter(function (d) { return CORE.diff(d, TODAY) >= 0; }) : range({ today: 1, week: 7, month: 30, three: 92 }[state.when]);
+      if (!days.some(function (d) { return CORE.activeOn(e, d); })) return false;
+    }
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [e.title.en, e.title.fr, e.desc.en, e.desc.fr, e.where, e.price.en, e.price.fr, T.en.cats[e.category], T.fr.cats[e.category], T.en.tags[e.tag], T.fr.tags[e.tag]].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
+  function isDeal(e) { return ['best', 'promo', 'value'].indexOf(e.tag) >= 0 || /youth|student|18–34/i.test(e.price.en); }
+  function range(n) { var out = []; for (var i = 0; i < n; i++) out.push(new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + i)); return out; }
+  function priceKey(e, dir) { return (e.min === null || e.min === undefined) ? Infinity : dir * e.min; }
+
+  function card(v) {
+    var e = v.e, tt = t(), past = v.bucket === 'past';
+    var badges = h('div', { class: 'badges' }, [
+      h('span', { class: 'badge ' + v.cls, text: v.soon }),
+      v.last ? h('span', { class: 'badge last', text: tt.lastTag }) : null,
+      v.isNew && !past ? h('span', { class: 'badge new', text: tt.newTag }) : null,
+      e.lang === 'fr' ? h('span', { class: 'badge fr', text: tt.frTag }) : null,
+      e.category !== 'free' ? h('span', { class: 'cat', text: tt.cats[e.category] }) : null
+    ]);
+    var thumb = h('div', { class: 'thumb art' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })])]);
+    return h('article', { class: 'card' + (past ? ' past' : '') }, [
+      thumb,
+      h('div', { class: 'body' }, [
+        badges,
+        h('h4', { text: L(e.title) }),
+        h('div', { class: 'meta', text: L(e.when) + ' · ' + e.where }),
+        h('div', { class: 'meta desc', text: L(e.desc) }),
+        h('div', { class: 'price', text: past ? tt.ended : L(e.price) }),
+        e.tag !== 'free' ? h('div', { class: 'tag' + (GOOD[e.tag] ? ' good' : ''), text: tt.tags[e.tag] || '' }) : null,
+        h('div', { class: 'go' }, [h('a', { href: e.url, target: '_blank', rel: 'noopener', text: tt.official })])
+      ]),
+      h('a', { class: 'stretch', href: e.url, target: '_blank', rel: 'noopener', 'aria-label': L(e.title) + ' · ' + tt.official })
+    ]);
+  }
+
+  function render() {
+    var tt = t();
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = tt[el.getAttribute('data-t')]; });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang)); });
+    var qEl = document.getElementById('q'); qEl.placeholder = tt.search;
+    if (!DATA) return;
+
+    // Pick of the weekend
+    var p = CORE.pick(DATA.events, TODAY), pickEl = document.getElementById('pick');
+    pickEl.replaceChildren();
+    if (p) {
+      pickEl.hidden = false; pickEl.href = p.url;
+      pickEl.append(h('div', { class: 'art' }, [svgArt(p.category)]), h('div', { class: 'body' }, [
+        h('span', { class: 'label', text: tt.pick + ' · ' + L(p.price) }),
+        h('span', { class: 'title', text: L(p.title) }),
+        h('span', { class: 'meta', text: L(p.desc) }),
+        h('span', { class: 'meta', text: L(p.when) + ' · ' + p.where })
+      ]));
+    } else pickEl.hidden = true;
+
+    // Codes & sales (ended ones last, in grey)
+    var codes = DATA.codes.map(function (c) { return { c: c, ended: !!c.ends && CORE.diff(CORE.parse(c.ends), TODAY) < 0 }; })
+      .sort(function (a, b) { return a.ended - b.ended; });
+    document.getElementById('codeList').replaceChildren.apply(document.getElementById('codeList'), codes.map(function (x) {
+      return h('a', { class: 'code' + (x.ended ? ' ended' : ''), href: x.c.url, target: '_blank', rel: 'noopener' }, [
+        h('span', { class: 'org', text: x.c.org }),
+        h('span', { class: 'offer', text: L(x.c.offer) }),
+        h('span', { class: 'note', text: x.ended ? tt.ended + ' · ' + L(x.c.note) : L(x.c.note) })
+      ]);
+    }));
+
+    // Chips
+    var chips = document.getElementById('chips');
+    chips.setAttribute('aria-label', tt.navUp);
+    chips.replaceChildren.apply(chips, Object.keys(tt.chips).map(function (k) {
+      var b = h('button', { type: 'button', 'aria-pressed': String(state.chip === k), text: tt.chips[k] });
+      b.addEventListener('click', function () { state.chip = k; render(); });
+      return b;
+    }));
+    var fEl = document.getElementById('filters'), F = tt.f;
+    function sel(key, label, opts) {
+      var s = h('select', { 'aria-label': label }, Object.keys(opts).map(function (k) { var o = h('option', { value: k, text: opts[k] }); if (state[key] === k) o.selected = true; return o; }));
+      s.addEventListener('change', function () { state[key] = s.value; render(); });
+      return h('label', { class: 'sel' + (state[key] !== DEFAULTS[key] ? ' on' : '') }, [h('span', { text: label }), s]);
+    }
+    function tog(key, label) {
+      var b = h('button', { type: 'button', class: 'tog', 'aria-pressed': String(state[key]), text: (state[key] ? '✓ ' : '') + label });
+      b.addEventListener('click', function () { state[key] = !state[key]; render(); });
+      return b;
+    }
+    var changed = Object.keys(DEFAULTS).some(function (k) { return state[k] !== DEFAULTS[k]; });
+    var resetBtn = null;
+    if (changed) { resetBtn = h('button', { type: 'button', class: 'reset', text: F.reset }); resetBtn.addEventListener('click', function () { Object.assign(state, DEFAULTS); render(); }); }
+    fEl.replaceChildren.apply(fEl, [sel('sort', F.sort, F.sorts), sel('when', F.when, F.whens), sel('price', F.price, F.prices), tog('deals', F.deals), tog('hidePast', F.hidePast), resetBtn].filter(Boolean));
+
+    // Events, grouped by time
+    var views = DATA.events.map(view).filter(function (v) { return !(v.bucket === 'past' && v.st.days < -365); }).filter(matches);
+    var live = views.filter(function (v) { return v.bucket !== 'past'; }).length;
+    document.getElementById('showing').textContent = live + ' ' + (live === 1 ? tt.event : tt.events) + ' · ' + F.sorts[state.sort].toLowerCase();
+    var flat = state.sort !== 'soon';
+    var order = flat ? ['results', 'past'] : ['now', 'week', 'twoweeks', 'later', 'past'];
+    var groupsEl = document.getElementById('groups'); groupsEl.replaceChildren();
+    order.forEach(function (g) {
+      var items = views.filter(function (v) { return g === 'results' ? v.bucket !== 'past' : v.bucket === g; });
+      if (!items.length) return;
+      items.sort(function (a, b) {
+        if (g === 'results') {
+          if (state.sort === 'low') return priceKey(a.e, 1) - priceKey(b.e, 1) || a.st.date - b.st.date;
+          if (state.sort === 'high') return priceKey(a.e, -1) - priceKey(b.e, -1) || a.st.date - b.st.date;
+          if (state.sort === 'added') return CORE.parse(b.e.added) - CORE.parse(a.e.added) || a.st.date - b.st.date;
+          if (state.sort === 'ending') return CORE.parse(a.e.end) - CORE.parse(b.e.end);
+        }
+        if (g === 'past') return b.st.date - a.st.date;
+        if (g === 'now') return (a.st.kind === 'any') - (b.st.kind === 'any') || (a.st.left || 0) - (b.st.left || 0);
+        return a.st.date - b.st.date;
+      });
+      groupsEl.append(h('div', { class: 'group' }, [
+        h('div', { class: 'gh' }, [h('h3', { text: g === 'results' ? F.results : tt.groups[g] }), h('span', { class: 'count', text: items.length + ' ' + (items.length > 1 ? tt.events : tt.event) }), h('div', { class: 'rule' })]),
+        h('div', { class: 'cards' }, items.map(card))
+      ]));
+    });
+    if (!views.length) groupsEl.append(h('div', { class: 'empty', text: tt.empty }));
+
+    // Sale calendar
+    var sl = document.getElementById('salesList');
+    sl.replaceChildren.apply(sl, DATA.sales.map(function (s) {
+      return h('div', { class: 'item' }, [h('span', { class: 'when', text: L(s.when) }), h('span', { class: 'name', text: L(s.name) }), h('span', { class: 'note', text: L(s.note) })]);
+    }));
+
+    var u = CORE.parse(DATA.updated);
+    var uText = state.lang === 'fr' ? u.getDate() + ' ' + MONTHS.fr[u.getMonth()].toLowerCase() + ' ' + u.getFullYear() : MONTHS.en[u.getMonth()] + ' ' + u.getDate() + ', ' + u.getFullYear();
+    document.getElementById('updated').textContent = tt.updated + ' ' + uText + ' · ' + tt.confirm;
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { state.lang = b.getAttribute('data-lang'); try { localStorage.setItem('bpm-lang', state.lang); } catch (e) {} render(); });
+  });
+  document.getElementById('q').addEventListener('input', function (ev) { state.q = ev.target.value; render(); });
+
+  render();
+  fetch('events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); })
+    .catch(function () { document.getElementById('groups').replaceChildren(h('div', { class: 'empty', text: 'Could not load events. Please refresh.' })); });
+})();
+</script>
+</body>
+</html>

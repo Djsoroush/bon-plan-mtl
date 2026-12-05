@@ -2,7 +2,7 @@ name: Update events
 
 on:
   schedule:
-    - cron: "17 10 */2 * *"   # every 2 days, about 5 a.m. in Montreal
+    - cron: "17 10 * * *"     # every day, about 5 a.m. in Montreal
   workflow_dispatch:           # adds a "Run workflow" button on GitHub
 
 permissions:

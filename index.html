@@ -147,7 +147,8 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .sheet .pwrap{position:relative}
 .sheet .poster{display:block;width:100%;height:auto;aspect-ratio:4/5;background:var(--soft)}
 @media (min-width:701px){
-  .sheet.has-poster{max-width:900px;display:grid;grid-template-columns:400px 1fr;align-items:start}
+  .sheet.has-poster{max-width:900px;display:grid;grid-template-columns:400px 1fr;align-items:stretch}
+  .sheet.has-poster .pwrap{border-radius:20px 0 0 20px;overflow:hidden}
   .sheet.has-poster .sbody{padding:28px 30px}
 }
 .sheet .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:#FFFFFF;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
@@ -637,7 +638,7 @@ var CORE = (function () {
   // The event's own poster (posters/<id>.jpg) if it has one; otherwise the category picture.
   function posterOrArt(e, v, x) {
     var art = function () { return h('div', { class: 'thumb art', style: '--cat:var(--c-' + e.category + ')' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })])]); };
-    var box = h('div', { class: 'pwrap' }, [x]);
+    var box = h('div', { class: 'pwrap', style: POSTERS[e.id] && POSTERS[e.id].band ? 'background:' + POSTERS[e.id].band : '' }, [x]);
     var img = h('img', { class: 'poster', src: '/posters/' + encodeURIComponent(e.id) + '.jpg', alt: '' });
     img.addEventListener('error', function () { img.replaceWith(art()); var sh = box.closest('.sheet'); if (sh) sh.classList.remove('has-poster'); });
     box.insertBefore(img, x);
@@ -837,7 +838,7 @@ var CORE = (function () {
   document.getElementById('q').addEventListener('input', function (ev) { state.q = ev.target.value; render(); });
 
   render();
-  fetch('/posters/list.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (l) { l.forEach(function (id) { POSTERS[id] = 1; }); if (DATA) render(); }).catch(function () {});
+  fetch('/posters/meta.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) { POSTERS = m || {}; if (DATA) render(); if (OPEN) drawSheet(); }).catch(function () {});
   fetch('/events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); openShared(); })
     .catch(function () { document.getElementById('groups').replaceChildren(h('div', { class: 'empty', text: 'Could not load events. Please refresh.' })); });
 })();

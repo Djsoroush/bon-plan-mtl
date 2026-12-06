@@ -152,6 +152,7 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .sheet .acts .share{flex:0 0 50px;width:50px;height:50px;border-radius:12px;background:#FFFFFF;color:var(--ink);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
 .sheet .story{margin-top:4px;height:46px;border-radius:12px;border:0;color:#FFFFFF;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,#F58529,#DD2A7B 50%,#8134AF)}
 .sheet .story .ig{width:20px;height:20px;border:2.5px solid #FFFFFF;border-radius:6px;position:relative}.sheet .story .ig::after{content:'';position:absolute;inset:4px;border:2.5px solid #FFFFFF;border-radius:50%}
+.sheet .shint{font-size:13px;color:var(--muted);text-align:center;margin-top:-2px}
 .sheet .all{margin-top:4px;background:none;border:0;color:var(--accent);font-weight:600;font-size:15px;padding:10px 0;text-align:center}
 .sheet .src{font-size:12px;color:var(--muted);text-align:center}
 @media (max-width:700px){
@@ -373,7 +374,7 @@ var CORE = (function () {
   var T = {
     en: { navUp: 'Coming up', navCodes: 'Codes & sales', navCal: 'Sale calendar', kicker: 'Montreal · this season', h1: 'Free, cheap and unforgettable.',
       intro: 'Hand-picked shows, music and nights out, with the best deal for each. Every card links to the official site.',
-      searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', official: 'Official site', share: 'Share', copy: 'Copy link', copied: 'Link copied', igHint: 'Link copied. Paste it in your Instagram story or message.', via: 'via Bon Plan MTL', email: 'Email', story: 'Save for Instagram story', storyOk: 'Story picture saved. Open Instagram and add it to your story.', close: 'Close', seeAll: 'See all events on Bon Plan MTL', more: 'Details', src: 'Dates and prices from the official site. Always confirm before buying.',
+      searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', official: 'Official site', share: 'Share', copy: 'Copy link', copied: 'Link copied', igHint: 'Link copied. Paste it in your Instagram story or message.', via: 'via Bon Plan MTL', email: 'Email', story: 'Save for Instagram story', storyHint: 'Then choose Instagram › Story. Or tap “Save Image” and add it from your photos in Instagram.', storyOk: 'Story picture saved. Open Instagram and add it to your story.', close: 'Close', seeAll: 'See all events on Bon Plan MTL', more: 'Details', src: 'Dates and prices from the official site. Always confirm before buying.',
       wait: 'If a show isn’t urgent, wait for these sales.', foot1: 'Bon Plan MTL · a free guide to Montreal culture', updated: 'Updated', confirm: 'Always confirm on the official site before you buy.',
       tip: 'Tip: tap Share → Add to Home Screen to open this like an app.', empty: 'No events match. Try another word or filter.', showing: 'soonest first',
       groups: { now: 'Now on', week: 'This week', twoweeks: 'Next two weeks', later: 'Later', past: 'Past events' },
@@ -388,7 +389,7 @@ var CORE = (function () {
       tags: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 'Great value', popular: 'Popular', unique: 'Unique', selling: 'Selling fast', onenight: 'One night only', soldout: 'Sold out' } },
     fr: { navUp: 'À venir', navCodes: 'Codes et soldes', navCal: 'Calendrier des soldes', kicker: 'Montréal · cette saison', h1: 'Gratuit, abordable et inoubliable.',
       intro: 'Spectacles, musique et sorties choisis à la main, avec le meilleur rabais pour chacun. Chaque carte mène au site officiel.',
-      searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', official: 'Site officiel', share: 'Partager', copy: 'Copier le lien', copied: 'Lien copié', igHint: 'Lien copié. Collez-le dans votre story ou message Instagram.', via: 'via Bon Plan MTL', email: 'Courriel', story: 'Enregistrer pour une story Instagram', storyOk: 'Image enregistrée. Ouvrez Instagram et ajoutez-la à votre story.', close: 'Fermer', seeAll: 'Voir tous les événements sur Bon Plan MTL', more: 'Détails', src: 'Dates et prix du site officiel. Confirmez toujours avant d’acheter.',
+      searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', official: 'Site officiel', share: 'Partager', copy: 'Copier le lien', copied: 'Lien copié', igHint: 'Lien copié. Collez-le dans votre story ou message Instagram.', via: 'via Bon Plan MTL', email: 'Courriel', story: 'Enregistrer pour une story Instagram', storyHint: 'Choisissez ensuite Instagram › Story. Ou touchez « Enregistrer l’image » et ajoutez-la depuis vos photos dans Instagram.', storyOk: 'Image enregistrée. Ouvrez Instagram et ajoutez-la à votre story.', close: 'Fermer', seeAll: 'Voir tous les événements sur Bon Plan MTL', more: 'Détails', src: 'Dates et prix du site officiel. Confirmez toujours avant d’acheter.',
       wait: 'Si un spectacle n’est pas urgent, attendez ces soldes.', foot1: 'Bon Plan MTL · un guide gratuit de la culture à Montréal', updated: 'Mis à jour le', confirm: 'Confirmez toujours sur le site officiel avant d’acheter.',
       tip: 'Astuce : touchez Partager → Sur l’écran d’accueil pour l’ouvrir comme une app.', empty: 'Aucun événement trouvé. Essayez un autre mot ou filtre.', showing: 'les plus proches d’abord',
       groups: { now: 'En cours', week: 'Cette semaine', twoweeks: 'Dans deux semaines', later: 'Plus tard', past: 'Événements passés' },
@@ -585,6 +586,7 @@ var CORE = (function () {
         showTag ? h('div', { class: 'tag' + (GOOD[e.tag] ? ' good' : '') + (e.tag === 'soldout' ? ' sold' : ''), text: tt.tags[e.tag] || '' }) : null,
         h('div', { class: 'acts' }, [h('a', { class: 'off', href: e.url, target: '_blank', rel: 'noopener', text: tt.official }), shareBtn(e, 'share')]),
         POSTERS[e.id] ? storyBtn(e) : null,
+        POSTERS[e.id] ? h('div', { class: 'shint', text: tt.storyHint }) : null,
         all,
         h('div', { class: 'src', text: tt.src })
       ])

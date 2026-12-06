@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'og');
 const FONTS = path.join(__dirname, 'fonts');
-const TEMPLATE_VERSION = '4'; // bump to redraw every picture after a design change
+const TEMPLATE_VERSION = '5'; // bump to redraw every picture after a design change
 
 // Re-use the site's own artwork and labels from index.html, so the pictures always match the site.
 const site = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -33,7 +33,8 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const pick = (o, lang) => (o && (o[lang] || o.en)) || '';
 
 function fingerprint(e) {
-  const f = [TEMPLATE_VERSION, e.title, e.when, e.where, e.price, e.tag, e.start, e.end, e.recurring, e.category, e.lang];
+  const own = path.join(ROOT, 'posters', e.id + '-card.svg');
+  const f = [TEMPLATE_VERSION, fs.existsSync(own) ? fs.readFileSync(own, 'utf8').length : 0, e.title, e.when, e.where, e.price, e.tag, e.start, e.end, e.recurring, e.category, e.lang];
   return crypto.createHash('sha1').update(JSON.stringify(f)).digest('hex').slice(0, 10);
 }
 
@@ -46,6 +47,12 @@ function artSvg(cat) {
 
 const LOGO = '<svg viewBox="8 26 84 48" class="logo"><path d="M14 30h72v12a8 8 0 0 0 0 16v12H14V58a8 8 0 0 0 0-16z" fill="#C2410C"/><path d="M50 36c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#FFFFFF"/><circle cx="50" cy="47" r="4.5" fill="#C2410C"/></svg>';
 const GOOD = { free: 1, best: 1, promo: 1, value: 1 };
+
+// The event's own drawing (posters/<id>-card.svg) when it has one; it fills the panel without cropping.
+function cardArt(e) {
+  const f = path.join(ROOT, 'posters', e.id + '-card.svg');
+  return fs.existsSync(f) ? `<img class="own" src="file://${f}">` : '';
+}
 
 function page(e, lang) {
   const a = ART[e.category] || ART.shows;
@@ -70,6 +77,7 @@ function page(e, lang) {
 .og{width:1200px;height:630px;display:flex;background:#FFFFFF;color:#15171C;font-family:Inter,sans-serif;overflow:hidden}
 .art{width:470px;height:630px;flex-shrink:0;position:relative;overflow:hidden;background:linear-gradient(${a.bg} 50%, ${under} 50%)}
 .art svg{position:absolute;left:50%;top:50%;width:640px;height:384px;transform:translate(-50%,-38%)}
+.art img.own{position:absolute;inset:0;width:470px;height:630px}
 .date{position:absolute;left:40px;top:40px;background:#fff;border-radius:18px;min-width:130px;padding:14px 16px;text-align:center}
 .date b{display:block;font:800 26px Inter;color:#C2410C;letter-spacing:2px}.date span{font:800 64px Inter;line-height:1}
 .date.range b{font-size:22px;letter-spacing:1px}.date.range span{display:block;font-size:40px;margin-top:6px;white-space:nowrap}
@@ -81,7 +89,7 @@ h1{margin:0;font-family:Lora,serif;font-weight:700;font-size:58px;line-height:1.
 .foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:14px;font:700 28px Inter}
 .foot .logo{width:78px;height:44px}.foot small{font:500 22px Inter;color:#8A8F99;margin-left:auto}
 </style></head><body><div class="og">
-<div class="art">${artSvg(e.category)}${dateBox}</div>
+<div class="art">${cardArt(e) || artSvg(e.category)}${dateBox}</div>
 <div class="info">${chip}<h1>${esc(pick(e.title, lang))}</h1>
 <div class="meta">${esc(pick(e.when, lang))} · ${esc(e.where)}</div><div class="price">${price}</div>
 <div class="foot">${LOGO}Bon Plan MTL<small>bonplanmtl.pages.dev</small></div></div></div>

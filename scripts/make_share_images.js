@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'og');
 const FONTS = path.join(__dirname, 'fonts');
-const TEMPLATE_VERSION = '6'; // bump to redraw every picture after a design change
+const TEMPLATE_VERSION = '7'; // bump to redraw every picture after a design change
 
 // Re-use the site's own artwork and labels from index.html, so the pictures always match the site.
 const site = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -101,11 +101,28 @@ h1{margin:0;font-family:Lora,serif;font-weight:700;font-size:58px;line-height:1.
 </body></html>`;
 }
 
+// Square picture for WhatsApp, which shows link pictures as a small square thumbnail:
+// just the drawing, the date and a small Bon Plan MTL badge (WhatsApp prints the title and price as text).
+function square(e, lang) {
+  const html = page(e, lang);
+  const css = `
+.og{width:600px!important;height:600px!important;display:block!important;position:relative}
+.info{display:none!important}
+.art{width:600px!important;height:600px!important}
+.art img.own{width:600px!important;height:600px!important}
+.art svg{width:880px!important;height:528px!important;transform:translate(-50%,-50%)!important}
+.date{left:26px!important;top:26px!important;transform:scale(.9);transform-origin:0 0}
+.badge{position:absolute;left:24px;bottom:24px;background:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:10px;font:700 26px Inter;color:#15171C;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.badge .logo{width:54px;height:30px}`;
+  return html.replace('</style>', css + '</style>').replace('<div class="info">', `<div class="badge">${LOGO}Bon Plan MTL</div><div class="info">`);
+}
+const files = (id) => [id + '.jpg', id + '-fr.jpg', id + '-sq.jpg', id + '-fr-sq.jpg'];
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const keepFrom = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
   const todo = data.events.filter((e) => !(e.end && e.end < keepFrom)).filter((e) => manifest[e.id] !== fingerprint(e) ||
-    !fs.existsSync(path.join(OUT, e.id + '.jpg')) || !fs.existsSync(path.join(OUT, e.id + '-fr.jpg')));
+    files(e.id).some((f) => !fs.existsSync(path.join(OUT, f))));
   const browser = todo.length ? await chromium.launch() : null;
   const tab = browser && await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const e of todo) {
@@ -122,6 +139,10 @@ h1{margin:0;font-family:Lora,serif;font-weight:700;font-size:58px;line-height:1.
         let t = 28; while (info.scrollHeight > info.clientHeight && t > 20) { t -= 1; m.style.fontSize = t + 'px'; p.style.fontSize = (t + 4) + 'px'; }
       });
       await tab.screenshot({ path: path.join(OUT, e.id + (lang === 'fr' ? '-fr' : '') + '.jpg'), type: 'jpeg', quality: 78 });
+      fs.writeFileSync(tmp, square(e, lang));
+      await tab.goto('file://' + tmp);
+      await tab.evaluate(() => document.fonts.ready);
+      await tab.locator('.og').screenshot({ path: path.join(OUT, e.id + (lang === 'fr' ? '-fr' : '') + '-sq.jpg'), type: 'jpeg', quality: 80 });
       fs.unlinkSync(tmp);
     }
     manifest[e.id] = fingerprint(e);
@@ -131,11 +152,11 @@ h1{margin:0;font-family:Lora,serif;font-weight:700;font-size:58px;line-height:1.
   const cutoff = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
   for (const e of data.events) {
     if (e.end && e.end < cutoff && manifest[e.id]) {
-      for (const f of [e.id + '.jpg', e.id + '-fr.jpg']) fs.rmSync(path.join(OUT, f), { force: true });
+      for (const f of files(e.id)) fs.rmSync(path.join(OUT, f), { force: true });
       delete manifest[e.id];
     }
   }
   const sorted = Object.fromEntries(Object.keys(manifest).sort().map((k) => [k, manifest[k]]));
   fs.writeFileSync(manifestFile, JSON.stringify(sorted, null, 1) + '\n');
-  console.log(`Share images: made ${todo.length * 2} picture(s) for ${todo.length} event(s).`);
+  console.log(`Share images: made ${todo.length * 4} picture(s) for ${todo.length} event(s).`);
 })().catch((err) => { console.error(err); process.exit(1); });

@@ -498,7 +498,9 @@ var CORE = (function () {
     var url = shareUrl(e), text = shareText(e), tt = t();
     // Phones and tablets: the device's own share sheet (Instagram, WhatsApp, Messages…)
     if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
-      navigator.share({ title: L(e.title) + ' · Bon Plan MTL', text: text, url: url }).catch(function () {});
+      // Only the link (no extra text): then "Copy" gives a clean link that works when pasted in a browser,
+      // and WhatsApp, Telegram, Messages etc. still show the event title, date and price in the link preview.
+      navigator.share({ title: L(e.title) + ' · Bon Plan MTL', url: url }).catch(function () {});
       return;
     }
     closeMenu();

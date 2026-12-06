@@ -12,7 +12,8 @@ A free, personal guide to Montreal shows, music, free events and deals, in Engli
 | `manifest.webmanifest` | Lets the site open like an app after "Add to Home Screen". |
 | `robots.txt` | Asks search engines not to list the site (link-preview bots are allowed, so shared links show a preview). |
 | `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens the site with that event highlighted and gives WhatsApp, Facebook, X etc. a preview with the event's title, date, place and price. |
-| `og.png` | The picture shown in link previews. |
+| `og.png` | The general picture shown in link previews (homepage, or events without their own picture). |
+| `og/` | One preview picture per event (English and French), made automatically by `scripts/make_share_images.js` and the "Share images" GitHub Action whenever `events.json` changes. |
 
 ## What updates by itself
 

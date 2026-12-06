@@ -45,6 +45,12 @@ Deals
 8. Skip sports, private events, parking/VIP packages and anything not in Montreal.
 9. There is no cap on new events per run: add everything that qualifies.
 
+## Share pictures (automatic)
+
+Every event gets its own link-preview picture in `og/` (made by `scripts/make_share_images.js`).
+A GitHub Action makes them automatically after each push that changes `events.json`, so the daily
+agent does not need to do anything. Never edit or delete files in `og/` by hand.
+
 ## events.json format
 
 Top level: `updated` (YYYY-MM-DD), `events[]`, `codes[]`, `sales[]`.

@@ -19,7 +19,7 @@ Shows, music and dance
 - https://grandsballets.com/en/ (performances, promotions, "Je me pointe!")
 - https://www.osm.ca/en/ (concerts, youth/35-and-under prices)
 - https://operademontreal.com/en/ (programs, 18–34 tickets)
-- https://www.orchestre.ca/en/ (Orchestre Métropolitain)
+- https://orchestremetropolitain.com/en/ (Orchestre Métropolitain: concerts, and student / 34-and-under prices at /en/tickets/prices-and-informations/)
 - https://dansedanse.ca/en
 - https://www.mtl.org/en/what-to-do/festivals-and-events and "things to do this month" pages
 - https://www.quartierdesspectacles.com/en/

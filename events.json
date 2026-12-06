@@ -692,6 +692,34 @@
    "ends": "2027-06-06"
   },
   {
+   "org": "Orchestre Métropolitain",
+   "offer": {
+    "en": "50% off",
+    "fr": "50 % de rabais"
+   },
+   "note": {
+    "en": "Students · code STUDENT50 · student ID",
+    "fr": "Étudiants · code STUDENT50 · carte étudiante"
+   },
+   "url": "https://orchestremetropolitain.com/en/tickets/prices-and-informations/",
+   "code": "STUDENT50",
+   "ends": null
+  },
+  {
+   "org": "Orchestre Métropolitain",
+   "offer": {
+    "en": "40% off",
+    "fr": "40 % de rabais"
+   },
+   "note": {
+    "en": "Ages 34 and under · Maison symphonique",
+    "fr": "34 ans et moins · Maison symphonique"
+   },
+   "url": "https://orchestremetropolitain.com/en/tickets/prices-and-informations/",
+   "code": null,
+   "ends": null
+  },
+  {
    "org": "OSM",
    "offer": {
     "en": "35 & under",

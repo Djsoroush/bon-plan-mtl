@@ -7,9 +7,18 @@
 <meta name="theme-color" content="#FFFFFF">
 <title>Bon Plan MTL</title>
 <meta name="description" content="Hand-picked Montreal shows, music, free events and deals.">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bon Plan MTL">
+<meta property="og:title" content="Bon Plan MTL">
+<meta property="og:description" content="Hand-picked Montreal shows, music, free events and deals.">
+<meta property="og:url" content="https://bonplanmtl.pages.dev/">
+<meta property="og:image" content="https://bonplanmtl.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Bon Plan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,7 +117,18 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .card .meta{font-size:14px;color:var(--muted)}
 .card .price{font-size:15px;font-weight:600}
 .card .tag{font-size:14px;font-weight:600;color:var(--muted)} .card .tag.good{color:var(--good)} .card .tag.sold{color:var(--sold);font-weight:700} .sold-txt{color:var(--sold);font-weight:700}
-.card .go{margin-top:auto;padding-top:10px}
+.card .go{margin-top:auto;padding-top:10px;display:flex;gap:8px}
+.card .go a{flex:1}
+.card .go .share,.card .pshare{flex:0 0 44px;width:44px;height:44px;border-radius:10px;background:#FFFFFF;color:var(--ink);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.card .go .share:hover{background:var(--soft)}
+.share svg,.pshare svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card .pshare{display:none}
+.card.hl{outline:3px solid var(--accent);outline-offset:4px;border-radius:16px}
+.smenu{position:fixed;z-index:20;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.16);padding:6px;width:236px}
+.smenu a,.smenu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--ink);text-decoration:none;font-size:14px;text-align:left}
+.smenu a:hover,.smenu button:hover{background:var(--soft)}
+.smenu .ic{width:24px;height:24px;border-radius:6px;color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#FFFFFF;padding:11px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:calc(100% - 32px);text-align:center}
 .card .go a{height:44px;border-radius:10px;background:var(--ink);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
 .empty{padding:24px 0;font-size:16px;color:var(--muted)}
 
@@ -155,6 +175,7 @@ footer .wrap{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bot
   .card .desc,.card .cat,.card .tag{display:none}
   .card .tag.sold{display:block}
   .card .go{display:none}
+  .card .pshare{display:flex;position:relative;z-index:2;width:40px;height:40px;flex:0 0 40px;border-radius:50%;border-color:var(--line)}
   .card .stretch{position:absolute;inset:0}
   .card{position:relative}
   .tip{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13px;margin-top:20px}
@@ -314,7 +335,7 @@ var CORE = (function () {
   var T = {
     en: { navUp: 'Coming up', navCodes: 'Codes & sales', navCal: 'Sale calendar', kicker: 'Montreal · this season', h1: 'Free, cheap and unforgettable.',
       intro: 'Hand-picked shows, music and nights out, with the best deal for each. Every card links to the official site.',
-      searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', official: 'Official site',
+      searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', official: 'Official site', share: 'Share', copy: 'Copy link', copied: 'Link copied', igHint: 'Link copied. Paste it in your Instagram story or message.', via: 'via Bon Plan MTL', email: 'Email',
       wait: 'If a show isn’t urgent, wait for these sales.', foot1: 'Bon Plan MTL · a free guide to Montreal culture', updated: 'Updated', confirm: 'Always confirm on the official site before you buy.',
       tip: 'Tip: tap Share → Add to Home Screen to open this like an app.', empty: 'No events match. Try another word or filter.', showing: 'soonest first',
       groups: { now: 'Now on', week: 'This week', twoweeks: 'Next two weeks', later: 'Later', past: 'Past events' },
@@ -329,7 +350,7 @@ var CORE = (function () {
       tags: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 'Great value', popular: 'Popular', unique: 'Unique', selling: 'Selling fast', onenight: 'One night only', soldout: 'Sold out' } },
     fr: { navUp: 'À venir', navCodes: 'Codes et soldes', navCal: 'Calendrier des soldes', kicker: 'Montréal · cette saison', h1: 'Gratuit, abordable et inoubliable.',
       intro: 'Spectacles, musique et sorties choisis à la main, avec le meilleur rabais pour chacun. Chaque carte mène au site officiel.',
-      searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', official: 'Site officiel',
+      searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', official: 'Site officiel', share: 'Partager', copy: 'Copier le lien', copied: 'Lien copié', igHint: 'Lien copié. Collez-le dans votre story ou message Instagram.', via: 'via Bon Plan MTL', email: 'Courriel',
       wait: 'Si un spectacle n’est pas urgent, attendez ces soldes.', foot1: 'Bon Plan MTL · un guide gratuit de la culture à Montréal', updated: 'Mis à jour le', confirm: 'Confirmez toujours sur le site officiel avant d’acheter.',
       tip: 'Astuce : touchez Partager → Sur l’écran d’accueil pour l’ouvrir comme une app.', empty: 'Aucun événement trouvé. Essayez un autre mot ou filtre.', showing: 'les plus proches d’abord',
       groups: { now: 'En cours', week: 'Cette semaine', twoweeks: 'Dans deux semaines', later: 'Plus tard', past: 'Événements passés' },
@@ -428,6 +449,71 @@ var CORE = (function () {
   function range(n) { var out = []; for (var i = 0; i < n; i++) out.push(new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + i)); return out; }
   function priceKey(e, dir) { return (e.min === null || e.min === undefined) ? Infinity : dir * e.min; }
 
+  // ---- Sharing ----
+  // Each event has its own link on this site (/e/<id>). It opens Bon Plan MTL with that event highlighted.
+  var SHARED = (function () { var m = location.pathname.match(/^\/e\/([^\/?#]+)/); return m ? decodeURIComponent(m[1]) : qs.get('e'); })();
+  var SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  function shareUrl(e) { return location.origin + '/e/' + encodeURIComponent(e.id); }
+  function shareText(e) { return L(e.title) + ' · ' + L(e.when) + ' · ' + e.where + ' · ' + L(e.price); }
+  function shareBtn(e, cls) {
+    var b = h('button', { type: 'button', class: cls, 'aria-label': t().share + ': ' + L(e.title), title: t().share });
+    b.innerHTML = SHARE_ICON;
+    b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); share(e, b); });
+    return b;
+  }
+  function toast(msg) {
+    var old = document.querySelector('.toast'); if (old) old.remove();
+    var el = h('div', { class: 'toast', role: 'status', text: msg }); document.body.append(el);
+    setTimeout(function () { el.remove(); }, 2600);
+  }
+  function copy(text, msg) {
+    var done = function () { toast(msg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { window.prompt(t().copy, text); });
+    else window.prompt(t().copy, text);
+  }
+  function closeMenu() { var m = document.querySelector('.smenu'); if (m) m.remove(); document.removeEventListener('click', closeMenu); }
+  function share(e, btn) {
+    var url = shareUrl(e), text = shareText(e), tt = t();
+    // Phones and tablets: the device's own share sheet (Instagram, WhatsApp, Messages…)
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ title: L(e.title) + ' · Bon Plan MTL', text: text, url: url }).catch(function () {});
+      return;
+    }
+    closeMenu();
+    var u = encodeURIComponent(url), tx = encodeURIComponent(text + ' ' + tt.via);
+    function item(color, letter, label, href) {
+      var a = h('a', { href: href, target: '_blank', rel: 'noopener' }, [h('span', { class: 'ic', text: letter }), h('span', { text: label })]);
+      a.firstChild.style.background = color; a.addEventListener('click', closeMenu); return a;
+    }
+    function act(color, letter, label, fn) {
+      var b = h('button', { type: 'button' }, [h('span', { class: 'ic', text: letter }), h('span', { text: label })]);
+      b.firstChild.style.background = color; b.addEventListener('click', function () { closeMenu(); fn(); }); return b;
+    }
+    var m = h('div', { class: 'smenu', role: 'menu' }, [
+      item('#000000', 'X', 'X', 'https://twitter.com/intent/tweet?text=' + tx + '&url=' + u),
+      item('#1877F2', 'f', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u),
+      item('#25D366', 'W', 'WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url)),
+      item('#0A66C2', 'in', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u),
+      act('#E1306C', 'IG', 'Instagram', function () { copy(url, tt.igHint); }),
+      item('#4A505A', '@', tt.email, 'mailto:?subject=' + encodeURIComponent(L(e.title) + ' · Bon Plan MTL') + '&body=' + encodeURIComponent(text + '\n\n' + url)),
+      act('#15171C', '⧉', tt.copy, function () { copy(url, tt.copied); })
+    ]);
+    m.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    document.body.append(m);
+    var r = btn.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth;
+    var top = r.bottom + 6 + mh > window.innerHeight ? Math.max(8, r.top - mh - 6) : r.bottom + 6;
+    m.style.top = top + 'px'; m.style.left = Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8)) + 'px';
+    setTimeout(function () { document.addEventListener('click', closeMenu); }, 0);
+  }
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeMenu(); });
+  window.addEventListener('scroll', closeMenu, { passive: true });
+  function focusShared() {
+    if (!SHARED || focusShared.done) return;
+    var el = document.getElementById('ev-' + SHARED); if (!el) return;
+    focusShared.done = true;
+    setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
+  }
+
   function card(v) {
     var e = v.e, tt = t(), past = v.bucket === 'past';
     var badges = h('div', { class: 'badges' }, [
@@ -438,7 +524,7 @@ var CORE = (function () {
       e.category !== 'free' ? h('span', { class: 'cat', text: tt.cats[e.category] }) : null
     ]);
     var thumb = h('div', { class: 'thumb art' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })])]);
-    return h('article', { class: 'card' + (past ? ' past' : '') }, [
+    return h('article', { class: 'card' + (past ? ' past' : '') + (e.id === SHARED ? ' hl' : ''), id: 'ev-' + e.id }, [
       thumb,
       h('div', { class: 'body' }, [
         badges,
@@ -447,9 +533,10 @@ var CORE = (function () {
         h('div', { class: 'meta desc', text: L(e.desc) }),
         past ? h('div', { class: 'price', text: tt.ended }) : priceEl(L(e.price)),
         e.tag !== 'free' && !(e.tag === 'soldout' && /sold out|complet/i.test(L(e.price))) ? h('div', { class: 'tag' + (GOOD[e.tag] ? ' good' : '') + (e.tag === 'soldout' ? ' sold' : ''), text: tt.tags[e.tag] || '' }) : null,
-        h('div', { class: 'go' }, [h('a', { href: e.url, target: '_blank', rel: 'noopener', text: tt.official })])
+        h('div', { class: 'go' }, [h('a', { href: e.url, target: '_blank', rel: 'noopener', text: tt.official }), shareBtn(e, 'share')])
       ]),
-      h('a', { class: 'stretch', href: e.url, target: '_blank', rel: 'noopener', 'aria-label': L(e.title) + ' · ' + tt.official })
+      h('a', { class: 'stretch', href: e.url, target: '_blank', rel: 'noopener', 'aria-label': L(e.title) + ' · ' + tt.official }),
+      shareBtn(e, 'pshare')
     ]);
   }
 
@@ -554,7 +641,7 @@ var CORE = (function () {
   document.getElementById('q').addEventListener('input', function (ev) { state.q = ev.target.value; render(); });
 
   render();
-  fetch('events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); })
+  fetch('/events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); focusShared(); })
     .catch(function () { document.getElementById('groups').replaceChildren(h('div', { class: 'empty', text: 'Could not load events. Please refresh.' })); });
 })();
 </script>

@@ -10,7 +10,9 @@ A free, personal guide to Montreal shows, music, free events and deals, in Engli
 | `events.json` | The list of events, codes and sales. **This is the only file you edit to add events.** |
 | `icon.svg`, `icon-*.png` | The ticket-pin logo: browser tab and phone home-screen icons. |
 | `manifest.webmanifest` | Lets the site open like an app after "Add to Home Screen". |
-| `robots.txt` | Asks search engines not to list the site. |
+| `robots.txt` | Asks search engines not to list the site (link-preview bots are allowed, so shared links show a preview). |
+| `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens the site with that event highlighted and gives WhatsApp, Facebook, X etc. a preview with the event's title, date, place and price. |
+| `og.png` | The picture shown in link previews. |
 
 ## What updates by itself
 

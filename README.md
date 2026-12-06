@@ -1,8 +1,94 @@
-# Bon Plan MTL
+<p align="center">
+  <img src="docs/banner.png" alt="Bon Plan MTL — Montreal’s best shows and nights out, for less" width="100%">
+</p>
 
-A free, personal guide to Montreal shows, music, free events and deals, in English and French.
+<p align="center">
+  <a href="https://bonplanmtl.pages.dev"><b>🌐 bonplanmtl.pages.dev</b></a>
+  &nbsp;·&nbsp; 🇬🇧 English &nbsp;·&nbsp; 🇫🇷 Français
+  &nbsp;·&nbsp; 📱 Works on phones &nbsp;·&nbsp; 💸 Free, no ads, no sign-up
+</p>
 
-## Files
+<p align="center">
+  <img alt="Hosted on Cloudflare Pages" src="https://img.shields.io/badge/hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflare&logoColor=white">
+  <img alt="Updated Mon / Wed / Fri" src="https://img.shields.io/badge/updated-Mon%20·%20Wed%20·%20Fri-1E7B4F">
+  <img alt="Bilingual EN / FR" src="https://img.shields.io/badge/bilingual-EN%20%2F%20FR-1F49A6">
+  <img alt="No framework" src="https://img.shields.io/badge/stack-HTML%20·%20JS%20·%20JSON-15171C">
+  <img alt="Posters" src="https://img.shields.io/badge/posters-drawn%20by%20code-C2410C">
+</p>
+
+---
+
+**Bon Plan MTL** (French for *“good deal, Montreal”*) is a hand-picked, bilingual guide to Montreal’s
+shows, music, free events and nights out — with **the best deal for each**: free entry, student and
+18–34 prices, promo codes, presales and seasonal sales. Every event links to its **own official page**,
+and every event has its **own original poster**, drawn automatically in the site’s style.
+
+## ✨ Highlights
+
+| | |
+|---|---|
+| 🎟️ **Hand-picked events** | Ballet, opera, orchestras, jazz, rock, theatre, markets and free events — only good-value or special ones. |
+| 💸 **The best deal for each** | Free, student, 18–34 and 35-and-under prices, promo codes, sales and a yearly *sale calendar*. |
+| 🔥 **Top picks slideshow** | 5 events chosen every day by deal, popularity and urgency (this weekend, last chance). |
+| 🎨 **An original poster for every event** | Drawn by code from a library of ~50 symbols — a midnight clock for *Cinderella*, a jester’s hat for *Rigoletto*, an organ for a Bach recital. No AI images, nothing copied. |
+| 🔗 **Share to any app** | Each event has its own link. Previews show the event’s poster (wide for Telegram/Facebook/X, square for WhatsApp). |
+| 📸 **Instagram story in one tap** | A ready-made 1080×1920 story picture with the event’s link. |
+| 🇬🇧🇫🇷 **Fully bilingual** | Every title, date, price and button in English and French; follows the phone’s language. |
+| 🗓️ **Always up to date by itself** | “Happening now”, “This week”, “Last chance”, “New” and “Sold out” labels change with the date; past events turn grey. |
+| 🔍 **Search & filters** | Category chips with colour codes, price, date, sort, “deals only”. |
+| 📱 **Phone-first** | Clean cards on phones, can be added to the home screen like an app. |
+
+## 🖥️ The site
+
+<p align="center"><img src="docs/screenshot-home.png" alt="Home page with the Top picks slideshow" width="100%"></p>
+<p align="center"><img src="docs/screenshot-list.png" alt="Events list with category colours and filters" width="100%"></p>
+<p align="center"><img src="docs/screenshot-event.png" alt="Event page with its poster, Official site, Share and Instagram story buttons" width="100%"></p>
+
+## 📱 On the phone
+
+<p align="center"><img src="docs/screenshot-phone.png" alt="Bon Plan MTL on a phone: home, list and event page" width="100%"></p>
+
+## 🎨 A poster for every event
+
+Each poster is assembled by `scripts/make_posters.js` from a fixed template and a symbol library,
+using rules that read the event’s title and description. Same event → same poster; two events never
+get the same poster. The logo line sits at exactly the same place on every one.
+
+<p align="center"><img src="docs/posters.png" alt="A dozen automatically drawn posters" width="100%"></p>
+
+## 🔗 Made for sharing
+
+<p align="center"><img src="docs/sharing.png" alt="Link previews for messaging apps and an Instagram story picture" width="100%"></p>
+
+## ⚙️ How it runs by itself
+
+```mermaid
+flowchart LR
+    A["🤖 Update assistant<br/>Mon · Wed · Fri"] -->|"checks official sites,<br/>adds up to 5 events"| B["events.json"]
+    T["🎫 Ticketmaster script<br/>(GitHub Action, daily)"] --> B
+    B --> C["⚙️ GitHub Action<br/>(free, no AI)"]
+    C --> D["🎨 Posters + card drawings<br/>+ Instagram stories"]
+    C --> E["🔗 Link-preview pictures<br/>(EN · FR · WhatsApp)"]
+    C -.->|"if an event needs new art"| F["📬 GitHub issue / email"]
+    D --> G["☁️ Cloudflare Pages<br/>bonplanmtl.pages.dev"]
+    E --> G
+    B --> G
+```
+
+- **Facts only from official pages.** Every event links to its own page on the venue or organiser’s site.
+- **Posters cost nothing to make.** Only new *symbols* ever need a short design session; the rest is code.
+- **No database, no build step.** One HTML file, one JSON file and two small Cloudflare functions.
+
+## 🧰 Built with
+
+Plain **HTML, CSS and JavaScript** (no framework) · **Cloudflare Pages** + Pages Functions ·
+**GitHub Actions** · **Playwright** (to draw posters) · fonts **Lora** and **Inter** (SIL Open Font License).
+
+---
+
+## 🛠️ For maintainers
+
+### Files
 
 | File | What it is |
 |---|---|
@@ -16,23 +102,12 @@ A free, personal guide to Montreal shows, music, free events and deals, in Engli
 | `posters/` | Each event's own poster (event page), card drawing (list) and Instagram story picture, made automatically by `scripts/make_posters.js` (no AI: a symbol library + rules that read each event's title). `needs-art.json` lists events that only got a general scene. |
 | `functions/index.js` | Gives WhatsApp a square link picture for the homepage. |
 | `og-square.png` | The homepage's square link picture for WhatsApp. |
-| `og/` | One preview picture per event (English and French), made automatically by `scripts/make_share_images.js` and the "Share images" GitHub Action whenever `events.json` changes. |
+| `og/` | One preview picture per event (English and French), made automatically by `scripts/make_share_images.js` and the "Posters and share images" GitHub Action whenever `events.json` changes. |
+| `scripts/` | `check_events.py` (checks `events.json`), `make_posters.js` (posters), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |
+| `AGENT_GUIDE.md` | The rules the update assistant follows (sources, facts only from official pages, EN + FR, never delete events). |
+| `docs/` | The pictures in this README. |
 
-## What updates by itself
-
-The site reads today's date every time it opens, so these change automatically:
-
-- "Happening now", "This week", "Next week" and month labels
-- The groups: Now on → This week → Next two weeks → Later → Past events
-- Past events turn grey and move to "Past events" (kept for one year)
-- Pick of the weekend: chosen from events on this Saturday or Sunday, favouring free events and deals
-- "New" badge: events added in the last 2 days
-- "Last chance" badge: events ending within 3 days
-- Codes that have ended turn grey and move to the end
-
-To test another date, open the site with `?today=2027-01-10` at the end of the address.
-
-## Adding an event
+### Adding an event by hand
 
 Copy one block in `events.json` and change it:
 
@@ -56,23 +131,23 @@ Copy one block in `events.json` and change it:
 }
 ```
 
-- `category`: `free`, `deals`, `shows`, `music` or `nights`
-- `tag`: `free`, `best`, `promo`, `value`, `popular`, `unique`, `selling` or `onenight`
+- `category`: `free`, `shows`, `music` or `nights`
+- `tag`: `free`, `best`, `promo`, `value`, `popular`, `unique`, `selling`, `onenight` or `soldout`
 - `lang`: `"fr"` for shows in French (shows the "In French" tag), otherwise `null`
 - `recurring`: `null`, `"any"` (most nights) or `"weekly:1"` (every Monday; 0 = Sunday … 6 = Saturday)
 - `added`: the day you add it (for the "New" badge)
-- `image`: reserved for real posters later
+- `image`: always `null` (posters are drawn automatically; real posters are never copied)
 
-## Publishing for free (GitHub + Cloudflare Pages)
 
-1. Create a **private** repository on GitHub and upload all these files.
-2. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git**, and choose the repository.
-3. Build settings: framework **None**, build command **empty**, output directory **/**.
-4. Choose the project name carefully. It becomes the address (`name.pages.dev`), and it can't be renamed later.
-5. Every time you change a file on GitHub, the site updates in about a minute.
+### Testing another date
 
-Optional: to make the site login-only, add **Cloudflare Access** (Zero Trust, free for up to 50 people) for your `pages.dev` address.
+Open the site with `?today=2027-01-10` at the end of the address to see it as it will look that day.
 
-## Next step (later)
+### Publishing
 
-A GitHub Actions script that updates `events.json` automatically every 2 days from the Ticketmaster API, venue pages and newsletters, including real poster images in the `image` field.
+The site is published by **Cloudflare Pages** from the `main` branch: every push goes live in about a minute.
+The `preview` branch is published separately at `preview.bonplanmtl.pages.dev`, for checking changes first.
+
+---
+
+<p align="center"><sub>Made with ❤️ in Montréal · Always confirm dates and prices on the official site before buying.</sub></p>

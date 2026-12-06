@@ -10,9 +10,12 @@ workflows in a daily run.
 
 A short, hand-picked list of Montreal shows, music, free events and nights out — with the
 **best deal** for each (free, youth 18–34 / student rates, promo codes, presales, sales).
-The site must be **complete**: add every real Montreal show, concert, free event and night out
-you find on the sources, including ones with no special deal and ones that are sold out
-(use tag `soldout` and say "Sold out" / "Complet" in `price`). Highlight the best deals with tags.
+Add **up to 5 new events per run** (the site is updated Monday, Wednesday and Friday). Choose the 5 best
+new ones you find: real Montreal shows, concerts, free events and nights out — best deals, free events,
+unique or popular shows and events happening soon first. An event without a special deal or one that
+is sold out can still be one of the 5 if it is important (for sold out, use tag `soldout` and say
+"Sold out" / "Complet" in `price`). Highlight the best deals with tags. Updating existing events
+(dates, prices, sold out) and adding codes/sales does not count toward the 5.
 
 ## Sources to check every run
 
@@ -43,7 +46,7 @@ Deals
    cancellation — for a cancellation, add " (cancelled)" / " (annulé)" to the title).
 7. **Do not touch** events with `"source": "ticketmaster"`; another script manages them.
 8. Skip sports, private events, parking/VIP packages and anything not in Montreal.
-9. There is no cap on new events per run: add everything that qualifies.
+9. At most 5 new events per run; pick the best ones and leave the rest for the next run.
 
 ## Share pictures (automatic)
 

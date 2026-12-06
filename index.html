@@ -123,7 +123,29 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .card .go .share:hover{background:var(--soft)}
 .share svg,.pshare svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card .pshare{display:none}
-.card.hl{outline:3px solid var(--accent);outline-offset:4px;border-radius:16px}
+.card h4 a{color:inherit;text-decoration:none} .card h4 a:hover{text-decoration:underline}
+.sheet-bg{position:fixed;inset:0;z-index:15;background:rgba(21,23,28,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.sheet{background:#FFFFFF;border-radius:20px;width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sheet:focus{outline:none}
+.sheet .thumb{position:relative;height:200px}
+.sheet .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:#FFFFFF;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sheet .sbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}
+.sheet h2{margin:0;font-family:var(--serif);font-size:28px;line-height:1.15}
+.sheet .meta{font-size:15px;color:var(--muted)}
+.sheet .desc{font-size:16px}
+.sheet .price{font-size:17px;font-weight:600}
+.sheet .tag{font-size:14px;font-weight:600;color:var(--muted)} .sheet .tag.good{color:var(--good)} .sheet .tag.sold{color:var(--sold);font-weight:700}
+.sheet .acts{display:flex;gap:8px;margin-top:8px}
+.sheet .acts .off{flex:1;height:50px;border-radius:12px;background:var(--ink);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+.sheet .acts .share{flex:0 0 50px;width:50px;height:50px;border-radius:12px;background:#FFFFFF;color:var(--ink);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.sheet .all{margin-top:4px;background:none;border:0;color:var(--accent);font-weight:600;font-size:15px;padding:10px 0;text-align:center}
+.sheet .src{font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:700px){
+  .sheet-bg{align-items:flex-end;padding:0}
+  .sheet{border-radius:20px 20px 0 0;max-width:none;max-height:92vh;padding-bottom:env(safe-area-inset-bottom)}
+  .sheet .thumb{height:150px}
+  .sheet h2{font-size:24px}
+}
 .smenu{position:fixed;z-index:20;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.16);padding:6px;width:236px}
 .smenu a,.smenu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--ink);text-decoration:none;font-size:14px;text-align:left}
 .smenu a:hover,.smenu button:hover{background:var(--soft)}
@@ -216,7 +238,7 @@ footer .wrap{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bot
           <input id="q" type="search" autocomplete="off" enterkeyhint="search">
         </label>
       </div>
-      <a class="pick" id="pick" target="_blank" rel="noopener" hidden></a>
+      <a class="pick" id="pick" hidden></a>
     </div>
   </section>
 
@@ -335,7 +357,7 @@ var CORE = (function () {
   var T = {
     en: { navUp: 'Coming up', navCodes: 'Codes & sales', navCal: 'Sale calendar', kicker: 'Montreal · this season', h1: 'Free, cheap and unforgettable.',
       intro: 'Hand-picked shows, music and nights out, with the best deal for each. Every card links to the official site.',
-      searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', official: 'Official site', share: 'Share', copy: 'Copy link', copied: 'Link copied', igHint: 'Link copied. Paste it in your Instagram story or message.', via: 'via Bon Plan MTL', email: 'Email',
+      searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', official: 'Official site', share: 'Share', copy: 'Copy link', copied: 'Link copied', igHint: 'Link copied. Paste it in your Instagram story or message.', via: 'via Bon Plan MTL', email: 'Email', close: 'Close', seeAll: 'See all events on Bon Plan MTL', more: 'Details', src: 'Dates and prices from the official site. Always confirm before buying.',
       wait: 'If a show isn’t urgent, wait for these sales.', foot1: 'Bon Plan MTL · a free guide to Montreal culture', updated: 'Updated', confirm: 'Always confirm on the official site before you buy.',
       tip: 'Tip: tap Share → Add to Home Screen to open this like an app.', empty: 'No events match. Try another word or filter.', showing: 'soonest first',
       groups: { now: 'Now on', week: 'This week', twoweeks: 'Next two weeks', later: 'Later', past: 'Past events' },
@@ -350,7 +372,7 @@ var CORE = (function () {
       tags: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 'Great value', popular: 'Popular', unique: 'Unique', selling: 'Selling fast', onenight: 'One night only', soldout: 'Sold out' } },
     fr: { navUp: 'À venir', navCodes: 'Codes et soldes', navCal: 'Calendrier des soldes', kicker: 'Montréal · cette saison', h1: 'Gratuit, abordable et inoubliable.',
       intro: 'Spectacles, musique et sorties choisis à la main, avec le meilleur rabais pour chacun. Chaque carte mène au site officiel.',
-      searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', official: 'Site officiel', share: 'Partager', copy: 'Copier le lien', copied: 'Lien copié', igHint: 'Lien copié. Collez-le dans votre story ou message Instagram.', via: 'via Bon Plan MTL', email: 'Courriel',
+      searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', official: 'Site officiel', share: 'Partager', copy: 'Copier le lien', copied: 'Lien copié', igHint: 'Lien copié. Collez-le dans votre story ou message Instagram.', via: 'via Bon Plan MTL', email: 'Courriel', close: 'Fermer', seeAll: 'Voir tous les événements sur Bon Plan MTL', more: 'Détails', src: 'Dates et prix du site officiel. Confirmez toujours avant d’acheter.',
       wait: 'Si un spectacle n’est pas urgent, attendez ces soldes.', foot1: 'Bon Plan MTL · un guide gratuit de la culture à Montréal', updated: 'Mis à jour le', confirm: 'Confirmez toujours sur le site officiel avant d’acheter.',
       tip: 'Astuce : touchez Partager → Sur l’écran d’accueil pour l’ouvrir comme une app.', empty: 'Aucun événement trouvé. Essayez un autre mot ou filtre.', showing: 'les plus proches d’abord',
       groups: { now: 'En cours', week: 'Cette semaine', twoweeks: 'Dans deux semaines', later: 'Plus tard', past: 'Événements passés' },
@@ -505,13 +527,83 @@ var CORE = (function () {
     m.style.top = top + 'px'; m.style.left = Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8)) + 'px';
     setTimeout(function () { document.addEventListener('click', closeMenu); }, 0);
   }
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeMenu(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && document.querySelector('.smenu')) { closeMenu(); ev.stopImmediatePropagation(); } }, true);
   window.addEventListener('scroll', closeMenu, { passive: true });
-  function focusShared() {
-    if (!SHARED || focusShared.done) return;
-    var el = document.getElementById('ev-' + SHARED); if (!el) return;
-    focusShared.done = true;
-    setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
+
+  // ---- Event page on Bon Plan MTL (opens before the official site) ----
+  // Opened by: a shared link (/e/<id>), tapping a card on a phone, the event title, or the pick of the weekend.
+  var OPEN = null, PUSHED = false, BASE_TITLE = document.title;
+  function evLink(e) { return '/e/' + encodeURIComponent(e.id); }
+  function findEv(id) { return DATA && DATA.events.filter(function (x) { return x.id === id; })[0]; }
+  function openEvent(e, push) {
+    if (!e) return;
+    closeMenu();
+    if (push) { history.pushState({ e: e.id }, '', evLink(e)); PUSHED = true; }
+    OPEN = e.id; drawSheet();
+  }
+  function drawSheet() {
+    var old = document.querySelector('.sheet-bg'); if (old) old.remove();
+    var e = OPEN && findEv(OPEN);
+    if (!e) { document.body.style.overflow = ''; document.title = BASE_TITLE; return; }
+    var v = view(e), tt = t(), past = v.bucket === 'past';
+    var x = h('button', { type: 'button', class: 'x', 'aria-label': tt.close, text: '×' });
+    x.addEventListener('click', closeEvent);
+    var all = h('button', { type: 'button', class: 'all', text: tt.seeAll });
+    all.addEventListener('click', closeEvent);
+    var showTag = e.tag && e.tag !== 'free' && !(e.tag === 'soldout' && /sold out|complet/i.test(L(e.price)));
+    var sheet = h('div', { class: 'sheet', tabindex: '-1', role: 'dialog', 'aria-modal': 'true', 'aria-label': L(e.title) }, [
+      h('div', { class: 'thumb art' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })]), x]),
+      h('div', { class: 'sbody' }, [
+        h('div', { class: 'badges' }, [
+          h('span', { class: 'badge ' + v.cls, text: v.soon }),
+          v.last ? h('span', { class: 'badge last', text: tt.lastTag }) : null,
+          e.lang === 'fr' ? h('span', { class: 'badge fr', text: tt.frTag }) : null,
+          e.category !== 'free' ? h('span', { class: 'cat', text: tt.cats[e.category] }) : null
+        ]),
+        h('h2', { text: L(e.title) }),
+        h('div', { class: 'meta', text: L(e.when) + ' · ' + e.where }),
+        h('div', { class: 'desc', text: L(e.desc) }),
+        past ? h('div', { class: 'price', text: tt.ended }) : priceEl(L(e.price)),
+        showTag ? h('div', { class: 'tag' + (GOOD[e.tag] ? ' good' : '') + (e.tag === 'soldout' ? ' sold' : ''), text: tt.tags[e.tag] || '' }) : null,
+        h('div', { class: 'acts' }, [h('a', { class: 'off', href: e.url, target: '_blank', rel: 'noopener', text: tt.official }), shareBtn(e, 'share')]),
+        all,
+        h('div', { class: 'src', text: tt.src })
+      ])
+    ]);
+    var bg = h('div', { class: 'sheet-bg' }, [sheet]);
+    bg.addEventListener('click', function (ev) { if (ev.target === bg) closeEvent(); });
+    document.body.append(bg);
+    document.body.style.overflow = 'hidden';
+    document.title = L(e.title) + ' · Bon Plan MTL';
+    sheet.focus({ preventScroll: true });
+  }
+  function closeEvent() {
+    if (!OPEN) return;
+    var id = OPEN; OPEN = null; closeMenu(); drawSheet();
+    if (PUSHED) { PUSHED = false; history.back(); }
+    else history.replaceState(null, '', '/' + location.search.replace(/([?&])e=[^&]*&?/, '$1').replace(/[?&]$/, ''));
+    var el = document.getElementById('ev-' + id);
+    if (el) el.scrollIntoView({ block: 'center' });
+  }
+  window.addEventListener('popstate', function () {
+    var m = location.pathname.match(/^\/e\/([^\/?#]+)/);
+    PUSHED = false;
+    OPEN = m ? decodeURIComponent(m[1]) : null; drawSheet();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeEvent(); });
+  function openShared() {
+    if (!SHARED || openShared.done) return;
+    openShared.done = true;
+    if (findEv(SHARED)) { OPEN = SHARED; drawSheet(); }
+    else history.replaceState(null, '', '/');
+  }
+  function evAnchor(e, attrs, kids) {
+    var a = h('a', Object.assign({ href: evLink(e) }, attrs), kids);
+    a.addEventListener('click', function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+      ev.preventDefault(); openEvent(e, true);
+    });
+    return a;
   }
 
   function card(v) {
@@ -524,18 +616,18 @@ var CORE = (function () {
       e.category !== 'free' ? h('span', { class: 'cat', text: tt.cats[e.category] }) : null
     ]);
     var thumb = h('div', { class: 'thumb art' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })])]);
-    return h('article', { class: 'card' + (past ? ' past' : '') + (e.id === SHARED ? ' hl' : ''), id: 'ev-' + e.id }, [
+    return h('article', { class: 'card' + (past ? ' past' : ''), id: 'ev-' + e.id }, [
       thumb,
       h('div', { class: 'body' }, [
         badges,
-        h('h4', { text: L(e.title) }),
+        h('h4', null, [evAnchor(e, { text: L(e.title) })]),
         h('div', { class: 'meta', text: L(e.when) + ' · ' + e.where }),
         h('div', { class: 'meta desc', text: L(e.desc) }),
         past ? h('div', { class: 'price', text: tt.ended }) : priceEl(L(e.price)),
         e.tag !== 'free' && !(e.tag === 'soldout' && /sold out|complet/i.test(L(e.price))) ? h('div', { class: 'tag' + (GOOD[e.tag] ? ' good' : '') + (e.tag === 'soldout' ? ' sold' : ''), text: tt.tags[e.tag] || '' }) : null,
         h('div', { class: 'go' }, [h('a', { href: e.url, target: '_blank', rel: 'noopener', text: tt.official }), shareBtn(e, 'share')])
       ]),
-      h('a', { class: 'stretch', href: e.url, target: '_blank', rel: 'noopener', 'aria-label': L(e.title) + ' · ' + tt.official }),
+      evAnchor(e, { class: 'stretch', 'aria-label': L(e.title) + ' · ' + tt.more }),
       shareBtn(e, 'pshare')
     ]);
   }
@@ -552,7 +644,8 @@ var CORE = (function () {
     var p = CORE.pick(DATA.events, TODAY), pickEl = document.getElementById('pick');
     pickEl.replaceChildren();
     if (p) {
-      pickEl.hidden = false; pickEl.href = p.url;
+      pickEl.hidden = false; pickEl.href = evLink(p);
+      pickEl.onclick = function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); openEvent(p, true); };
       pickEl.append(h('div', { class: 'art' }, [svgArt(p.category)]), h('div', { class: 'body' }, [
         h('span', { class: 'label', text: tt.pick + ' · ' + L(p.price) }),
         h('span', { class: 'title', text: L(p.title) }),
@@ -641,7 +734,7 @@ var CORE = (function () {
   document.getElementById('q').addEventListener('input', function (ev) { state.q = ev.target.value; render(); });
 
   render();
-  fetch('/events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); focusShared(); })
+  fetch('/events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); openShared(); })
     .catch(function () { document.getElementById('groups').replaceChildren(h('div', { class: 'empty', text: 'Could not load events. Please refresh.' })); });
 })();
 </script>

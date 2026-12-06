@@ -26,7 +26,7 @@
 <style>
 :root{
   --ink:#15171C; --muted:#4A505A; --line:#E4E6EA; --soft:#F3F4F6; --accent:#C2410C; --accent-dark:#9A3412;
-  --good:#1E7B4F; --sold:#C62828; --blue:#1F6FB2; --french:#1F49A6; --grey:#8A8F99;
+  --good:#1E7B4F; --sold:#C62828; --c-shows:#8E2C48; --c-music:#2E8B8B; --c-free:#1E7B4F; --c-nights:#4F46A5; --blue:#1F6FB2; --french:#1F49A6; --grey:#8A8F99;
   --serif:"Fraunces", Georgia, serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 *{box-sizing:border-box}
@@ -102,6 +102,10 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .card{flex:1 1 320px;max-width:100%;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#FFFFFF}
 .card.past{opacity:.55}
 .card .thumb{position:relative;height:170px}
+.thumb::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--cat,transparent)}
+.cat{color:var(--cat,var(--muted))!important}
+.chips .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.chips button[aria-pressed="true"] .dot{box-shadow:0 0 0 2px #FFFFFF}
 .art svg{display:block;width:100%;height:100%}
 .date{position:absolute;left:12px;top:12px;background:#FFFFFF;border-radius:10px;width:58px;padding:6px 0;display:flex;flex-direction:column;align-items:center}
 .date .m{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--accent)}
@@ -128,6 +132,12 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .sheet{background:#FFFFFF;border-radius:20px;width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .sheet:focus{outline:none}
 .sheet .thumb{position:relative;height:200px}
+.sheet .pwrap{position:relative}
+.sheet .poster{display:block;width:100%;height:auto;aspect-ratio:4/5;background:var(--soft)}
+@media (min-width:701px){
+  .sheet.has-poster{max-width:900px;display:grid;grid-template-columns:400px 1fr;align-items:start}
+  .sheet.has-poster .sbody{padding:28px 30px}
+}
 .sheet .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:#FFFFFF;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .sheet .sbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}
 .sheet h2{margin:0;font-family:var(--serif);font-size:28px;line-height:1.15}
@@ -145,6 +155,8 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
   .sheet{border-radius:20px 20px 0 0;max-width:none;max-height:92vh;padding-bottom:env(safe-area-inset-bottom)}
   .sheet .thumb{height:150px}
   .sheet h2{font-size:24px}
+  .sheet.has-poster h2,.sheet.has-poster .sbody > .meta{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .sheet.has-poster .sbody{padding-top:16px}
 }
 .smenu{position:fixed;z-index:20;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.16);padding:6px;width:236px}
 .smenu a,.smenu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--ink);text-decoration:none;font-size:14px;text-align:left}
@@ -553,14 +565,14 @@ var CORE = (function () {
     var all = h('button', { type: 'button', class: 'all', text: tt.seeAll });
     all.addEventListener('click', closeEvent);
     var showTag = e.tag && e.tag !== 'free' && !(e.tag === 'soldout' && /sold out|complet/i.test(L(e.price)));
-    var sheet = h('div', { class: 'sheet', tabindex: '-1', role: 'dialog', 'aria-modal': 'true', 'aria-label': L(e.title) }, [
-      h('div', { class: 'thumb art' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })]), x]),
+    var sheet = h('div', { class: 'sheet has-poster', tabindex: '-1', role: 'dialog', 'aria-modal': 'true', 'aria-label': L(e.title) }, [
+      posterOrArt(e, v, x),
       h('div', { class: 'sbody' }, [
         h('div', { class: 'badges' }, [
           h('span', { class: 'badge ' + v.cls, text: v.soon }),
           v.last ? h('span', { class: 'badge last', text: tt.lastTag }) : null,
           e.lang === 'fr' ? h('span', { class: 'badge fr', text: tt.frTag }) : null,
-          e.category !== 'free' ? h('span', { class: 'cat', text: tt.cats[e.category] }) : null
+          h('span', { class: 'cat', style: '--cat:var(--c-' + e.category + ')', text: tt.cats[e.category] })
         ]),
         h('h2', { text: L(e.title) }),
         h('div', { class: 'meta', text: L(e.when) + ' · ' + e.where }),
@@ -578,6 +590,15 @@ var CORE = (function () {
     document.body.style.overflow = 'hidden';
     document.title = L(e.title) + ' · Bon Plan MTL';
     sheet.focus({ preventScroll: true });
+  }
+  // The event's own poster (posters/<id>.jpg) if it has one; otherwise the category picture.
+  function posterOrArt(e, v, x) {
+    var art = function () { return h('div', { class: 'thumb art', style: '--cat:var(--c-' + e.category + ')' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })])]); };
+    var box = h('div', { class: 'pwrap' }, [x]);
+    var img = h('img', { class: 'poster', src: '/posters/' + encodeURIComponent(e.id) + '.jpg', alt: '' });
+    img.addEventListener('error', function () { img.replaceWith(art()); var sh = box.closest('.sheet'); if (sh) sh.classList.remove('has-poster'); });
+    box.insertBefore(img, x);
+    return box;
   }
   function closeEvent() {
     if (!OPEN) return;
@@ -615,9 +636,9 @@ var CORE = (function () {
       v.last ? h('span', { class: 'badge last', text: tt.lastTag }) : null,
       v.isNew && !past ? h('span', { class: 'badge new', text: tt.newTag }) : null,
       e.lang === 'fr' ? h('span', { class: 'badge fr', text: tt.frTag }) : null,
-      e.category !== 'free' ? h('span', { class: 'cat', text: tt.cats[e.category] }) : null
+      h('span', { class: 'cat', style: '--cat:var(--c-' + e.category + ')', text: tt.cats[e.category] })
     ]);
-    var thumb = h('div', { class: 'thumb art' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })])]);
+    var thumb = h('div', { class: 'thumb art', style: '--cat:var(--c-' + e.category + ')' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })])]);
     return h('article', { class: 'card' + (past ? ' past' : ''), id: 'ev-' + e.id }, [
       thumb,
       h('div', { class: 'body' }, [
@@ -671,7 +692,7 @@ var CORE = (function () {
     var chips = document.getElementById('chips');
     chips.setAttribute('aria-label', tt.navUp);
     chips.replaceChildren.apply(chips, Object.keys(tt.chips).map(function (k) {
-      var b = h('button', { type: 'button', 'aria-pressed': String(state.chip === k), text: tt.chips[k] });
+      var b = h('button', { type: 'button', 'aria-pressed': String(state.chip === k) }, [k !== 'all' ? h('span', { class: 'dot', style: 'background:var(--c-' + k + ')' }) : null, document.createTextNode(tt.chips[k])]);
       b.addEventListener('click', function () { state.chip = k; render(); });
       return b;
     }));

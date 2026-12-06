@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'og');
 const FONTS = path.join(__dirname, 'fonts');
-const TEMPLATE_VERSION = '5'; // bump to redraw every picture after a design change
+const TEMPLATE_VERSION = '6'; // bump to redraw every picture after a design change
 
 // Re-use the site's own artwork and labels from index.html, so the pictures always match the site.
 const site = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -24,6 +24,10 @@ const ART = Function('return ' + site.match(/var ART = (\{[\s\S]*?\n  \});/)[1])
 const MON = Function('return ' + site.match(/var MON = (\{[^\n]*\});/)[1])();
 const tagObjs = site.match(/tags: \{[^}]*\}/g).map((s) => Function('return {' + s + '}')().tags);
 const TAGS = { en: tagObjs[0], fr: tagObjs[1] };
+// The site's Montreal skyline, in one light grey, drawn along the line above the logo.
+const SKY = site.match(/<div class="bg">(<svg[\s\S]*?<\/svg>)<\/div>/)[1]
+  .replace(/<svg [^>]*>/, '<svg class="sky" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax meet">')
+  .replace(/fill="#[0-9A-Fa-f]{6}"/g, 'fill="#C9CDD4"').replace(/stroke="#[0-9A-Fa-f]{6}"/g, 'stroke="#C9CDD4"');
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'events.json'), 'utf8'));
 const manifestFile = path.join(OUT, 'manifest.json');
@@ -86,13 +90,14 @@ function page(e, lang) {
 h1{margin:0;font-family:Lora,serif;font-weight:700;font-size:58px;line-height:1.08}
 .meta{margin-top:18px;font:500 28px Inter;color:#4A505A;line-height:1.3}
 .price{margin-top:14px;font:800 32px Inter;line-height:1.25}.sold{color:#C62828}
-.foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:14px;font:700 28px Inter}
+.skyline{margin-top:auto;padding-top:16px}.skyline .sky{display:block;width:100%;height:auto;aspect-ratio:1600/260}
+.foot{border-top:3px solid #C9CDD4;padding-top:16px;display:flex;align-items:center;gap:14px;font:700 28px Inter}
 .foot .logo{width:78px;height:44px}.foot small{font:500 22px Inter;color:#8A8F99;margin-left:auto}
 </style></head><body><div class="og">
 <div class="art">${cardArt(e) || artSvg(e.category)}${dateBox}</div>
 <div class="info">${chip}<h1>${esc(pick(e.title, lang))}</h1>
 <div class="meta">${esc(pick(e.when, lang))} · ${esc(e.where)}</div><div class="price">${price}</div>
-<div class="foot">${LOGO}Bon Plan MTL<small>bonplanmtl.pages.dev</small></div></div></div>
+<div class="skyline">${SKY}</div><div class="foot">${LOGO}Bon Plan MTL<small>bonplanmtl.pages.dev</small></div></div></div>
 </body></html>`;
 }
 

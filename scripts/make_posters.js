@@ -14,7 +14,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { chromium } = require('playwright');
 const REPO = path.join(__dirname, '..'), OUT = path.join(REPO, 'posters'), FONTS = path.join(__dirname, 'fonts');
-const TEMPLATE_VERSION = '2';
+const TEMPLATE_VERSION = '3';
 const C = { ink: '#15171C', cream: '#F2EDE4', yellow: '#F2C14E', orange: '#C2410C', teal: '#2E8B8B', teal2: '#267A7A', green: '#1E7B4F', blue: '#1F6FB2', plum: '#8E2C48', purple: '#2B2140', navy: '#1B1E3A', red: '#B3141A', wine: '#5A1424', glass: '#BFE6EE' };
 // ---------- seeded randomness (same event -> same poster) ----------
 function rng(seed) { let h = crypto.createHash('md5').update(seed).digest(); let i = 0; return () => { const v = h.readUInt32LE(i % 12) / 4294967296; i += 4; if (i >= 12) { h = crypto.createHash('md5').update(h).digest(); i = 0; } return v; }; }
@@ -271,30 +271,30 @@ const TAG = { en: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const LOGO = '<svg viewBox="8 26 84 48" class="logo"><path d="M14 30h72v12a8 8 0 0 0 0 16v12H14V58a8 8 0 0 0 0-16z" fill="#C2410C"/><path d="M50 36c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#FFFFFF"/><circle cx="50" cy="47" r="4.5" fill="#C2410C"/></svg>';
 const font = (f) => 'file://' + path.join(FONTS, f);
-// Fixed layout: every poster and story picture has the same slots in the same places
-// (title: up to 2 lines · other-language title: 1 line · date & place: 1 line · deal & price: 1 line · logo).
-// Text that is too long shrinks inside its own slot (then ends with "…"); a missing line leaves its slot empty.
+// Layout: the logo line (logo · Bon Plan MTL · address) is always at the same distance from the bottom.
+// Above it, the text sits in the same places on every poster (title · other-language title · date & place ·
+// deal & price). When an event has a lot of text, the text block grows upward into the picture — only as much
+// as needed — instead of squeezing the letters.
 const CSS = `@font-face{font-family:Lora;src:url("${font('Lora-Variable.ttf')}");font-weight:400 700}
 @font-face{font-family:Inter;src:url("${font('Inter-Medium.otf')}");font-weight:500}@font-face{font-family:Inter;src:url("${font('Inter-Bold.otf')}");font-weight:700}@font-face{font-family:Inter;src:url("${font('Inter-ExtraBold.otf')}");font-weight:800}
 *{box-sizing:border-box}body{margin:0}.p{position:relative;overflow:hidden;font-family:Inter;color:${C.cream}}.p>.art{position:absolute;left:0;top:0;overflow:hidden}
-.band{position:absolute;left:0;right:0;bottom:0}
-.slot{position:absolute;left:var(--pad);right:var(--pad);overflow:hidden}
+.band{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:var(--top) var(--pad) var(--foot)}
 .t{font-family:Lora,serif;font-weight:700;line-height:1.04;display:flex;align-items:flex-end}
-.t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.one{white-space:nowrap;text-overflow:ellipsis}
+.t span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fr,.info{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fr{font-family:Lora,serif;font-style:italic;font-weight:500;color:${C.yellow}}
 .info{font-weight:500;opacity:.9}
-.row{display:flex;gap:.6em;align-items:center;white-space:nowrap}.row .price{overflow:hidden;text-overflow:ellipsis;font-weight:800;min-width:0}
+.row{display:flex;flex-wrap:wrap;column-gap:.6em;row-gap:.25em;align-items:center}.row .price{font-weight:800}
 .chip{flex-shrink:0;font-weight:800;color:#fff;border-radius:.45em;padding:.25em .55em;text-transform:uppercase;font-size:.78em}.sold{color:#FF6B6B}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;opacity:.92;border-top:2px solid rgba(242,237,228,.22);padding-top:var(--bt)}.brand small{margin-left:auto;font-weight:500;opacity:.8}
-.poster{--pad:52px;--bt:12px;width:800px;height:1000px}.poster .art{width:800px;height:650px}.poster .band{height:350px}
-.poster .t{top:26px;height:138px;font-size:64px}.poster .fr{top:170px;height:40px;font-size:28px;line-height:40px}
-.poster .info{top:214px;height:34px;font-size:23px;line-height:34px}.poster .row{top:254px;height:40px;font-size:24px}
-.poster .brand{top:300px;height:44px;font-size:19px}.poster .logo{width:50px;height:28px}.poster .brand small{display:none}
-.story{--pad:72px;--bt:22px;width:1080px;height:1920px}.story .art{width:1080px;height:1250px}.story .band{height:670px}
-.story .t{top:50px;height:236px;font-size:104px}.story .fr{top:298px;height:62px;font-size:44px;line-height:62px}
-.story .info{top:378px;height:52px;font-size:36px;line-height:52px}.story .row{top:448px;height:62px;font-size:38px}
-.story .brand{top:556px;height:96px;font-size:32px}.story .logo{width:80px;height:46px}.story .brand small{font-size:28px}`;
+.brand{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--bb);display:flex;align-items:center;gap:12px;font-weight:700;opacity:.92;border-top:2px solid rgba(242,237,228,.22);padding-top:var(--bt)}.brand small{margin-left:auto;font-weight:500;opacity:.8}
+.poster{--pad:52px;--top:26px;--foot:56px;--bb:6px;--bt:12px;width:800px;height:1000px}.poster .art{width:800px;height:650px}.poster .band{min-height:350px}
+.poster .t{min-height:138px;font-size:64px}.poster .fr{min-height:40px;margin-top:6px;font-size:28px;line-height:40px}
+.poster .info{min-height:34px;margin-top:4px;font-size:23px;line-height:34px}.poster .row{min-height:40px;margin-top:6px;font-size:24px;line-height:1.3}
+.poster .brand{height:44px;font-size:19px}.poster .logo{width:50px;height:28px}.poster .brand small{display:none}
+.story{--pad:72px;--top:50px;--foot:160px;--bb:18px;--bt:22px;width:1080px;height:1920px}.story .art{width:1080px;height:1250px}.story .band{min-height:670px}
+.story .t{min-height:236px;font-size:104px}.story .fr{min-height:62px;margin-top:12px;font-size:44px;line-height:62px}
+.story .info{min-height:52px;margin-top:18px;font-size:36px;line-height:52px}.story .row{min-height:62px;margin-top:18px;font-size:38px;line-height:1.3}
+.story .brand{height:96px;font-size:32px}.story .logo{width:80px;height:46px}.story .brand small{font-size:28px}`;
 function textBand(e, pal, lang, showLink) {
   const L = (o) => (o && (o[lang] || o.en)) || '';
   const other = lang === 'fr' ? e.title.en : e.title.fr;
@@ -303,20 +303,18 @@ function textBand(e, pal, lang, showLink) {
   const tc = tag === 'soldout' ? '#C62828' : GOOD[tag] ? C.green : C.orange;
   const price = esc(L(e.price)).replace(/(sold out|complets?|full)/gi, '<span class="sold">$1</span>');
   return `<div class="band" style="background:${pal.band}">
-  <div class="slot t"><span>${esc(L(e.title))}</span></div>
-  <div class="slot fr one">${sub}</div>
-  <div class="slot info one">${esc(L(e.when))} · ${esc(e.where)}</div>
-  <div class="slot row">${tag ? `<span class="chip" style="background:${tc}">${esc(TAG[lang][tag] || '')}</span>` : ''}<span class="price">${price}</span></div>
-  <div class="slot brand">${LOGO}Bon Plan MTL${showLink ? `<small>bonplanmtl.pages.dev/e/${esc(e.id)}</small>` : ''}</div></div>`;
+  <div class="t"><span>${esc(L(e.title))}</span></div>
+  <div class="fr">${sub}</div>
+  <div class="info">${esc(L(e.when))} · ${esc(e.where)}</div>
+  <div class="row">${tag ? `<span class="chip" style="background:${tc}">${esc(TAG[lang][tag] || '')}</span>` : ''}<span class="price">${price}</span></div>
+  <div class="brand">${LOGO}Bon Plan MTL${showLink ? `<small>bonplanmtl.pages.dev/e/${esc(e.id)}</small>` : ''}</div></div>`;
 }
-// Shrinks each slot's text until it fits its slot (never moves the slot).
+// Only very long titles (more than 3 lines) get slightly smaller letters; everything else keeps its size.
 const FIT = () => {
-  const fit = (el, min, test) => { let f = parseFloat(getComputedStyle(el).fontSize); while (test(el) && f > min) { f -= 1; el.style.fontSize = f + 'px'; } };
-  const over = (el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
-  const t = document.querySelector('.t'), ts = t.querySelector('span'), big = parseFloat(getComputedStyle(t).fontSize);
-  fit(t, big * .55, () => ts.scrollHeight > t.clientHeight + 1 || ts.scrollHeight > 2.2 * parseFloat(getComputedStyle(t).fontSize) * 1.04);
-  for (const sel of ['.fr', '.info']) { const el = document.querySelector(sel); const f = parseFloat(getComputedStyle(el).fontSize); fit(el, f * .72, over); }
-  const row = document.querySelector('.row'), pr = row.querySelector('.price'); const f = parseFloat(getComputedStyle(row).fontSize); fit(row, f * .7, () => pr.scrollWidth > pr.clientWidth + 1);
+  const t = document.querySelector('.t'), ts = t.querySelector('span');
+  let f = parseFloat(getComputedStyle(t).fontSize); const min = f * .78;
+  const lines = () => Math.round(ts.scrollHeight / (f * 1.04));
+  while (lines() > 3 && f > min) { f -= 1; t.style.fontSize = f + 'px'; }
 };
 const head = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>`;
 const posterHtml = (e, a) => { const pal = a.sc.pal[a.v.pal]; return `${head}<div class="p poster" style="background:${pal.bg}"><div class="art"><svg viewBox="0 0 800 650" width="800" height="650"><rect x="-10" y="-10" width="820" height="680" fill="${pal.bg}"/>${art(e, a)}</svg></div>${textBand(e, pal, 'en', false)}</div></body></html>`; };

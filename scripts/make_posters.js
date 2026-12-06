@@ -1,0 +1,336 @@
+// Bon Plan MTL poster maker (no AI): a fixed poster template + a library of symbols + rules that pick a scene
+// from each event's title and description. Same event -> same poster; no two events get the same poster.
+//
+// Run:  node scripts/make_posters.js        (needs Node + Playwright; the "Share images" GitHub Action runs it)
+//
+// For every event it writes, in posters/:
+//   <id>.jpg        portrait poster (event page)          <id>-card.svg  drawing for the list card (never cropped)
+//   <id>-story.jpg  1080×1920 Instagram story image        list.json      events that have a poster
+//   manifest.json   fingerprints (only new/changed events are redrawn)
+//   needs-art.json  events that only got their category's general scene (candidates for new symbols)
+//
+// To add a symbol: draw it in S below (SVG, 800×650 drawing area) and use it in a scene in SCENES.
+
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const { chromium } = require('playwright');
+const REPO = path.join(__dirname, '..'), OUT = path.join(REPO, 'posters'), FONTS = path.join(__dirname, 'fonts');
+const TEMPLATE_VERSION = '1';
+const C = { ink: '#15171C', cream: '#F2EDE4', yellow: '#F2C14E', orange: '#C2410C', teal: '#2E8B8B', teal2: '#267A7A', green: '#1E7B4F', blue: '#1F6FB2', plum: '#8E2C48', purple: '#2B2140', navy: '#1B1E3A', red: '#B3141A', wine: '#5A1424', glass: '#BFE6EE' };
+// ---------- seeded randomness (same event -> same poster) ----------
+function rng(seed) { let h = crypto.createHash('md5').update(seed).digest(); let i = 0; return () => { const v = h.readUInt32LE(i % 12) / 4294967296; i += 4; if (i >= 12) { h = crypto.createHash('md5').update(h).digest(); i = 0; } return v; }; }
+const star = (x, y, r, f) => `<path d="M${x} ${y - r}l${r * .27} ${r * .73} ${r * .73} ${r * .27}-${r * .73} ${r * .27}-${r * .27} ${r * .73}-${r * .27}-${r * .73}-${r * .73}-${r * .27} ${r * .73}-${r * .27}z" fill="${f}"/>`;
+function sky(R, color, n = 9, maxY = 560) { let s = ''; for (let i = 0; i < n; i++) { const x = 30 + R() * 740, y = 30 + R() * maxY; s += R() < .45 ? star(x, y, 8 + R() * 12, color) : `<circle cx="${x}" cy="${y}" r="${2 + R() * 2.5}" fill="${color}"/>`; } return s; }
+
+const S = {
+  clock: (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.yellow}"/><circle cx="${x}" cy="${y}" r="${r * .88}" fill="${C.cream}"/>` +
+    Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, r1 = r * .72, r2 = r * (i % 3 ? .76 : .64); return `<path d="M${x + Math.sin(a) * r1} ${y - Math.cos(a) * r1}L${x + Math.sin(a) * r2} ${y - Math.cos(a) * r2}" stroke="${C.purple}" stroke-width="${i % 3 ? 10 : 12}" stroke-linecap="round"/>`; }).join('') +
+    `<path d="M${x} ${y}V${y - r * .52}" stroke="${C.purple}" stroke-width="16" stroke-linecap="round"/><path d="M${x} ${y}L${x - r * .07} ${y - r * .66}" stroke="${C.orange}" stroke-width="8" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="15" fill="${C.orange}"/>`,
+  stairs: (c1, c2) => [0, 1, 2, 3].map(k => `<rect x="${k * 110}" y="${940 - k * 60}" width="${3000 - k * 110}" height="60" fill="${k % 2 ? c2 : c1}"/><rect x="${k * 110}" y="${940 - k * 60}" width="${3000 - k * 110}" height="6" fill="${C.cream}"/>`).join(''),
+  pointeShoe: (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M14 -42C-10 -30 -24 -10 -34 4S-40 30 -56 40" fill="none" stroke="${C.yellow}" stroke-width="7" stroke-linecap="round"/><path d="M0 -8Q8 2 40 2L196 2Q220 0 228 -14L232 -42Q224 -62 194 -66Q140 -72 100 -56Q70 -42 46 -46Q20 -50 8 -68Q-6 -40 0 -8Z" fill="${C.glass}" fill-opacity=".8" stroke="${C.cream}" stroke-width="6" stroke-linejoin="round"/><path d="M150 -60Q190 -62 214 -46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${star(246, -86, 16, '#fff')}</g>`,
+  pumpkin: (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="62" ry="42" fill="${C.orange}"/><ellipse cx="-26" cy="2" rx="34" ry="40" fill="#D4561F"/><ellipse cx="26" cy="2" rx="34" ry="40" fill="#D4561F"/><ellipse cy="2" rx="22" ry="41" fill="${C.orange}"/><path d="M0 -38q4 -22 20 -26" fill="none" stroke="${C.green}" stroke-width="8" stroke-linecap="round"/></g>`,
+  nutcracker: (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-46" y="-330" width="92" height="96" rx="8" fill="${C.ink}"/><rect x="-50" y="-246" width="100" height="16" fill="${C.yellow}"/><path d="M0 -330l12 -26h-24z" fill="${C.yellow}"/>
+    <rect x="-40" y="-230" width="80" height="80" rx="10" fill="#F0C9A8"/><circle cx="-16" cy="-202" r="6" fill="${C.ink}"/><circle cx="16" cy="-202" r="6" fill="${C.ink}"/><circle cx="-28" cy="-184" r="7" fill="#E79A8A"/><circle cx="28" cy="-184" r="7" fill="#E79A8A"/>
+    <path d="M-30 -178q15 -12 30 0q15 -12 30 0q-8 10 -30 6q-22 4 -30 -6z" fill="${C.cream}"/><rect x="-26" y="-164" width="52" height="18" rx="4" fill="${C.cream}"/>
+    <rect x="-56" y="-150" width="112" height="140" rx="14" fill="${C.red}"/><rect x="-6" y="-150" width="12" height="140" fill="${C.yellow}"/>
+    <circle cx="-22" cy="-120" r="6" fill="${C.yellow}"/><circle cx="22" cy="-120" r="6" fill="${C.yellow}"/><circle cx="-22" cy="-80" r="6" fill="${C.yellow}"/><circle cx="22" cy="-80" r="6" fill="${C.yellow}"/>
+    <rect x="-76" y="-146" width="22" height="100" rx="10" fill="${C.red}"/><rect x="54" y="-146" width="22" height="100" rx="10" fill="${C.red}"/><circle cx="-65" cy="-40" r="12" fill="#F0C9A8"/><circle cx="65" cy="-40" r="12" fill="#F0C9A8"/>
+    <rect x="-58" y="-30" width="116" height="16" fill="${C.ink}"/><rect x="-46" y="-14" width="38" height="96" fill="${C.cream}"/><rect x="8" y="-14" width="38" height="96" fill="${C.cream}"/>
+    <rect x="-52" y="70" width="48" height="22" rx="6" fill="${C.ink}"/><rect x="4" y="70" width="48" height="22" rx="6" fill="${C.ink}"/></g>`,
+  tree: (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-10" width="28" height="40" fill="#6B3E26"/><path d="M0 -300L90 -150H50L120 -10H-120L-50 -150H-90Z" fill="${C.green}"/><circle cx="-40" cy="-60" r="9" fill="${C.yellow}"/><circle cx="50" cy="-90" r="9" fill="${C.orange}"/><circle cx="-10" cy="-180" r="8" fill="${C.cream}"/><circle cx="20" cy="-40" r="8" fill="${C.cream}"/>${star(0, -310, 30, C.yellow)}</g>`,
+  snow: (R, n, color = C.cream) => Array.from({ length: n }, () => { const x = 20 + R() * 760, y = 20 + R() * 600, r = 6 + R() * 10; return `<g stroke="${color}" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M${x - r} ${y}h${2 * r}M${x - r * .5} ${y - r * .87}l${r} ${r * 1.73}M${x - r * .5} ${y + r * .87}l${r} ${-r * 1.73}"/></g>`; }).join(''),
+  curtains: (col) => `<path d="M0 0H800V60H0Z" fill="${col}"/><path d="M0 0H210Q190 200 120 300Q60 400 120 640H0Z" fill="${col}"/><path d="M800 0H590Q610 200 680 300Q740 400 680 640H800Z" fill="${col}"/><path d="M40 0Q40 300 70 640M120 0Q100 220 90 640M760 0Q760 300 730 640M680 0Q700 220 710 640" stroke="#000" stroke-opacity=".18" stroke-width="10" fill="none"/><path d="M0 60Q400 130 800 60" stroke="${C.yellow}" stroke-width="10" fill="none"/>`,
+  jesterHat: (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-130 0Q-150 -120 -230 -150Q-120 -170 -60 -80Q-10 -230 40 -250Q50 -150 60 -80Q130 -170 230 -140Q150 -110 130 0Z" fill="${C.red}"/><path d="M-60 -80Q-10 -230 40 -250Q50 -150 60 -80Z" fill="${C.yellow}"/><rect x="-140" y="-10" width="280" height="40" rx="12" fill="${C.yellow}"/><circle cx="-230" cy="-150" r="20" fill="${C.yellow}"/><circle cx="40" cy="-252" r="20" fill="${C.cream}"/><circle cx="230" cy="-140" r="20" fill="${C.yellow}"/></g>`,
+  crown: (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-80 0L-90 -80L-45 -40L0 -100L45 -40L90 -80L80 0Z" fill="${C.yellow}"/><circle cx="0" cy="-30" r="12" fill="${C.red}"/><circle cx="-45" cy="-22" r="8" fill="${C.teal}"/><circle cx="45" cy="-22" r="8" fill="${C.teal}"/></g>`,
+  dagger: (x, y, s = 1, rot = -30) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0 -170L14 -20H-14Z" fill="${C.cream}"/><rect x="-40" y="-22" width="80" height="14" rx="6" fill="${C.yellow}"/><rect x="-9" y="-8" width="18" height="60" rx="6" fill="#6B3E26"/></g>`,
+  arch: (x, y, w, h, cols) => { let s = `<path d="M${x} ${y + h}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V${y + h}Z" fill="${C.cream}"/>`; const ix = x + 16, iw = w - 32; s += `<clipPath id="ac"><path d="M${ix} ${y + h - 16}V${y + w / 2}A${iw / 2} ${iw / 2} 0 0 1 ${ix + iw} ${y + w / 2}V${y + h - 16}Z"/></clipPath><g clip-path="url(#ac)">`; let k = 0; for (let yy = y; yy < y + h; yy += 70) for (let xx = ix; xx < ix + iw; xx += iw / 3) s += `<rect x="${xx}" y="${yy}" width="${iw / 3}" height="70" fill="${cols[(k++) % cols.length]}" stroke="${C.ink}" stroke-width="6"/>`; return s + '</g>'; },
+  candles: (x, y, n, s = 1) => Array.from({ length: n }, (_, i) => { const cx = x + (i - (n - 1) / 2) * 70 * s, h = (110 + (i % 2) * 50) * s; return `<rect x="${cx - 16 * s}" y="${y - h}" width="${32 * s}" height="${h}" rx="4" fill="${C.cream}"/><path d="M${cx} ${y - h - 50 * s}q${18 * s} ${26 * s} 0 ${42 * s}q${-18 * s} ${-16 * s} 0 ${-42 * s}z" fill="${C.yellow}"/><circle cx="${cx}" cy="${y - h - 22 * s}" r="${30 * s}" fill="${C.yellow}" opacity=".18"/>`; }).join(''),
+  trumpet: (x, y, s = 1, rot = -20) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-200" y="-10" width="250" height="20" rx="8" fill="${C.yellow}"/><path d="M40 -12L160 -70V70L40 12Z" fill="${C.yellow}"/><ellipse cx="160" cy="0" rx="16" ry="70" fill="#D9A43A"/><rect x="-60" y="-50" width="14" height="40" rx="5" fill="${C.yellow}"/><rect x="-30" y="-50" width="14" height="40" rx="5" fill="${C.yellow}"/><rect x="0" y="-50" width="14" height="40" rx="5" fill="${C.yellow}"/><rect x="-220" y="-16" width="24" height="32" rx="8" fill="#D9A43A"/></g>`,
+  guitar: (x, y, s = 1, rot = 25) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-16" y="-470" width="32" height="360" fill="#8A5A3B"/>${[-430,-390,-350,-310,-270,-230,-190,-150].map(k=>`<rect x="-16" y="${k}" width="32" height="3" fill="${C.cream}" opacity=".6"/>`).join('')}<path d="M-28 -540H28L22 -462H-22Z" fill="${C.ink}" stroke="${C.cream}" stroke-width="4"/><circle cx="0" cy="-110" r="74" fill="${C.orange}"/><circle cx="0" cy="10" r="100" fill="${C.orange}"/><rect x="-60" y="-60" width="120" height="60" fill="${C.orange}"/><rect x="-46" y="-40" width="92" height="18" rx="4" fill="${C.ink}"/><rect x="-46" y="0" width="92" height="18" rx="4" fill="${C.ink}"/><rect x="-36" y="50" width="72" height="14" rx="4" fill="${C.cream}"/><circle cx="62" cy="62" r="10" fill="${C.cream}"/><circle cx="78" cy="30" r="9" fill="${C.cream}"/><path d="M-8 -520V57M0 -520V57M8 -520V57" stroke="${C.cream}" stroke-width="1.6"/></g>`,
+  amp: (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-120" y="-200" width="240" height="200" rx="14" fill="${C.ink}" stroke="${C.cream}" stroke-width="6"/><circle cx="0" cy="-90" r="70" fill="#2A2D35"/><circle cx="0" cy="-90" r="24" fill="#3A3E48"/><rect x="-100" y="-190" width="200" height="22" fill="${C.cream}" opacity=".15"/></g>`,
+  bolt: (x, y, s = 1, f = C.yellow) => `<path transform="translate(${x} ${y}) scale(${s})" d="M20 -100L-40 10H0L-20 100L50 -20H10Z" fill="${f}"/>`,
+  moon: (x, y, r, bg) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.cream}"/><circle cx="${x + r * .45}" cy="${y - r * .25}" r="${r * .85}" fill="${bg}"/>`,
+  firework: (x, y, r, col) => Array.from({ length: 14 }, (_, i) => { const a = i * Math.PI / 7; return `<path d="M${x + Math.cos(a) * r * .3} ${y + Math.sin(a) * r * .3}L${x + Math.cos(a) * r} ${y + Math.sin(a) * r}" stroke="${col}" stroke-width="7" stroke-linecap="round"/><circle cx="${x + Math.cos(a) * (r + 16)}" cy="${y + Math.sin(a) * (r + 16)}" r="5" fill="${col}"/>`; }).join(''),
+  sax: (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 -330L10 -330L20 -60Q24 40 -40 60Q-110 70 -120 0L-110 -20Q-60 30 -20 -20Z" fill="${C.yellow}"/><path d="M-130 -30Q-150 -10 -125 10L-95 -15Z" fill="#D9A43A"/><path d="M-10 -330L-40 -380" stroke="${C.ink}" stroke-width="12" stroke-linecap="round"/>${[-280, -230, -180, -130, -80].map(k => `<circle cx="16" cy="${k}" r="11" fill="#D9A43A" stroke="${C.ink}" stroke-width="3"/>`).join('')}</g>`,
+  neon: (x, y, text, col) => `<g><rect x="${x - 150}" y="${y - 70}" width="300" height="140" rx="28" fill="none" stroke="${col}" stroke-width="10"/><rect x="${x - 150}" y="${y - 70}" width="300" height="140" rx="28" fill="none" stroke="${col}" stroke-width="30" opacity=".2"/><text x="${x}" y="${y + 26}" text-anchor="middle" font-family="Lora" font-style="italic" font-weight="700" font-size="76" fill="${col}">${text}</text></g>`,
+  bubble: (x, y, w, h, col, tail = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${col}"/><path d="M${x + w * (tail > 0 ? .25 : .7)} ${y + h - 4}l${-20 * tail} 40l${46 * tail} -40z" fill="${col}"/>`,
+  note: (x, y, s = 1, f = C.cream) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><ellipse cx="0" cy="0" rx="22" ry="16" transform="rotate(-20)"/><rect x="16" y="-110" width="8" height="110"/><path d="M24 -110q40 20 30 60q-6 -30 -30 -34z"/></g>`,
+  heads: (R, n, y, cols) => Array.from({ length: n }, (_, i) => { const x = 40 + i * (720 / (n - 1)) + (R() - .5) * 20, r = 34 + R() * 10; const c = cols[i % cols.length]; return `<circle cx="${x}" cy="${y - r * 1.2}" r="${r}" fill="${c}"/><rect x="${x - r * 1.3}" y="${y - r * .2}" width="${r * 2.6}" height="${200}" rx="${r}" fill="${c}"/><ellipse cx="${x}" cy="${y - r * 1.1}" rx="${r * .32}" ry="${r * .4}" fill="${C.ink}"/>`; }).join(''),
+  skyline: () => fs.readFileSync(REPO + '/index.html', 'utf8').match(/<div class="bg">(<svg.*?<\/svg>)<\/div>/s)[1].replace('<svg ', '<svg x="-500" y="420" width="1800" height="260" '),
+  lights: (R, n) => Array.from({ length: n }, () => { const x = 60 + R() * 680, y = 120 + R() * 420, r = 40 + R() * 90, c = [C.yellow, C.teal, C.plum, C.blue, C.orange][Math.floor(R() * 5)]; return `<circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="${c}" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="${c}"/>`; }).join(''),
+};
+
+// ---------- more symbols ----------
+const g = (x, y, s, rot, inner) => `<g transform="translate(${x} ${y})${rot ? ` rotate(${rot})` : ''} scale(${s})">${inner}</g>`;
+Object.assign(S, {
+  organ: (x, y, w, h, col = C.yellow) => { const n = 11, pw = w / n; let s = `<rect x="${x - 20}" y="${y}" width="${w + 40}" height="60" rx="6" fill="#6B3E26"/>`; for (let i = 0; i < n; i++) { const t = Math.abs(i - (n - 1) / 2) / ((n - 1) / 2), ph = h * (1 - .55 * t), px = x + i * pw; s += `<rect x="${px + 4}" y="${y - ph}" width="${pw - 8}" height="${ph}" rx="${(pw - 8) / 2}" fill="${col}"/><rect x="${px + 4}" y="${y - ph}" width="${(pw - 8) / 3}" height="${ph}" rx="4" fill="#fff" opacity=".25"/><path d="M${px + 10} ${y - 40}h${pw - 20}l-${(pw - 20) / 2} 14z" fill="${C.ink}" opacity=".7"/>`; } return s; },
+  chalet: (x, y, s = 1, roof = C.red, wall = '#8A5A3B') => g(x, y, s, 0, `<rect x="-90" y="-120" width="180" height="120" fill="${wall}"/><path d="M-115 -115L0 -200L115 -115Z" fill="${roof}"/><path d="M-115 -115L0 -200L115 -115L100 -108L0 -182L-100 -108Z" fill="${C.cream}"/><rect x="-60" y="-90" width="120" height="50" rx="4" fill="${C.yellow}"/><rect x="-60" y="-90" width="120" height="10" fill="#6B3E26"/><rect x="-100" y="-40" width="200" height="14" fill="#6B3E26"/>`),
+  stringLights: (x0, x1, y, sag, cols) => { let s = `<path d="M${x0} ${y}Q${(x0 + x1) / 2} ${y + sag * 2} ${x1} ${y}" fill="none" stroke="${C.ink}" stroke-width="3"/>`; const n = 12; for (let i = 1; i < n; i++) { const t = i / n, xx = x0 + (x1 - x0) * t, yy = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * (y + sag * 2) + t * t * y; const c = cols[i % cols.length]; s += `<circle cx="${xx}" cy="${yy + 12}" r="22" fill="${c}" opacity=".22"/><ellipse cx="${xx}" cy="${yy + 12}" rx="8" ry="11" fill="${c}"/>`; } return s; },
+  gift: (x, y, w, col, rib = C.yellow) => `<rect x="${x - w / 2}" y="${y - w}" width="${w}" height="${w}" rx="6" fill="${col}"/><rect x="${x - w / 2 - 6}" y="${y - w}" width="${w + 12}" height="${w * .22}" rx="4" fill="${col}"/><rect x="${x - w * .08}" y="${y - w}" width="${w * .16}" height="${w}" fill="${rib}"/><path d="M${x} ${y - w}c-${w * .3} -${w * .35} -${w * .45} 0 0 0c${w * .45} 0 ${w * .3} -${w * .35} 0 0z" fill="none" stroke="${rib}" stroke-width="${w * .08}"/>`,
+  carousel: (x, y, s = 1) => g(x, y, s, 0, `<path d="M-170 -260L0 -360L170 -260Z" fill="${C.red}"/>${[-170, -113, -56, 0, 56, 113].map((k, i) => i % 2 ? `<path d="M${k} -260L0 -360L${k + 57} -260Z" fill="${C.cream}"/>` : '').join('')}<rect x="-175" y="-262" width="350" height="26" fill="${C.yellow}"/>${[-130, -45, 45, 130].map((k) => `<rect x="${k - 4}" y="-236" width="8" height="210" fill="${C.yellow}"/><rect x="${k - 30}" y="${-150 + (k % 3) * 10}" width="60" height="34" rx="16" fill="${C.cream}"/><rect x="${k + 14}" y="${-170 + (k % 3) * 10}" width="16" height="30" rx="6" fill="${C.cream}"/>`).join('')}<rect x="-190" y="-30" width="380" height="30" rx="8" fill="${C.red}"/>${star(0, -380, 26, C.yellow)}`),
+  violin: (x, y, s = 1, rot = 20, col = '#B5652A') => g(x, y, s, rot, `<ellipse cx="0" cy="40" rx="70" ry="80" fill="${col}"/><ellipse cx="0" cy="-70" rx="58" ry="62" fill="${col}"/><rect x="-36" y="-30" width="72" height="50" fill="${col}"/><path d="M-30 -20q-14 0 -14 14M30 -20q14 0 14 14" stroke="${C.ink}" stroke-width="6" fill="none"/><rect x="-10" y="-330" width="20" height="290" rx="6" fill="${C.ink}"/><circle cx="0" cy="-342" r="18" fill="#7A3E17"/><rect x="-30" y="60" width="60" height="10" rx="3" fill="${C.ink}"/><path d="M-4 -330V70M4 -330V70" stroke="${C.cream}" stroke-width="1.5"/><path d="M-26 0c-6 12 6 26 0 40M26 0c6 12 -6 26 0 40" stroke="${C.ink}" stroke-width="5" fill="none"/>`),
+  bow: (x, y, s = 1, rot = -30) => g(x, y, s, rot, `<rect x="-260" y="-4" width="520" height="8" rx="4" fill="#6B3E26"/><path d="M-250 8H250" stroke="${C.cream}" stroke-width="3"/>`),
+  piano: (x, y, w, h, n = 14) => { const kw = w / n; let s = `<rect x="${x - 10}" y="${y - 10}" width="${w + 20}" height="${h + 20}" rx="10" fill="${C.ink}"/>`; for (let i = 0; i < n; i++) s += `<rect x="${x + i * kw + 2}" y="${y}" width="${kw - 4}" height="${h}" rx="4" fill="${C.cream}"/>`; for (let i = 0; i < n - 1; i++) if (![2, 6, 9, 13].includes(i % 7 === 6 ? 13 : i % 7 === 2 ? 2 : -1) && i % 7 !== 2 && i % 7 !== 6) s += `<rect x="${x + (i + 1) * kw - kw * .3}" y="${y}" width="${kw * .6}" height="${h * .6}" rx="3" fill="${C.ink}"/>`; return s; },
+  mic: (x, y, s = 1, col = '#C9CDD4') => g(x, y, s, 0, `<rect x="-6" y="-60" width="12" height="260" fill="${C.ink}"/><ellipse cx="0" cy="200" rx="70" ry="14" fill="${C.ink}"/><rect x="-46" y="-170" width="92" height="130" rx="46" fill="${col}"/>${[-150, -130, -110, -90, -70].map((k) => `<path d="M-40 ${k}H40" stroke="${C.ink}" stroke-width="4" opacity=".5"/>`).join('')}<rect x="-54" y="-104" width="108" height="16" rx="6" fill="${C.ink}"/>`),
+  screen: (x, y, w, h, inner = '') => `<rect x="${x - 14}" y="${y - 14}" width="${w + 28}" height="${h + 28}" rx="8" fill="${C.ink}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#DDE6EA"/><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner}</svg>`,
+  mountains: (y, cols, x0 = -400, x1 = 1200) => { let s = ''; const peaks = [[x0, 220], [x0 + 260, 300], [x0 + 520, 190], [x0 + 780, 330], [x0 + 1040, 240], [x0 + 1300, 310], [x1, 230]]; peaks.forEach(([px, ph], i) => { const c = cols[i % cols.length]; s += `<path d="M${px - 260} ${y}L${px} ${y - ph}L${px + 260} ${y}Z" fill="${c}"/><path d="M${px - 60} ${y - ph + 70}L${px} ${y - ph}L${px + 60} ${y - ph + 70}L${px + 25} ${y - ph + 55}L${px} ${y - ph + 75}L${px - 25} ${y - ph + 55}Z" fill="${C.cream}"/>`; }); return s; },
+  rose: (x, y, s = 1, col = C.red, rot = 0) => g(x, y, s, rot, `<path d="M0 0V180" stroke="${C.green}" stroke-width="10"/><path d="M0 90q50 -30 70 10q-50 20 -70 -10zM0 130q-50 -30 -70 10q50 20 70 -10z" fill="${C.green}"/><circle r="48" fill="${col}"/><path d="M-30 -10q30 -40 60 0q-30 30 -60 0z" fill="#000" opacity=".15"/><path d="M-18 -26q18 -16 36 0" stroke="#000" stroke-opacity=".2" stroke-width="6" fill="none"/><path d="M-40 10q40 40 80 0" stroke="#000" stroke-opacity=".15" stroke-width="6" fill="none"/>`),
+  plane: (x, y, s = 1, rot = -12, col = C.cream) => g(x, y, s, rot, `<rect x="-160" y="-22" width="320" height="44" rx="22" fill="${col}"/><path d="M-30 -10L-90 -120H-50L50 -10Z" fill="${col}"/><path d="M-30 10L-90 120H-50L50 10Z" fill="${col}" opacity=".8"/><path d="M-150 -14L-185 -80H-160L-110 -14Z" fill="${C.red}"/>${[-90, -60, -30, 0, 30, 60, 90].map((k) => `<circle cx="${k}" cy="-4" r="6" fill="${C.blue}"/>`).join('')}<path d="M160 0q-10 -22 -40 -22v44q30 0 40 -22z" fill="${C.blue}"/>`),
+  houses: (R, y, cols, x0 = -100, x1 = 900) => { let s = '', x = x0; while (x < x1) { const w = 90 + R() * 40, h = 90 + R() * 70, c = cols[Math.floor(R() * cols.length)]; s += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${c}"/><path d="M${x - 8} ${y - h}L${x + w / 2} ${y - h - 50}L${x + w + 8} ${y - h}Z" fill="${C.ink}"/><rect x="${x + w * .2}" y="${y - h * .7}" width="${w * .22}" height="${w * .22}" fill="${C.cream}"/><rect x="${x + w * .58}" y="${y - h * .7}" width="${w * .22}" height="${w * .22}" fill="${C.cream}"/><rect x="${x + w * .38}" y="${y - h * .35}" width="${w * .24}" height="${h * .35}" fill="${C.ink}"/>`; x += w + 14; } return s; },
+  waves: (y, col, col2) => `<path d="M-1000 ${y}${Array.from({ length: 40 }, (_, i) => `q25 -22 50 0t50 0`).join('')}V${y + 400}H-1000Z" fill="${col}"/><path d="M-1000 ${y + 30}${Array.from({ length: 40 }, () => `q25 -18 50 0t50 0`).join('')}V${y + 400}H-1000Z" fill="${col2}"/>`,
+  brickRoad: (y) => { let s = `<path d="M330 ${y - 330}C300 ${y - 250} 520 ${y - 180} 420 ${y - 90}C340 ${y - 20} 120 ${y} 60 ${y + 20}H560C620 ${y} 560 ${y - 60} 500 ${y - 100}C440 ${y - 150} 360 ${y - 240} 370 ${y - 330}Z" fill="${C.yellow}"/>`; for (let i = 0; i < 9; i++) s += `<path d="M${120 + i * 50} ${y + 20 - i * 2}L${150 + i * 40} ${y - 30 - i * 30}" stroke="#D9A43A" stroke-width="4"/>`; return s; },
+  emeraldCity: (x, y, s = 1) => g(x, y, s, 0, [[-120, 150], [-70, 230], [-20, 300], [30, 260], [80, 200], [125, 140]].map(([px, h]) => `<rect x="${px - 22}" y="${-h}" width="44" height="${h}" fill="${C.green}"/><path d="M${px - 26} ${-h}L${px} ${-h - 70}L${px + 26} ${-h}Z" fill="#2FA36B"/><rect x="${px - 6}" y="${-h + 30}" width="12" height="20" fill="${C.yellow}" opacity=".8"/>`).join('')),
+  tornado: (x, y, s = 1) => g(x, y, s, 0, Array.from({ length: 7 }, (_, i) => `<ellipse cx="${i * 8}" cy="${-i * 40}" rx="${20 + i * 18}" ry="${8 + i * 3}" fill="none" stroke="${C.cream}" stroke-width="8" opacity="${.5 + i * .07}"/>`).join('')),
+  rooftops: (R, y, col, x0 = -400, x1 = 1200) => { let s = '', x = x0; while (x < x1) { const w = 80 + R() * 90, h = 60 + R() * 140; s += `<rect x="${x}" y="${y - h}" width="${w}" height="${h + 300}" fill="${col}"/><path d="M${x - 10} ${y - h}L${x + w / 2} ${y - h - 40 - R() * 50}L${x + w + 10} ${y - h}Z" fill="${col}"/>${R() < .5 ? `<rect x="${x + w * .7}" y="${y - h - 60}" width="16" height="50" fill="${col}"/>` : ''}${R() < .6 ? `<rect x="${x + w * .3}" y="${y - h + 30}" width="16" height="22" fill="${C.yellow}" opacity=".85"/>` : ''}`; x += w - 4; } return s; },
+  spot: (x, y, w, h, col = C.cream) => `<path d="M${x - 20} ${y}L${x + 20} ${y}L${x + w / 2} ${y + h}L${x - w / 2} ${y + h}Z" fill="${col}" opacity=".16"/>`,
+  teapot: (x, y, s = 1, col = C.teal) => g(x, y, s, 0, `<ellipse cx="0" cy="-80" rx="120" ry="90" fill="${col}"/><rect x="-80" y="-20" width="160" height="22" rx="8" fill="${col}"/><path d="M110 -100q70 -40 70 -100" stroke="${col}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-110 -120q-70 0 -60 60q10 40 50 30" stroke="${col}" stroke-width="18" fill="none"/><ellipse cx="0" cy="-168" rx="60" ry="16" fill="${C.cream}"/><circle cx="0" cy="-190" r="14" fill="${C.cream}"/><path d="M-60 -80h120" stroke="${C.cream}" stroke-width="8" opacity=".6"/>`),
+  teacup: (x, y, s = 1, col = C.cream, rot = 0) => g(x, y, s, rot, `<ellipse cx="0" cy="10" rx="90" ry="16" fill="${col}" opacity=".9"/><path d="M-60 -70h120q-6 70 -60 76q-54 -6 -60 -76z" fill="${col}"/><path d="M60 -50q40 0 30 30q-8 20 -36 14" stroke="${col}" stroke-width="12" fill="none"/><rect x="-60" y="-70" width="120" height="10" fill="${C.plum}"/>`),
+  drum: (x, y, s = 1) => g(x, y, s, 0, `<rect x="-120" y="-130" width="240" height="140" fill="${C.red}"/><ellipse cx="0" cy="-130" rx="120" ry="34" fill="${C.cream}"/><ellipse cx="0" cy="10" rx="120" ry="34" fill="${C.red}"/>${[-90, -45, 0, 45, 90].map((k, i) => `<path d="M${k} -112L${k + (i % 2 ? -40 : 40)} 20" stroke="${C.yellow}" stroke-width="7"/>`).join('')}<rect x="-122" y="-120" width="244" height="14" fill="${C.yellow}"/><rect x="-122" y="-8" width="244" height="14" fill="${C.yellow}"/><g transform="rotate(-30)"><rect x="-10" y="-330" width="12" height="170" rx="6" fill="#8A5A3B"/><circle cx="-4" cy="-334" r="14" fill="${C.cream}"/></g><g transform="rotate(30)"><rect x="-2" y="-330" width="12" height="170" rx="6" fill="#8A5A3B"/><circle cx="4" cy="-334" r="14" fill="${C.cream}"/></g>`),
+  planet: (x, y, r, col = C.yellow) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><circle cx="${x - r * .35}" cy="${y - r * .2}" r="${r * .14}" fill="#000" opacity=".12"/><circle cx="${x + r * .3}" cy="${y + r * .35}" r="${r * .1}" fill="#000" opacity=".12"/><circle cx="${x + r * .4}" cy="${y - r * .4}" r="${r * .07}" fill="#000" opacity=".12"/>`,
+  book: (x, y, s = 1) => g(x, y, s, 0, `<path d="M0 -10Q-90 -50 -200 -30V110Q-90 90 0 130Z" fill="${C.cream}"/><path d="M0 -10Q90 -50 200 -30V110Q90 90 0 130Z" fill="#E4DCCB"/><path d="M0 -10V130" stroke="#8A5A3B" stroke-width="5"/>${[0, 25, 50, 75].map((k) => `<path d="M-170 ${k - 4}Q-90 ${k - 20} -30 ${k + 6}M30 ${k + 6}Q90 ${k - 20} 170 ${k - 4}" stroke="#8A8F99" stroke-width="5" fill="none"/>`).join('')}`),
+  lantern: (x, y, s = 1) => g(x, y, s, 0, `<circle cx="0" cy="-60" r="110" fill="${C.yellow}" opacity=".15"/><path d="M-30 -170q30 -40 60 0" stroke="${C.ink}" stroke-width="8" fill="none"/><path d="M-50 -150H50L40 -130H-40Z" fill="${C.ink}"/><rect x="-40" y="-130" width="80" height="120" rx="8" fill="${C.yellow}"/><path d="M0 -105q16 22 0 44q-16 -22 0 -44z" fill="${C.orange}"/><rect x="-40" y="-130" width="80" height="120" rx="8" fill="none" stroke="${C.ink}" stroke-width="8"/><path d="M-50 -10H50L40 6H-40Z" fill="${C.ink}"/>`),
+  pines: (R, y, col, n = 9, x0 = -200, x1 = 1000) => Array.from({ length: n }, (_, i) => { const x = x0 + (x1 - x0) * (i + R() * .6) / n, h = 140 + R() * 160; return `<path d="M${x} ${y - h}L${x + h * .32} ${y}H${x - h * .32}Z" fill="${col}"/>`; }).join(''),
+  ink: (R, n, col = C.ink) => Array.from({ length: n }, () => { const x = 60 + R() * 680, y = 60 + R() * 520, r = 20 + R() * 70; return `<path d="M${x - r} ${y}C${x - r} ${y - r} ${x + r * .4} ${y - r * 1.2} ${x + r} ${y - r * .3}S${x + r * .6} ${y + r} ${x} ${y + r * .8}S${x - r * 1.1} ${y + r * .4} ${x - r} ${y}Z" fill="${col}" opacity="${.75 + R() * .25}"/>`; }).join(''),
+  dancer: (x, y, s = 1, col = C.ink, flip = 1) => g(x, y, s, 0, `<g transform="scale(${flip} 1)"><circle cx="10" cy="-250" r="26" fill="${col}"/><path d="M8 -220C-10 -160 0 -110 -10 -60" stroke="${col}" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M0 -200C60 -230 110 -260 150 -300M0 -200C-60 -190 -110 -210 -150 -250" stroke="${col}" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M-10 -60L-40 60M-10 -60C40 -40 90 -60 140 -40" stroke="${col}" stroke-width="20" stroke-linecap="round" fill="none"/></g>`),
+  chandelier: (x, y, s = 1) => g(x, y, s, 0, `<path d="M0 -200V-60" stroke="${C.yellow}" stroke-width="6"/><path d="M-180 0Q0 80 180 0" stroke="${C.yellow}" stroke-width="10" fill="none"/><path d="M-110 -30Q0 30 110 -30" stroke="${C.yellow}" stroke-width="8" fill="none"/><circle cx="0" cy="-60" r="18" fill="${C.yellow}"/>${[-180, -110, -40, 40, 110, 180].map((k, i) => `<rect x="${k - 8}" y="${(i % 5 ? 0 : -6) - 60}" width="16" height="50" rx="4" fill="${C.cream}"/><path d="M${k} ${-80}q10 14 0 26q-10 -12 0 -26z" fill="${C.yellow}"/><path d="M${k} ${(Math.abs(k) > 100 ? 10 : 30)}l10 24l-10 24l-10 -24z" fill="#DDE6EA"/>`).join('')}`),
+  card: (x, y, s = 1, rot = 0, suit = 'heart') => g(x, y, s, rot, `<rect x="-70" y="-100" width="140" height="200" rx="14" fill="#fff" stroke="${C.ink}" stroke-width="4"/>${suit === 'heart' ? `<path d="M0 30C-70 -20 -40 -70 0 -40C40 -70 70 -20 0 30Z" fill="${C.red}"/>` : `<path d="M0 -50C-70 0 -40 50 0 20C40 50 70 0 0 -50ZM-12 20L-20 50H20L12 20Z" fill="${C.ink}"/>`}<text x="-52" y="-66" font-family="Georgia,serif" font-weight="700" font-size="30" fill="${suit === 'heart' ? C.red : C.ink}">${suit === 'heart' ? 'Q' : 'K'}</text>`),
+  watch: (x, y, r) => `<path d="M${x} ${y - r - 30}a24 24 0 1 1 0.1 0" fill="none" stroke="${C.yellow}" stroke-width="12"/><path d="M${x} ${y - r - 6}c-120 -40 -200 30 -260 -20" stroke="${C.yellow}" stroke-width="6" fill="none" stroke-dasharray="14 8"/>` + S.clock(x, y, r),
+  qmark: (x, y, size, col, rot = 0) => `<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${size}" fill="${col}">?</text>`,
+  beer: (x, y, s = 1) => g(x, y, s, 0, `<path d="M-50 -150H50L40 0H-40Z" fill="${C.yellow}"/><path d="M-56 -170q20 -30 56 -10q36 -20 56 10v20H-56Z" fill="${C.cream}"/><path d="M50 -120q40 0 36 40q-4 34 -40 30" stroke="${C.cream}" stroke-width="12" fill="none"/>`),
+  cocktail: (x, y, s = 1, col = '#FF7AA8') => g(x, y, s, 0, `<path d="M-80 -160H80L0 -60Z" fill="${col}"/><path d="M-80 -160H80" stroke="${C.cream}" stroke-width="6"/><path d="M0 -60V20M-40 20H40" stroke="${C.cream}" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="-170" r="16" fill="${C.green}"/><path d="M20 -190L70 -120" stroke="${C.cream}" stroke-width="4"/>`),
+  mug: (x, y, s = 1, col = C.red) => g(x, y, s, 0, `<path d="M-14 -150q-14 -26 0 -44M14 -150q14 -26 0 -44" stroke="${C.cream}" stroke-width="7" fill="none" opacity=".7" stroke-linecap="round"/><rect x="-60" y="-130" width="120" height="130" rx="18" fill="${col}"/><path d="M60 -100q46 0 46 36t-46 36" stroke="${col}" stroke-width="16" fill="none"/><path d="M-60 -100h120" stroke="${C.cream}" stroke-width="10"/>`),
+  chapel: (x, y, s = 1, wall = C.cream) => g(x, y, s, 0, `<rect x="-130" y="-170" width="260" height="170" fill="${wall}"/><path d="M-150 -165L0 -260L150 -165Z" fill="${C.ink}"/><rect x="-36" y="-360" width="72" height="140" fill="${wall}"/><path d="M-46 -355L0 -440L46 -355Z" fill="${C.ink}"/><path d="M0 -500V-440M-18 -480H18" stroke="${C.yellow}" stroke-width="8"/><path d="M-30 0V-80a30 30 0 0 1 60 0V0Z" fill="${C.ink}"/><circle cx="0" cy="-300" r="18" fill="${C.yellow}"/><rect x="-100" y="-120" width="34" height="50" rx="17" fill="${C.yellow}"/><rect x="66" y="-120" width="34" height="50" rx="17" fill="${C.yellow}"/>`),
+  flames: (R, y, x0 = -400, x1 = 1200) => { let s = '', x = x0; while (x < x1) { const h = 120 + R() * 200, w = 70 + R() * 50; s += `<path d="M${x} ${y}C${x - 10} ${y - h * .5} ${x + w * .5} ${y - h * .6} ${x + w * .4} ${y - h}C${x + w * .9} ${y - h * .6} ${x + w * 1.1} ${y - h * .4} ${x + w} ${y}Z" fill="${C.orange}"/><path d="M${x + w * .2} ${y}C${x + w * .15} ${y - h * .3} ${x + w * .5} ${y - h * .35} ${x + w * .5} ${y - h * .6}C${x + w * .8} ${y - h * .35} ${x + w * .85} ${y - h * .2} ${x + w * .8} ${y}Z" fill="${C.yellow}"/>`; x += w * .8; } return s; },
+  moss: (R, y, x0 = -400, x1 = 1200) => { let s = '', x = x0; while (x < x1) { const r = 60 + R() * 90; s += `<ellipse cx="${x}" cy="${y}" rx="${r * 1.3}" ry="${r}" fill="${['#3F7D3A', '#4E9445', '#2F6B33'][Math.floor(R() * 3)]}"/>`; x += r * 1.4; } return s; },
+  soundWaves: (x, y, col, n = 6) => Array.from({ length: n }, (_, i) => `<circle cx="${x}" cy="${y}" r="${40 + i * 45}" fill="none" stroke="${col}" stroke-width="8" opacity="${1 - i * .14}"/>`).join(''),
+  masks: (x, y, s = 1) => g(x, y, s, 0, `<g transform="rotate(-14)"><path d="M-170 -120Q-100 -150 -30 -120Q-20 -20 -100 30Q-180 -20 -170 -120Z" fill="${C.yellow}"/><path d="M-140 -90q14 -10 28 0M-80 -90q14 -10 28 0" stroke="${C.ink}" stroke-width="8" fill="none"/><path d="M-135 -40q35 40 70 0" stroke="${C.ink}" stroke-width="8" fill="${C.ink}"/></g><g transform="rotate(14)"><path d="M30 -120Q100 -150 170 -120Q180 -20 100 30Q20 -20 30 -120Z" fill="${C.cream}"/><path d="M60 -80q14 10 28 0M120 -80q14 10 28 0" stroke="${C.ink}" stroke-width="8" fill="none"/><path d="M70 -20q35 -36 70 0" stroke="${C.ink}" stroke-width="8" fill="none"/></g>`),
+  discoBall: (x, y, r) => { let s = `<path d="M${x} 0V${y - r}" stroke="${C.cream}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r}" fill="#9AA3AF"/>`; for (let i = -r; i < r; i += 26) for (let j = -r; j < r; j += 26) if (i * i + j * j < r * r * .85) s += `<rect x="${x + i}" y="${y + j}" width="22" height="22" fill="${(i + j) % 52 ? '#DDE6EA' : C.cream}" opacity=".9"/>`; return s + Array.from({ length: 10 }, (_, k) => { const a = k * Math.PI / 5; return `<path d="M${x} ${y}L${x + Math.cos(a) * r * 3} ${y + Math.sin(a) * r * 3}" stroke="${C.cream}" stroke-width="3" opacity=".25"/>`; }).join(''); },
+  confetti: (R, n, cols) => Array.from({ length: n }, () => { const x = R() * 800, y = R() * 560; return `<rect x="${x}" y="${y}" width="16" height="8" rx="3" fill="${cols[Math.floor(R() * cols.length)]}" transform="rotate(${R() * 180} ${x} ${y})"/>`; }).join(''),
+  staff: (y, col) => [0, 1, 2, 3, 4].map((k) => `<path d="M-400 ${y + k * 22}H1200" stroke="${col}" stroke-width="4" opacity=".6"/>`).join(''),
+  facade: (x, y, s = 1, col = C.cream) => g(x, y, s, 0, `<rect x="-200" y="-260" width="400" height="260" fill="${col}"/><rect x="-200" y="-470" width="120" height="210" fill="${col}"/><rect x="80" y="-470" width="120" height="210" fill="${col}"/><path d="M-200 -470h120l-60 -40zM80 -470h120l-60 -40z" fill="${C.ink}"/><path d="M-50 0V-120a50 50 0 0 1 100 0V0Z" fill="${C.ink}"/><path d="M-140 -200v-60a30 30 0 0 1 60 0v60zM80 -200v-60a30 30 0 0 1 60 0v60zM-140 -380v-50a30 30 0 0 1 60 0v50zM80 -380v-50a30 30 0 0 1 60 0v50z" fill="${C.blue}"/><circle cx="0" cy="-200" r="44" fill="${C.blue}" stroke="${C.ink}" stroke-width="6"/>`),
+  arches: (y, n, col, inner) => Array.from({ length: n }, (_, i) => { const x = -120 + i * 220; return `<path d="M${x} ${y}V${y - 300}a100 100 0 0 1 200 0V${y}h20V${y - 300}" fill="none" stroke="${col}" stroke-width="40"/><path d="M${x + 20} ${y}V${y - 300}a80 80 0 0 1 160 0V${y}Z" fill="${inner}"/>`; }).join(''),
+  swirl: (x, y, s = 1, col = C.cream) => g(x, y, s, 0, `<path d="M-200 0C-120 -60 -40 40 40 -20S180 -60 220 -10" stroke="${col}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/><path d="M-160 50C-80 0 0 80 80 30S200 10 240 50" stroke="${col}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"/>`),
+  bigNotes: (R, n, cols) => Array.from({ length: n }, () => S.note(60 + R() * 680, 120 + R() * 420, .7 + R() * .6, cols[Math.floor(R() * cols.length)])).join(''),
+});
+S.brickRoad = () => { let s = `<path d="M150 660C250 580 560 540 450 450C400 405 440 365 452 330H478C470 365 445 400 490 450C620 560 380 610 650 660Z" fill="${C.yellow}"/>`;
+  [[600, 280], [545, 200], [490, 120], [440, 80], [400, 60], [360, 46]].forEach(([y, w], i) => { s += `<path d="M${400 - w * 1.05} ${y + 40}Q${400} ${y + 30 - i * 2} ${400 + w * 1.05} ${y + 40}" stroke="#D9A43A" stroke-width="${5 - i * .5}" fill="none"/>`; });
+  return s; };
+S.ink = (R, n, col = C.ink) => Array.from({ length: n }, () => { const x = 60 + R() * 680, y = 40 + R() * 300, w = 60 + R() * 160, t = 10 + R() * 16; return `<path d="M${x} ${y}q${w / 2} ${-20 - R() * 30} ${w} ${R() * 20}" stroke="${col}" stroke-width="${t}" stroke-linecap="round" fill="none" opacity="${.65 + R() * .3}"/>`; }).join('');
+S.piano = (x, y, w, h, n = 14) => { const kw = w / n; let s = `<rect x="${x - 10}" y="${y - 10}" width="${w + 20}" height="${h + 20}" rx="10" fill="${C.ink}"/>`; for (let i = 0; i < n; i++) s += `<rect x="${x + i * kw + 2}" y="${y}" width="${kw - 4}" height="${h}" rx="4" fill="${C.cream}"/>`; for (let i = 0; i < n - 1; i++) if ([0, 1, 3, 4, 5].includes(i % 7)) s += `<rect x="${x + (i + 1) * kw - kw * .3}" y="${y}" width="${kw * .6}" height="${h * .6}" rx="3" fill="${C.ink}"/>`; return s; };
+
+// ---------- scenes: rules from title/description -> drawing ----------
+// Each scene: k = regex tested on title (EN+FR) + description; pal = background/band pairs (variants);
+// floor = [y, colour] extended under the drawing on cards; stars/snow = decorations for card edges;
+// sides = colour that fills the card's left/right edges; mirror = can be flipped for variety.
+const P = (bg, band) => ({ bg, band });
+const SCENES = [
+  { id: 'cinderella', k: /cinderella|cendrillon/i, pal: [P(C.purple, '#211833')], stars: C.yellow, floor: [590, C.teal],
+    draw: (R) => sky(R, C.yellow, 10, 300) + S.clock(560, 190, 150) + `<g transform="translate(0 -350)">${S.stairs(C.teal, C.teal2)}</g>` + S.pumpkin(680, 372, .9) + S.pointeShoe(160, 530) + `<path d="M470 330C440 400 420 450 400 470" fill="none" stroke="${C.yellow}" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/>` },
+  { id: 'nutcracker', k: /nutcracker|casse-noisette/i, pal: [P('#14323A', '#0E262C')], snow: true, floor: [610, C.cream],
+    draw: (R) => S.snow(R, 22) + S.tree(600, 600, 1.25) + S.nutcracker(250, 540, 1.25) + `<rect y="610" width="800" height="40" fill="${C.cream}"/>` },
+  { id: 'rigoletto', k: /rigoletto/i, pal: [P(C.wine, '#3E0D18')], sides: C.red, floor: [640, '#3E0D18'],
+    draw: () => S.curtains(C.red) + `<circle cx="400" cy="300" r="190" fill="${C.yellow}" opacity=".18"/>` + S.jesterHat(400, 420, 1.15) + S.crown(400, 150, .9) + S.dagger(560, 560, .9, 35) },
+  { id: 'alice', k: /alice|wonderland|merveilles/i, pal: [P('#1F49A6', '#173A85')], stars: C.yellow, floor: [560, C.cream],
+    draw: (R) => sky(R, C.yellow, 6, 200) + Array.from({ length: 9 }, (_, i) => `<rect x="${-100 + i * 120}" y="560" width="60" height="100" fill="${C.ink}"/>`).join('') + `<rect x="-400" y="560" width="1600" height="6" fill="${C.ink}"/>` + S.watch(400, 270, 150) + S.card(150, 200, .9, -20, 'heart') + S.card(660, 420, .8, 18, 'spade') + S.teacup(200, 540, .9, C.cream, -8) + S.teacup(610, 200, .6, C.yellow, 12) },
+  { id: 'oz', k: /\boz\b|magicien d.oz/i, pal: [P('#1B5E4A', '#124536')], floor: [560, '#2FA36B'],
+    draw: (R) => `<rect x="-400" y="560" width="1600" height="100" fill="#2FA36B"/>` + S.emeraldCity(560, 300, 1) + S.brickRoad() + S.tornado(170, 280, 1.1) + sky(R, C.yellow, 5, 160) },
+  { id: 'petitprince', k: /petit prince|little prince/i, pal: [P(C.navy, '#121429')], stars: C.yellow,
+    draw: (R) => sky(R, C.yellow, 16, 600) + S.planet(400, 470, 170, C.yellow) + S.rose(470, 270, .9, C.red, 8) + `<path d="M80 120L260 200" stroke="${C.cream}" stroke-width="5" stroke-linecap="round"/>` + star(262, 202, 16, C.cream) + S.planet(660, 140, 40, C.teal) + S.planet(130, 380, 26, C.orange) },
+  { id: 'rosenkavalier', k: /rosenkavalier/i, pal: [P('#3A2E5A', '#2A2142')], stars: C.cream,
+    draw: (R) => S.chandelier(400, 210, 1.2) + S.rose(400, 380, 1.3, '#C9CDD4', -20) + S.bigNotes(R, 5, [C.yellow, C.cream]) },
+  { id: 'chatterley', k: /chatterley/i, pal: [P('#2F5D3A', '#234A2D')], floor: [600, '#1F3F27'],
+    draw: (R) => `<circle cx="600" cy="150" r="80" fill="${C.yellow}" opacity=".85"/>` + S.pines(R, 610, '#1F3F27', 9, -100, 900) + S.chalet(420, 600, .9, C.plum, C.cream) + S.rose(200, 430, .8, C.plum, -10) + Array.from({ length: 10 }, () => `<ellipse cx="${R() * 800}" cy="${R() * 450}" rx="14" ry="7" fill="${C.orange}" transform="rotate(${R() * 180})"/>`).join('') },
+  { id: 'storyteller', k: /pellerin|conteur|storyteller/i, pal: [P(C.navy, '#121429')], stars: C.yellow, floor: [600, '#2B2F55'],
+    draw: (R) => S.moon(620, 140, 70, C.navy) + sky(R, C.yellow, 8, 300) + S.pines(R, 600, '#2B2F55', 8, -100, 900) + S.book(400, 470, 1.2) + S.lantern(170, 560, 1.1) },
+  { id: 'inkdance', k: /chouinard|michaux|contemporary dance|danse contemporaine/i, pal: [P(C.cream, C.ink)], mirror: true,
+    draw: (R) => S.ink(R, 9) + S.dancer(300, 560, 1.2, C.ink) + S.dancer(560, 560, .95, C.orange, -1) },
+  { id: 'rooftops', k: /heredis/i, pal: [P('#1A2233', '#121827')], stars: C.cream, floor: [600, '#0D121C'], mirror: true,
+    draw: (R) => S.moon(560, 150, 90, '#1A2233') + S.spot(200, 0, 300, 600, C.yellow) + S.spot(640, 0, 260, 600, C.cream) + S.rooftops(R, 600, '#0D121C') + sky(R, C.cream, 6, 220) },
+  { id: 'comefromaway', k: /come from away/i, pal: [P('#7FB7D6', '#2C5E7A')], floor: [560, '#2C5E7A'],
+    draw: (R) => S.plane(260, 150, .8, -10) + S.plane(600, 260, .55, -14) + S.plane(150, 330, .4, -8) + S.houses(R, 520, [C.red, C.yellow, C.teal, C.blue, C.plum]) + S.waves(540, '#2C5E7A', '#1F4A62') },
+  { id: 'tea', k: /christmas tea|\btea\b|\bthé\b/i, pal: [P(C.plum, '#6E2238')], snow: true, floor: [600, '#6E2238'],
+    draw: (R) => S.snow(R, 18) + S.teapot(360, 520, 1.3, C.teal) + S.teacup(620, 590, 1, C.cream, 6) + S.teacup(130, 600, .8, C.yellow, -6) + `<rect x="-400" y="600" width="1600" height="60" fill="#6E2238"/>` },
+  { id: 'drum', k: /parapapam/i, pal: [P('#1F6FB2', '#17528A')], stars: C.yellow,
+    draw: (R) => S.confetti(R, 40, [C.yellow, C.cream, C.orange, C.teal]) + S.drum(400, 520, 1.3) + star(150, 150, 40, C.yellow) + star(660, 120, 30, C.cream) + S.bigNotes(R, 3, [C.cream]) },
+  { id: 'holidayshow', k: /québec issime|quebec issime|décembre signé/i, pal: [P(C.wine, '#3E0D18')], sides: C.red, snow: true, floor: [600, '#3E0D18'],
+    draw: (R) => S.curtains(C.red) + S.spot(400, 0, 500, 620, C.yellow) + S.snow(R, 16) + S.dancer(330, 600, .9, C.cream) + S.dancer(480, 600, .9, C.yellow, -1) + `<rect x="-400" y="600" width="1600" height="60" fill="#3E0D18"/>` },
+  { id: 'filmconcert', k: /in concert|ciné-concert|film concert/i, pal: [P('#20263A', '#151A29')], stars: C.yellow, floor: [610, C.ink],
+    draw: (R) => S.screen(150, 60, 500, 260, S.mountains(260, ['#5B6B86', '#46546E', '#6E7F9C'], 0, 500) + `<circle cx="380" cy="70" r="30" fill="${C.yellow}"/>`) + S.violin(200, 560, .8, -25) + S.violin(600, 560, .8, 25) + S.bigNotes(R, 3, [C.yellow]) + `<rect x="-400" y="610" width="1600" height="50" fill="${C.ink}"/>` },
+  { id: 'jazztrio', k: /taurey|jazz trio|trio jazz/i, pal: [P('#14323A', '#0E262C')], snow: true, floor: [600, C.ink],
+    draw: (R) => S.snow(R, 18) + S.piano(120, 470, 560, 120, 14) + S.violin(620, 400, 1.05, 14, '#7A3E17') + S.bigNotes(R, 4, [C.yellow, C.cream]) },
+  { id: 'symphholiday', k: /charlie brown/i, pal: [P('#1F49A6', '#173A85')], snow: true, floor: [610, C.cream],
+    draw: (R) => S.snow(R, 24) + S.violin(250, 470, 1, -18) + S.bow(420, 300, .7, 30) + S.gift(560, 600, 120, C.red) + S.gift(660, 600, 80, C.green, C.cream) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.cream}"/>` },
+  { id: 'trad', k: /vent du nord|\btrad\b|folklore/i, pal: [P('#7A2E1E', '#5A2016')], snow: true, floor: [600, C.cream],
+    draw: (R) => S.swirl(400, 150, 1.4) + S.swirl(400, 260, 1.1) + S.snow(R, 14) + S.violin(400, 470, 1.1, 0) + S.bow(400, 420, .8, -40) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.cream}"/>` },
+  { id: 'bigband', k: /big band/i, pal: [P(C.ink, '#0B0C0F')], stars: C.yellow, floor: [610, '#0B0C0F'],
+    draw: (R) => S.spot(400, 0, 520, 620, C.yellow) + S.trumpet(170, 330, .9, -35) + `<g transform="translate(800 0) scale(-1 1)">${S.trumpet(170, 330, .9, -35)}</g>` + S.mic(400, 400, 1.1) + sky(R, C.yellow, 8, 240) },
+  { id: 'swing', k: /swing|holly cole/i, pal: [P('#123B4A', '#0C2A35')], snow: true, floor: [610, C.ink],
+    draw: (R) => S.snow(R, 16) + S.piano(80, 500, 420, 100, 10) + S.mic(600, 390, 1.1, C.yellow) + S.bigNotes(R, 3, [C.cream, C.yellow]) },
+  { id: 'duet', k: /wainwright|winter harmonies/i, pal: [P('#4A3B6B', '#372B52')], snow: true, floor: [600, C.ink],
+    draw: (R) => S.snow(R, 18) + S.mic(260, 380, 1) + S.mic(540, 380, 1, C.yellow) + S.bigNotes(R, 2, [C.cream]) + `<path d="M310 200q90 -60 180 0" stroke="${C.cream}" stroke-width="6" fill="none" stroke-dasharray="4 14" stroke-linecap="round"/>` },
+  { id: 'tenor', k: /bocelli|tenor|ténor/i, pal: [P('#3A0F1C', '#280A13')], floor: [600, '#280A13'],
+    draw: (R) => S.spot(400, 0, 560, 620, C.cream) + S.mic(400, 380, 1.1, C.yellow) + S.rose(170, 540, .7, C.red, -40) + S.rose(630, 550, .7, C.red, 40) + S.rose(520, 590, .5, C.plum, 70) + `<rect x="-400" y="600" width="1600" height="60" fill="#280A13"/>` },
+  { id: 'orchholiday', k: /holiday melodies|airs de fêtes|holiday concert|concert des fêtes/i, pal: [P(C.green, '#165C3B')], snow: true, floor: [610, C.cream],
+    draw: (R) => S.snow(R, 18) + `<path d="M-400 40Q400 140 1200 40" stroke="${C.cream}" stroke-width="5" fill="none"/>` + [120, 260, 400, 540, 680].map((x, i) => `<path d="M${x} ${60 + i % 2 * 30}v40" stroke="${C.cream}" stroke-width="3"/><circle cx="${x}" cy="${120 + i % 2 * 30}" r="26" fill="${[C.red, C.yellow, C.cream][i % 3]}"/>`).join('') + S.violin(270, 520, 1, -20) + S.trumpet(560, 420, .9, -20) + `<rect x="-400" y="610" width="1600" height="50" fill="${C.cream}"/>` },
+  { id: 'crypt', k: /crypt|crypte/i, pal: [P('#2A2622', '#1C1916')], floor: [620, '#1C1916'],
+    draw: (R) => S.arches(620, 5, '#6B5A48', '#3A332C') + S.candles(400, 620, 5, 1.1) + star(400, 120, 30, C.yellow) },
+  { id: 'messiah', k: /messiah|messie/i, pal: [P('#14323A', '#0E262C')], stars: C.yellow, floor: [640, '#0E262C'],
+    draw: (R) => sky(R, C.yellow, 6, 200) + S.arch(250, 90, 300, 460, [C.blue, C.yellow, C.plum, C.teal, C.orange]) + S.candles(400, 640, 5, 1) + S.trumpet(140, 260, .8, -25) + `<g transform="translate(800 0) scale(-1 1)">${S.trumpet(140, 260, .8, -25)}</g>` },
+  { id: 'oratorio', k: /oratorio|oratorio de noël/i, pal: [P('#3B2A1A', '#2A1E12')], stars: C.yellow, floor: [600, '#2A1E12'],
+    draw: (R) => S.organ(160, 520, 480, 380, C.yellow) + S.candles(400, 600, 7, .8) + star(400, 70, 36, C.cream) + sky(R, C.yellow, 5, 120) },
+  { id: 'basilica', k: /basilica|basilique/i, pal: [P('#1F3A6B', '#162B52')], stars: C.yellow, snow: true, floor: [610, C.cream],
+    draw: (R) => sky(R, C.yellow, 8, 160) + S.facade(400, 610, 1.05) + S.snow(R, 10) + S.bigNotes(R, 2, [C.yellow]) + `<rect x="-400" y="610" width="1600" height="50" fill="${C.cream}"/>` },
+  { id: 'organ', k: /organ|orgue|latry/i, pal: [P('#2B2140', '#211833')], stars: C.yellow, floor: [600, '#3B2A1A'],
+    draw: (R) => S.organ(90, 600, 620, 520, '#D9A43A') + S.bigNotes(R, 3, [C.cream]) },
+  { id: 'bach', k: /\bbach\b/i, pal: [P('#4A2E1E', '#362116')], stars: C.yellow,
+    draw: (R) => S.staff(200, C.cream) + S.staff(420, C.cream) + [140, 260, 380, 500, 620].map((x, i) => S.note(x, 260 + (i % 3) * 22, .9, i % 2 ? C.yellow : C.cream)).join('') + [180, 330, 480, 630].map((x, i) => S.note(x, 480 - (i % 2) * 22, .8, C.cream)).join('') + S.candles(400, 640, 3, .8) },
+  { id: 'singalong', k: /sing-along|chant collectif|choir! choir/i, pal: [P(C.blue, '#17528A')], floor: [660, '#17528A'],
+    draw: (R) => S.bubble(60, 80, 300, 110, C.yellow) + S.bubble(420, 60, 320, 120, C.cream, -1) + S.bubble(220, 230, 360, 110, C.orange) + S.note(150, 420, 1.1) + S.note(620, 400, 1.3, C.yellow) + S.note(420, 470, .9) + S.heads(R, 7, 640, [C.ink, C.plum, C.teal, C.orange]) },
+  { id: 'chapel', k: /chapel|chapelle|choralies|choral/i, pal: [P('#1F3A6B', '#162B52')], snow: true, floor: [600, C.cream],
+    draw: (R) => S.snow(R, 22) + S.chapel(330, 600, 1) + S.mug(620, 600, .9) + S.bigNotes(R, 2, [C.yellow]) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.cream}"/>` },
+  { id: 'metal', k: /metal|métal/i, pal: [P('#1A0E0E', '#100808')], floor: [610, '#100808'],
+    draw: (R) => S.flames(R, 620) + S.guitar(400, 520, .95, -18) + S.bolt(140, 180, 1.3, C.yellow) + S.bolt(670, 200, 1, C.cream) },
+  { id: 'rock', k: /\brock\b|indie|punk|band\b/i, pal: [P(C.ink, '#0B0C0F')], floor: [640, '#0B0C0F'],
+    draw: () => `<path d="M400 0L120 640H680Z" fill="${C.yellow}" opacity=".10"/><path d="M150 0L20 640H300Z" fill="${C.orange}" opacity=".12"/><path d="M650 0L500 640H780Z" fill="${C.teal}" opacity=".12"/>` + S.amp(620, 640, 1.05) + S.guitar(330, 530, .95, 24) + S.bolt(150, 200, 1.2) + S.bolt(690, 200, .8, C.orange) },
+  { id: 'jazzclub', k: /jazz club|dièse onze|basement jazz/i, pal: [P(C.navy, '#121429')], stars: C.yellow,
+    draw: (R) => sky(R, C.yellow, 6, 250) + S.moon(640, 140, 70, C.navy) + S.neon(250, 170, 'jazz', '#FF7AA8') + S.sax(470, 560, 1.15) + S.note(170, 470, 1, C.teal) + S.note(680, 430, .9, C.cream) },
+  { id: 'jazz57', k: /jazz|5 à 7|after-work/i, pal: [P('#123B4A', '#0C2A35'), P(C.plum, '#6E2238')], stars: C.yellow, floor: [620, C.ink],
+    draw: (R) => sky(R, C.yellow, 5, 200) + S.violin(260, 470, 1.35, -12, '#7A3E17') + S.cocktail(560, 600, 1.1) + S.cocktail(670, 610, .8, C.yellow) + S.bigNotes(R, 2, [C.cream]) },
+  { id: 'newyear', k: /new year|nouvel an|réveillon|grand minuit/i, pal: [P(C.navy, '#121429')], stars: C.yellow, floor: [655, C.green],
+    draw: () => S.firework(220, 180, 110, C.yellow) + S.firework(560, 140, 90, C.orange) + S.firework(640, 360, 70, C.teal) + S.firework(160, 400, 60, '#FF7AA8') + S.skyline() },
+  { id: 'soundart', k: /sound-art|sound art|art sonore|mossbed/i, pal: [P('#1F3A2E', '#152A21')], floor: [560, '#2F6B33'],
+    draw: (R) => S.soundWaves(400, 320, C.yellow, 6) + S.moss(R, 600) + sky(R, C.cream, 5, 150) },
+  { id: 'santa', k: /santa|père noël|pere noel/i, pal: [P(C.red, '#8A0F14')], snow: true, floor: [600, C.cream],
+    draw: (R) => S.snow(R, 18) + S.carousel(400, 600, 1.15) + S.gift(110, 600, 110, C.green, C.cream) + S.gift(690, 600, 120, C.blue) + S.gift(620, 600, 70, C.yellow, C.red) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.cream}"/>` },
+  { id: 'lights', k: /light|lumière|lumino|illumin/i, pal: [P(C.navy, '#121429')], snow: true, floor: [600, C.cream],
+    draw: (R) => S.lights(R, 9) + S.snow(R, 10) + `<rect y="600" width="800" height="50" fill="${C.cream}"/>` },
+  { id: 'canal', k: /atwater|canal/i, pal: [P('#173A5E', '#102A45')], snow: true, floor: [560, '#2F6F9C'],
+    draw: (R) => S.snow(R, 14) + S.stringLights(-50, 850, 70, 40, [C.yellow, C.red, C.teal, C.cream]) + S.chalet(230, 520, .9) + S.chalet(560, 520, .9, C.green, '#A0703F') + `<rect x="-400" y="520" width="1600" height="16" fill="${C.cream}"/>` + S.waves(560, '#2F6F9C', '#25597D') },
+  { id: 'parkxmas', k: /in the park|dans le parc|parc la fontaine/i, pal: [P('#14323A', '#0E262C')], snow: true, floor: [600, C.cream],
+    draw: (R) => S.snow(R, 16) + S.pines(R, 600, '#1F6B4A', 7, -100, 900) + S.stringLights(-50, 850, 60, 50, [C.yellow, C.orange, C.cream]) + S.chalet(400, 600, 1, C.orange) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.cream}"/>` },
+  { id: 'market', k: /market|marché|village/i, pal: [P('#2B2140', '#211833'), P('#14323A', '#0E262C')], snow: true, floor: [600, C.cream], mirror: true,
+    draw: (R) => S.snow(R, 16) + S.stringLights(-50, 850, 80, 40, [C.yellow, C.red, C.teal, C.cream]) + S.chalet(170, 600, .9) + S.chalet(420, 600, .9, C.green, '#A0703F') + S.tree(660, 600, .9) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.cream}"/>` },
+  { id: 'trivia', k: /trivia|quiz/i, pal: [P('#1F6FB2', '#17528A'), P(C.plum, '#6E2238')], mirror: true, floor: [620, C.ink],
+    draw: (R) => S.qmark(220, 330, 300, C.yellow, -12) + S.qmark(560, 300, 220, C.cream, 10) + S.qmark(400, 160, 120, C.orange) + S.beer(160, 620, 1) + S.beer(660, 620, .9) + S.bubble(300, 420, 220, 80, C.cream) },
+  // ---- general genres (used when nothing more specific matches) ----
+  { id: 'ballet', k: /ballet/i, pal: [P(C.purple, '#211833'), P('#3A2E5A', '#2A2142')], stars: C.yellow, floor: [600, C.teal], mirror: true,
+    draw: (R) => sky(R, C.yellow, 10, 400) + S.spot(400, 0, 460, 620, C.cream) + S.pointeShoe(260, 590, 1.4) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.teal}"/>` },
+  { id: 'opera', k: /opera|opéra/i, pal: [P(C.wine, '#3E0D18'), P('#3A2E5A', '#2A2142')], sides: C.red, floor: [620, '#3E0D18'],
+    draw: () => S.curtains(C.red) + S.chandelier(400, 200, 1) + S.masks(400, 470, 1) },
+  { id: 'theatre', k: /theatre|théâtre|comedy|comédie|musical|play\b|pièce|spectacle|show/i, pal: [P(C.wine, '#3E0D18'), P(C.plum, '#6E2238'), P('#2B2140', '#211833')], sides: C.red, floor: [620, '#3E0D18'],
+    draw: () => S.curtains(C.red) + S.spot(400, 60, 420, 560, C.yellow) + S.masks(400, 460, 1.1) },
+  { id: 'orchestra', k: /orchestra|orchestre|symphon|concert|quartet|quatuor|piano|recital/i, pal: [P('#14323A', '#0E262C'), P('#1F49A6', '#173A85'), P(C.plum, '#6E2238')], stars: C.yellow, mirror: true,
+    draw: (R) => sky(R, C.yellow, 6, 200) + S.violin(300, 470, 1.15, -18) + S.bow(470, 300, .7, 32) + S.bigNotes(R, 4, [C.cream, C.yellow]) },
+  { id: 'dance', k: /dance party|dj\b|club|disco|danse/i, pal: [P('#2B2140', '#211833'), P(C.navy, '#121429')], floor: [620, C.ink],
+    draw: (R) => S.discoBall(400, 220, 110) + S.confetti(R, 30, [C.yellow, '#FF7AA8', C.teal, C.cream]) + S.heads(R, 7, 660, [C.ink, C.plum, C.teal]) },
+  // ---- category fallbacks (the event goes to needs-art.json) ----
+  { id: 'free', cat: 'free', k: /$^/, pal: [P(C.yellow, '#B7791F'), P(C.teal, C.teal2), P(C.green, '#165C3B')], floor: [600, C.green], mirror: true, fallback: true,
+    draw: (R) => S.confetti(R, 30, [C.orange, C.cream, C.plum, C.blue]) + star(400, 280, 120, C.cream) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.green}"/>` },
+  { id: 'shows', cat: 'shows', k: /$^/, pal: [P(C.wine, '#3E0D18'), P(C.plum, '#6E2238')], sides: C.red, floor: [620, '#3E0D18'], fallback: true,
+    draw: () => S.curtains(C.red) + S.spot(400, 60, 420, 560, C.yellow) + S.masks(400, 460, 1.1) },
+  { id: 'music', cat: 'music', k: /$^/, pal: [P('#14323A', '#0E262C'), P('#1F49A6', '#173A85')], stars: C.yellow, mirror: true, fallback: true,
+    draw: (R) => sky(R, C.yellow, 6, 200) + S.bigNotes(R, 7, [C.cream, C.yellow, C.teal]) + S.staff(420, C.cream) },
+  { id: 'nights', cat: 'nights', k: /$^/, pal: [P(C.navy, '#121429'), P('#2B2140', '#211833')], stars: C.yellow, floor: [600, '#2B2F55'], mirror: true, fallback: true,
+    draw: (R) => S.moon(620, 140, 70, C.navy) + sky(R, C.yellow, 8, 300) + S.rooftops(R, 600, '#2B2F55') + S.cocktail(400, 560, 1.2) },
+];
+const text = (e) => [e.title.en, e.title.fr, e.desc.en, e.desc.fr].join(' ');
+const sceneFor = (e) => SCENES.find((s) => !s.fallback && s.k.test(text(e))) || SCENES.find((s) => s.cat === e.category) || SCENES.find((s) => s.cat === 'music');
+
+// ---------- variants: every event gets its own combination (scene + colours + mirror) ----------
+function variants(sc) { const out = []; sc.pal.forEach((_, i) => { out.push({ pal: i, flip: false }); if (sc.mirror) out.push({ pal: i, flip: true }); }); return out; }
+function assignVariants(events) {
+  const used = new Set(), out = {};
+  const order = [...events].sort((a, b) => (a.added || '').localeCompare(b.added || '') || a.id.localeCompare(b.id));
+  for (const e of order) {
+    const sc = sceneFor(e), vs = variants(sc), start = parseInt(crypto.createHash('md5').update(e.id).digest('hex').slice(0, 6), 16) % vs.length;
+    let pick = null; for (let i = 0; i < vs.length; i++) { const v = vs[(start + i) % vs.length]; if (!used.has(sc.id + v.pal + v.flip)) { pick = v; break; } }
+    pick = pick || vs[start]; used.add(sc.id + pick.pal + pick.flip); // a shared scene still gets its own stars/snow/confetti from the event's name
+    out[e.id] = { sc, v: pick };
+  }
+  return out;
+}
+
+// ---------- drawings ----------
+function art(e, a) { const R = rng(e.id), body = a.sc.draw(R); return a.v.flip ? `<g transform="translate(800 0) scale(-1 1)">${body}</g>` : body; }
+function wideSky(R, color, n = 40) { let s = ''; for (let i = 0; i < n; i++) { const x = -1400 + R() * 3600, y = -500 + R() * 1000; if (x > 0 && x < 800 && y > 0) continue; s += R() < .4 ? star(x, y, 10 + R() * 12, color) : `<circle cx="${x}" cy="${y}" r="${3 + R() * 3}" fill="${color}"/>`; } return s; }
+// Card drawing: the whole scene fitted into any card shape; background, floor and decorations extend to the edges.
+function cardSvg(e, a) {
+  const sc = a.sc, pal = sc.pal[a.v.pal], R2 = rng(e.id + '-card');
+  let ext = `<rect x="-3000" y="-3000" width="6800" height="6650" fill="${pal.bg}"/>`;
+  if (sc.stars) ext += wideSky(R2, sc.stars);
+  if (sc.snow) ext += [[-800, 0], [800, 0], [-800, -600], [0, -600], [800, -600]].map(([dx, dy]) => `<g transform="translate(${dx} ${dy})">${S.snow(R2, 20)}</g>`).join('');
+  if (sc.sides) ext += `<rect x="-3000" y="-3000" width="3000" height="6650" fill="${sc.sides}"/><rect x="800" y="-3000" width="3000" height="6650" fill="${sc.sides}"/><rect x="-3000" y="-3000" width="6800" height="3060" fill="${sc.sides}"/>`;
+  if (sc.floor) ext += `<rect x="-3000" y="${sc.floor[0]}" width="6800" height="3000" fill="${sc.floor[1]}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" preserveAspectRatio="xMidYMid meet">${ext}${art(e, a)}</svg>`;
+}
+
+// ---------- poster + story templates ----------
+const GOOD = { free: 1, best: 1, promo: 1, value: 1 };
+const TAG = { en: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 'Great value', popular: 'Popular', unique: 'Unique', selling: 'Selling fast', onenight: 'One night only', soldout: 'Sold out' },
+  fr: { free: 'Gratuit', best: 'Meilleure offre', promo: 'Promotion', value: 'Bon rapport qualité-prix', popular: 'Populaire', unique: 'Unique', selling: 'Part vite', onenight: 'Un seul soir', soldout: 'Complet' } };
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const LOGO = '<svg viewBox="8 26 84 48" class="logo"><path d="M14 30h72v12a8 8 0 0 0 0 16v12H14V58a8 8 0 0 0 0-16z" fill="#C2410C"/><path d="M50 36c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#FFFFFF"/><circle cx="50" cy="47" r="4.5" fill="#C2410C"/></svg>';
+const font = (f) => 'file://' + path.join(FONTS, f);
+const CSS = `@font-face{font-family:Lora;src:url("${font('Lora-Variable.ttf')}");font-weight:400 700}
+@font-face{font-family:Inter;src:url("${font('Inter-Medium.otf')}");font-weight:500}@font-face{font-family:Inter;src:url("${font('Inter-Bold.otf')}");font-weight:700}@font-face{font-family:Inter;src:url("${font('Inter-ExtraBold.otf')}");font-weight:800}
+*{box-sizing:border-box}body{margin:0}.p{position:relative;overflow:hidden;font-family:Inter;color:${C.cream}}.p>.art{position:absolute;left:0;top:0}
+.band{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+h1{margin:0;font-family:Lora,serif;font-weight:700;line-height:1.03}.fr{font-family:Lora,serif;font-style:italic;font-weight:500;color:${C.yellow};margin-top:8px}
+.info{font-weight:500;opacity:.9}.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.chip{font-weight:800;color:#fff;border-radius:10px;padding:6px 12px;text-transform:uppercase}.price{font-weight:800}.sold{color:#FF6B6B}
+.brand{margin-top:auto;display:flex;align-items:center;gap:10px;font-weight:700;opacity:.92}.brand small{margin-left:auto;font-weight:500;opacity:.8}
+.poster{width:800px;height:1000px}.poster .art{width:800px;height:1000px}.poster .band{height:350px;padding:40px 52px}.poster h1{font-size:72px}.poster .fr{font-size:34px}.poster .info{margin-top:16px;font-size:26px}.poster .row{margin-top:14px}.poster .chip{font-size:20px}.poster .price{font-size:26px}.poster .brand{font-size:20px}.poster .logo{width:56px;height:32px}.poster .brand small{display:none}
+.story{width:1080px;height:1920px}.story .art{width:1080px;height:1250px}.story .band{top:1250px;padding:60px 72px 80px}.story h1{font-size:104px}.story .fr{font-size:48px}.story .info{margin-top:26px;font-size:38px}.story .row{margin-top:24px}.story .chip{font-size:30px;padding:8px 16px}.story .price{font-size:38px}.story .brand{font-size:34px}.story .logo{width:84px;height:48px}.story .brand small{font-size:30px}`;
+function textBand(e, pal, lang, showLink) {
+  const L = (o) => (o && (o[lang] || o.en)) || '';
+  const other = lang === 'fr' ? e.title.en : e.title.fr;
+  const sub = other && other !== L(e.title) ? `<div class="fr">${esc(other)}</div>` : '';
+  const tag = e.tag || (e.min === 0 ? 'free' : null);
+  const tc = tag === 'soldout' ? '#C62828' : GOOD[tag] ? C.green : C.orange;
+  const price = esc(L(e.price)).replace(/(sold out|complets?|full)/gi, '<span class="sold">$1</span>');
+  return `<div class="band" style="background:${pal.band}"><h1>${esc(L(e.title))}</h1>${sub}
+  <div class="info">${esc(L(e.when))} · ${esc(e.where)}</div><div class="row">${tag ? `<span class="chip" style="background:${tc}">${esc(TAG[lang][tag] || '')}</span>` : ''}<span class="price">${price}</span></div>
+  <div class="brand">${LOGO}Bon Plan MTL${showLink ? `<small>bonplanmtl.pages.dev/e/${esc(e.id)}</small>` : ''}</div></div>`;
+}
+const posterHtml = (e, a) => { const pal = a.sc.pal[a.v.pal]; return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="p poster" style="background:${pal.bg}"><div class="art"><svg viewBox="0 0 800 1000" width="800" height="1000"><rect width="800" height="1000" fill="${pal.bg}"/>${art(e, a)}</svg></div>${textBand(e, pal, 'en', false)}</div></body></html>`; };
+const storyHtml = (e, a) => { const pal = a.sc.pal[a.v.pal]; return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="p story" style="background:${pal.band}"><div class="art"><img src="file://${path.join(OUT, e.id + '-card.svg')}" style="width:1080px;height:1250px;display:block"></div>${textBand(e, pal, 'en', true)}</div></body></html>`; };
+
+// ---------- run ----------
+function fingerprint(e, a) {
+  const f = [TEMPLATE_VERSION, a.sc.id, a.v, e.title, e.when, e.where, e.price, e.tag, e.min, e.desc, fs.statSync(__filename).size];
+  return crypto.createHash('sha1').update(JSON.stringify(f)).digest('hex').slice(0, 10);
+}
+if (require.main === module) (async () => {
+  const data = JSON.parse(fs.readFileSync(path.join(REPO, 'events.json'), 'utf8'));
+  fs.mkdirSync(OUT, { recursive: true });
+  const manFile = path.join(OUT, 'manifest.json');
+  const manifest = fs.existsSync(manFile) ? JSON.parse(fs.readFileSync(manFile, 'utf8')) : {};
+  const keepFrom = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
+  const events = data.events.filter((e) => !(e.end && e.end < keepFrom));
+  const A = assignVariants(events);
+  const files = (id) => [id + '.jpg', id + '-card.svg', id + '-story.jpg'];
+  const todo = events.filter((e) => manifest[e.id] !== fingerprint(e, A[e.id]) || files(e.id).some((f) => !fs.existsSync(path.join(OUT, f))));
+  let browser = null, tab = null;
+  for (const e of todo) {
+    const a = A[e.id];
+    fs.writeFileSync(path.join(OUT, e.id + '-card.svg'), cardSvg(e, a));
+    if (!browser) { browser = await chromium.launch(); tab = await browser.newPage({ viewport: { width: 1080, height: 1920 } }); }
+    const tmp = path.join(OUT, '.tmp.html');
+    for (const [html, file, sel, max] of [[posterHtml(e, a), e.id + '.jpg', '.poster', 72], [storyHtml(e, a), e.id + '-story.jpg', '.story', 104]]) {
+      fs.writeFileSync(tmp, html); await tab.goto('file://' + tmp);
+      await tab.evaluate(async (max) => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; })));
+        const b = document.querySelector('.band'), h = b.querySelector('h1'); let s = max; while (b.scrollHeight > b.clientHeight && s > max * .5) { s -= 3; h.style.fontSize = s + 'px'; } }, max);
+      await tab.locator(sel).screenshot({ path: path.join(OUT, file), type: 'jpeg', quality: 84 });
+    }
+    fs.unlinkSync(tmp);
+    manifest[e.id] = fingerprint(e, A[e.id]);
+  }
+  if (browser) await browser.close();
+  // Tidy up: pictures of events that ended long ago are removed (their pages fall back to the category picture).
+  for (const id of Object.keys(manifest)) if (!events.find((e) => e.id === id)) { files(id).forEach((f) => fs.rmSync(path.join(OUT, f), { force: true })); delete manifest[id]; }
+  const ids = Object.keys(manifest).sort();
+  fs.writeFileSync(manFile, JSON.stringify(Object.fromEntries(ids.map((k) => [k, manifest[k]])), null, 1) + '\n');
+  fs.writeFileSync(path.join(OUT, 'list.json'), JSON.stringify(ids) + '\n');
+  fs.writeFileSync(path.join(OUT, 'needs-art.json'), JSON.stringify(events.filter((e) => A[e.id].sc.fallback).map((e) => ({ id: e.id, title: e.title.en, category: e.category })), null, 1) + '\n');
+  console.log(`Posters: drew ${todo.length} event(s); ${ids.length} events have posters; ${events.filter((e) => A[e.id].sc.fallback).length} use a general category scene.`);
+})().catch((err) => { console.error(err); process.exit(1); });
+module.exports = { SCENES, sceneFor };

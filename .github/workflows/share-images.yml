@@ -1,10 +1,10 @@
-name: Share images
+name: Posters and share images
 
-# Makes the link-preview pictures for new or changed events, whenever events, posters or the site design change.
+# Draws the poster, card drawing, Instagram story picture and link-preview pictures for new or changed events.
 on:
   push:
     branches: [main]
-    paths: ["events.json", "posters/**", "index.html", "scripts/make_share_images.js"]
+    paths: ["events.json", "index.html", "scripts/**"]
   workflow_dispatch:
 
 permissions:
@@ -26,14 +26,16 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
-      - name: Make pictures
+      - name: Make posters
+        run: node scripts/make_posters.js
+      - name: Make share pictures
         run: node scripts/make_share_images.js
       - name: Save pictures
         run: |
           git config user.name "bonplan-bot"
           git config user.email "bonplan-bot@users.noreply.github.com"
-          git add og
+          git add og posters
           git diff --cached --quiet && exit 0
-          git commit -m "Update share images"
+          git commit -m "Update posters and share images"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
           exit 1

@@ -51,13 +51,17 @@ Every event gets its own link-preview picture in `og/` (made by `scripts/make_sh
 A GitHub Action makes them automatically after each push that changes `events.json` or `posters/`,
 so the daily agent does not need to do anything. Never edit or delete files in `og/` by hand.
 
-## Posters (do not touch)
+## Posters (automatic — do not touch)
 
-`posters/` holds each event's own poster (`<id>.jpg`, shown on its event page) and card drawing
-(`<id>-card.svg`, shown on its card in the list); `posters/list.json` lists which events have one.
-Events without a poster automatically use their category picture. The daily agent never edits,
-renames or deletes anything in `posters/`; if an event's id must stay the same for its poster to match,
-never change an existing event's `id`.
+Every event gets its own poster automatically: the "Posters and share images" GitHub Action runs
+`scripts/make_posters.js` after each push that changes `events.json`. It picks a scene from the event's
+title and description, so write clear titles and descriptions (say "ballet", "opera", "jazz", "choir",
+"Christmas market", etc. when true). `posters/` holds the poster (`<id>.jpg`), card drawing (`<id>-card.svg`)
+and Instagram story picture (`<id>-story.jpg`). The daily agent never edits, renames or deletes anything in
+`posters/` or `og/`, and never changes an existing event's `id`.
+
+`posters/needs-art.json` lists events that only got their category's general scene. Mention them in the
+summary ("needs its own poster art: …") so Soroush can ask for new symbols in a weekly poster session.
 
 ## events.json format
 

@@ -63,7 +63,17 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(36px,5vw,56
 .search{display:flex;align-items:center;gap:10px;height:50px;border:1px solid #C9CDD4;border-radius:12px;padding:0 14px;background:#FFFFFF;max-width:520px}
 .search svg{width:20px;height:20px;flex-shrink:0}
 .search input{flex-grow:1;border:0;outline:none;font-size:16px;font-family:inherit;background:transparent;min-width:0}
-.pick{flex:1 1 400px;display:flex;flex-direction:column;background:#FFFFFF;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.picks{flex:1 1 400px;min-width:0;position:relative}
+.picks .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+.picks .track::-webkit-scrollbar{display:none}
+.pick{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;background:#FFFFFF;overflow:hidden;text-decoration:none;color:var(--ink)}
+.pick .art{position:relative}.pick .art .pthumb{display:block;width:100%;height:100%}
+.picks .arrow{position:absolute;top:120px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#FFFFFF;color:var(--ink);font-size:26px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.picks .prev{left:10px}.picks .next{right:10px}
+.picks .dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:7px}
+.picks .pick .body{padding-bottom:40px}
+.picks .dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:var(--ink);opacity:.25}
+.picks .dots button[aria-current="true"]{opacity:1;width:22px;border-radius:5px}
 .pick .art{height:240px}
 .pick .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
 .pick .label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--accent)}
@@ -191,6 +201,8 @@ footer .wrap{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bot
   .hero .bg svg{min-width:0}
   .intro{font-size:16px}
   .pick .art{height:150px}
+  .picks .arrow{top:75px;width:34px;height:34px;font-size:22px}
+  .picks .dots{bottom:12px}
   .pick .title{font-size:24px}
   h2{font-size:24px}
   section.block .wrap{padding-top:26px}
@@ -255,7 +267,7 @@ footer .wrap{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bot
           <input id="q" type="search" autocomplete="off" enterkeyhint="search">
         </label>
       </div>
-      <a class="pick" id="pick" hidden></a>
+      <div class="picks" id="pick" hidden></div>
     </div>
   </section>
 
@@ -366,7 +378,31 @@ var CORE = (function () {
     });
     return best;
   }
-  return { parse: parse, iso: iso, diff: diff, status: status, bucket: bucket, soonKey: soonKey, isNew: isNew, lastChance: lastChance, pick: pick, weekend: weekend, activeOn: activeOn };
+  // Top picks for the slideshow: events on in the next 2 weeks, scored on deal, popularity and urgency
+  // (this weekend and last chances first), at most 2 per category, sold-out shows left out.
+  function picks(events, today, n) {
+    var we = weekend(today).filter(function (d) { return diff(d, today) >= 0; }), days = [];
+    for (var i = 0; i < 14; i++) days.push(new Date(today.getFullYear(), today.getMonth(), today.getDate() + i));
+    var scored = [];
+    events.forEach(function (e) {
+      if (e.tag === 'soldout' || e.source === 'ticketmaster') return;
+      if (!days.some(function (d) { return activeOn(e, d); })) return;
+      var st = status(e, today), s = 0;
+      if (e.tag === 'free' || e.min === 0) s += 3;
+      if (e.tag === 'best' || e.tag === 'promo' || e.tag === 'value') s += 2;
+      if (e.tag === 'popular' || e.tag === 'unique' || e.tag === 'onenight') s += 1;
+      if (we.some(function (d) { return activeOn(e, d); })) s += 2;
+      if (st.kind === 'upcoming' && st.days <= 3) s += 2;
+      if (lastChance(e, st)) s += 2;
+      if (e.recurring) s -= 3;
+      scored.push({ e: e, s: s, d: st.kind === 'upcoming' ? st.days : 0 });
+    });
+    scored.sort(function (a, b) { return b.s - a.s || a.d - b.d || parse(a.e.end) - parse(b.e.end); });
+    var out = [], per = {};
+    scored.forEach(function (x) { if (out.length < n && (per[x.e.category] || 0) < 2) { out.push(x.e); per[x.e.category] = (per[x.e.category] || 0) + 1; } });
+    return out;
+  }
+  return { parse: parse, iso: iso, diff: diff, status: status, bucket: bucket, soonKey: soonKey, isNew: isNew, lastChance: lastChance, pick: pick, picks: picks, weekend: weekend, activeOn: activeOn };
 })();
 /*CORE-END*/
 
@@ -374,7 +410,7 @@ var CORE = (function () {
   var T = {
     en: { navUp: 'Coming up', navCodes: 'Codes & sales', navCal: 'Sale calendar', kicker: 'Montreal · this season', h1: 'Free, cheap and unforgettable.',
       intro: 'Hand-picked shows, music and nights out, with the best deal for each. Every card links to the official site.',
-      searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', official: 'Official site', share: 'Share', copy: 'Copy link', copied: 'Link copied', igHint: 'Link copied. Paste it in your Instagram story or message.', via: 'via Bon Plan MTL', email: 'Email', story: 'Save for Instagram story', storyHint: 'Then choose Instagram › Story. Or tap “Save Image” and add it from your photos in Instagram.', storyOk: 'Story picture saved. Open Instagram and add it to your story.', close: 'Close', seeAll: 'See all events on Bon Plan MTL', more: 'Details', src: 'Dates and prices from the official site. Always confirm before buying.',
+      searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', picks: 'Top picks', prev: 'Previous', next: 'Next', official: 'Official site', share: 'Share', copy: 'Copy link', copied: 'Link copied', igHint: 'Link copied. Paste it in your Instagram story or message.', via: 'via Bon Plan MTL', email: 'Email', story: 'Save for Instagram story', storyHint: 'Then choose Instagram › Story. Or tap “Save Image” and add it from your photos in Instagram.', storyOk: 'Story picture saved. Open Instagram and add it to your story.', close: 'Close', seeAll: 'See all events on Bon Plan MTL', more: 'Details', src: 'Dates and prices from the official site. Always confirm before buying.',
       wait: 'If a show isn’t urgent, wait for these sales.', foot1: 'Bon Plan MTL · a free guide to Montreal culture', updated: 'Updated', confirm: 'Always confirm on the official site before you buy.',
       tip: 'Tip: tap Share → Add to Home Screen to open this like an app.', empty: 'No events match. Try another word or filter.', showing: 'soonest first',
       groups: { now: 'Now on', week: 'This week', twoweeks: 'Next two weeks', later: 'Later', past: 'Past events' },
@@ -389,7 +425,7 @@ var CORE = (function () {
       tags: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 'Great value', popular: 'Popular', unique: 'Unique', selling: 'Selling fast', onenight: 'One night only', soldout: 'Sold out' } },
     fr: { navUp: 'À venir', navCodes: 'Codes et soldes', navCal: 'Calendrier des soldes', kicker: 'Montréal · cette saison', h1: 'Gratuit, abordable et inoubliable.',
       intro: 'Spectacles, musique et sorties choisis à la main, avec le meilleur rabais pour chacun. Chaque carte mène au site officiel.',
-      searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', official: 'Site officiel', share: 'Partager', copy: 'Copier le lien', copied: 'Lien copié', igHint: 'Lien copié. Collez-le dans votre story ou message Instagram.', via: 'via Bon Plan MTL', email: 'Courriel', story: 'Enregistrer pour une story Instagram', storyHint: 'Choisissez ensuite Instagram › Story. Ou touchez « Enregistrer l’image » et ajoutez-la depuis vos photos dans Instagram.', storyOk: 'Image enregistrée. Ouvrez Instagram et ajoutez-la à votre story.', close: 'Fermer', seeAll: 'Voir tous les événements sur Bon Plan MTL', more: 'Détails', src: 'Dates et prix du site officiel. Confirmez toujours avant d’acheter.',
+      searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', picks: 'Coups de cœur', prev: 'Précédent', next: 'Suivant', official: 'Site officiel', share: 'Partager', copy: 'Copier le lien', copied: 'Lien copié', igHint: 'Lien copié. Collez-le dans votre story ou message Instagram.', via: 'via Bon Plan MTL', email: 'Courriel', story: 'Enregistrer pour une story Instagram', storyHint: 'Choisissez ensuite Instagram › Story. Ou touchez « Enregistrer l’image » et ajoutez-la depuis vos photos dans Instagram.', storyOk: 'Image enregistrée. Ouvrez Instagram et ajoutez-la à votre story.', close: 'Fermer', seeAll: 'Voir tous les événements sur Bon Plan MTL', more: 'Détails', src: 'Dates et prix du site officiel. Confirmez toujours avant d’acheter.',
       wait: 'Si un spectacle n’est pas urgent, attendez ces soldes.', foot1: 'Bon Plan MTL · un guide gratuit de la culture à Montréal', updated: 'Mis à jour le', confirm: 'Confirmez toujours sur le site officiel avant d’acheter.',
       tip: 'Astuce : touchez Partager → Sur l’écran d’accueil pour l’ouvrir comme une app.', empty: 'Aucun événement trouvé. Essayez un autre mot ou filtre.', showing: 'les plus proches d’abord',
       groups: { now: 'En cours', week: 'Cette semaine', twoweeks: 'Dans deux semaines', later: 'Plus tard', past: 'Événements passés' },
@@ -450,7 +486,7 @@ var CORE = (function () {
   var saved = null; try { saved = localStorage.getItem('bpm-lang'); } catch (e) {}
   var state = { lang: saved || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'), chip: 'all', q: '', sort: 'soon', price: 'any', when: 'any', deals: false, hidePast: false };
   var DEFAULTS = { chip: 'all', sort: 'soon', price: 'any', when: 'any', deals: false, hidePast: false };
-  var DATA = null, POSTERS = {};
+  var DATA = null, POSTERS = {}, SLIDE = { timer: null, paused: false };
 
   function t() { return T[state.lang]; }
   function L(o) { return (o && (o[state.lang] || o.en)) || ''; }
@@ -687,18 +723,38 @@ var CORE = (function () {
     var qEl = document.getElementById('q'); qEl.placeholder = tt.search;
     if (!DATA) return;
 
-    // Pick of the weekend
-    var p = CORE.pick(DATA.events, TODAY), pickEl = document.getElementById('pick');
-    pickEl.replaceChildren();
-    if (p) {
-      pickEl.hidden = false; pickEl.href = evLink(p);
-      pickEl.onclick = function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); openEvent(p, true); };
-      pickEl.append(h('div', { class: 'art' }, [svgArt(p.category)]), h('div', { class: 'body' }, [
-        h('span', { class: 'label', text: tt.pick + ' · ' + L(p.price) }),
-        h('span', { class: 'title', text: L(p.title) }),
-        h('span', { class: 'meta', text: L(p.desc) }),
-        h('span', { class: 'meta', text: L(p.when) + ' · ' + p.where })
-      ]));
+    // Top picks slideshow (4-5 events, each with its own drawing)
+    var list = CORE.picks(DATA.events, TODAY, 5), pickEl = document.getElementById('pick');
+    if (!list.length) { var one = CORE.pick(DATA.events, TODAY); if (one) list = [one]; }
+    clearInterval(SLIDE.timer); pickEl.replaceChildren();
+    if (list.length) {
+      pickEl.hidden = false;
+      var track = h('div', { class: 'track' }, list.map(function (p, i) {
+        var a = h('a', { class: 'pick', href: evLink(p), 'aria-label': (i + 1) + ' / ' + list.length + ' · ' + L(p.title) }, [
+          h('div', { class: 'art' }, [POSTERS[p.id] ? h('img', { class: 'pthumb', src: '/posters/' + encodeURIComponent(p.id) + '-card.svg', alt: '' }) : svgArt(p.category)]),
+          h('div', { class: 'body' }, [
+            h('span', { class: 'label', text: tt.picks + ' · ' + L(p.price) }),
+            h('span', { class: 'title', text: L(p.title) }),
+            h('span', { class: 'meta', text: L(p.desc) }),
+            h('span', { class: 'meta', text: L(p.when) + ' · ' + p.where })
+          ])
+        ]);
+        a.onclick = function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); openEvent(p, true); };
+        return a;
+      }));
+      var dots = h('div', { class: 'dots' }, list.map(function (p, i) { var d = h('button', { type: 'button', 'aria-label': (i + 1) + ' / ' + list.length }); d.onclick = function () { go(i, true); }; return d; }));
+      var prev = h('button', { type: 'button', class: 'arrow prev', 'aria-label': tt.prev, text: '‹' }), next = h('button', { type: 'button', class: 'arrow next', 'aria-label': tt.next, text: '›' });
+      var go = function (i, user) { var n = list.length; i = (i + n) % n; track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); if (user) restart(); };
+      var cur = function () { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); };
+      var mark = function () { var c = cur(); [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', String(i === c)); }); };
+      var restart = function () { clearInterval(SLIDE.timer); if (list.length > 1 && !SLIDE.paused) SLIDE.timer = setInterval(function () { go(cur() + 1); }, 6000); };
+      prev.onclick = function () { go(cur() - 1, true); }; next.onclick = function () { go(cur() + 1, true); };
+      track.addEventListener('scroll', function () { clearTimeout(SLIDE.t2); SLIDE.t2 = setTimeout(mark, 60); }, { passive: true });
+      pickEl.onmouseenter = function () { SLIDE.paused = true; clearInterval(SLIDE.timer); }; pickEl.onmouseleave = function () { SLIDE.paused = false; restart(); };
+      track.addEventListener('touchstart', function () { restart(); }, { passive: true });
+      pickEl.append(track);
+      if (list.length > 1) pickEl.append(prev, next, dots);
+      mark(); restart();
     } else pickEl.hidden = true;
 
     // Codes & sales (ended ones last, in grey)

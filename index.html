@@ -102,6 +102,7 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .card{flex:1 1 320px;max-width:100%;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#FFFFFF}
 .card.past{opacity:.55}
 .card .thumb{position:relative;height:170px}
+.thumb .pthumb{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .thumb::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--cat,transparent)}
 .cat{color:var(--cat,var(--muted))!important}
 .chips .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
@@ -445,7 +446,7 @@ var CORE = (function () {
   var saved = null; try { saved = localStorage.getItem('bpm-lang'); } catch (e) {}
   var state = { lang: saved || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'), chip: 'all', q: '', sort: 'soon', price: 'any', when: 'any', deals: false, hidePast: false };
   var DEFAULTS = { chip: 'all', sort: 'soon', price: 'any', when: 'any', deals: false, hidePast: false };
-  var DATA = null;
+  var DATA = null, POSTERS = {};
 
   function t() { return T[state.lang]; }
   function L(o) { return (o && (o[state.lang] || o.en)) || ''; }
@@ -638,7 +639,7 @@ var CORE = (function () {
       e.lang === 'fr' ? h('span', { class: 'badge fr', text: tt.frTag }) : null,
       h('span', { class: 'cat', style: '--cat:var(--c-' + e.category + ')', text: tt.cats[e.category] })
     ]);
-    var thumb = h('div', { class: 'thumb art', style: '--cat:var(--c-' + e.category + ')' }, [svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })])]);
+    var thumb = h('div', { class: 'thumb art', style: '--cat:var(--c-' + e.category + ')' }, [POSTERS[e.id] ? h('img', { class: 'pthumb', src: '/posters/' + encodeURIComponent(e.id) + '-art.jpg', alt: '', loading: 'lazy' }) : svgArt(e.category), h('div', { class: 'date' }, [h('span', { class: 'm', text: v.mon }), h('span', { class: 'd', text: v.day })])]);
     return h('article', { class: 'card' + (past ? ' past' : ''), id: 'ev-' + e.id }, [
       thumb,
       h('div', { class: 'body' }, [
@@ -757,6 +758,7 @@ var CORE = (function () {
   document.getElementById('q').addEventListener('input', function (ev) { state.q = ev.target.value; render(); });
 
   render();
+  fetch('/posters/list.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (l) { l.forEach(function (id) { POSTERS[id] = 1; }); if (DATA) render(); }).catch(function () {});
   fetch('/events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); openShared(); })
     .catch(function () { document.getElementById('groups').replaceChildren(h('div', { class: 'empty', text: 'Could not load events. Please refresh.' })); });
 })();

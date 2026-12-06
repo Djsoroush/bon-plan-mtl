@@ -10,7 +10,9 @@ workflows in a daily run.
 
 A short, hand-picked list of Montreal shows, music, free events and nights out — with the
 **best deal** for each (free, youth 18–34 / student rates, promo codes, presales, sales).
-Quality over quantity: add only things that are genuinely good value, unique or popular.
+The site must be **complete**: add every real Montreal show, concert, free event and night out
+you find on the sources, including ones with no special deal and ones that are sold out
+(use tag `soldout` and say "Sold out" / "Complet" in `price`). Highlight the best deals with tags.
 
 ## Sources to check every run
 
@@ -41,7 +43,7 @@ Deals
    cancellation — for a cancellation, add " (cancelled)" / " (annulé)" to the title).
 7. **Do not touch** events with `"source": "ticketmaster"`; another script manages them.
 8. Skip sports, private events, parking/VIP packages and anything not in Montreal.
-9. Aim for at most ~5 new events per run, and keep the whole upcoming list focused.
+9. There is no cap on new events per run: add everything that qualifies.
 
 ## events.json format
 
@@ -61,7 +63,7 @@ Event:
  "when": {"en": "Sat, Dec 12 · 8 p.m.", "fr": "Sam. 12 déc. · 20 h"},
  "price": {"en": "$34 (ages 18–34)", "fr": "34 $ (18–34 ans)"},
  "min": 34,
- "tag": "free | best | promo | value | popular | unique | selling | onenight",
+ "tag": "free | best | promo | value | popular | unique | selling | onenight | soldout",
  "lang": null,
  "url": "https://… exact event page …",
  "added": "YYYY-MM-DD (today, for new events)",

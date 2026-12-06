@@ -7,7 +7,7 @@ import json
 import sys
 
 CATS = {"free", "shows", "music", "nights"}
-TAGS = {"free", "best", "promo", "value", "popular", "unique", "selling", "onenight", None}
+TAGS = {"free", "best", "promo", "value", "popular", "unique", "selling", "onenight", "soldout", None}
 BAD_URL_ENDINGS = ("/programming", "/programmation", "/free-activities", "/activites-gratuites", "/en", "/fr", "/en/", "/fr/")
 errors = []
 

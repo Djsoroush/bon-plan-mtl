@@ -261,15 +261,15 @@
     "fr": "Dim. 13 déc. · 18 h"
    },
    "price": {
-    "en": "See site",
-    "fr": "Voir le site"
+    "en": "$127.47–254.95",
+    "fr": "127,47–254,95 $"
    },
    "tag": "onenight",
    "lang": null,
-   "url": "https://themontrealeronline.com/2026/11/martha-and-rufus-wainwright-holiday-concert/",
+   "url": "https://www.placedesarts.com/en/event/martha-rufus-wainwright-with-guests-winter-harmonies",
    "added": "2026-12-01",
    "image": null,
-   "min": null
+   "min": 127.47
   },
   {
    "id": "chouinard",
@@ -321,12 +321,12 @@
     "fr": "Sam. 19 déc. · 19 h 30 · dim. 20 déc. · 11 h et 15 h"
    },
    "price": {
-    "en": "$79.81–155.40 · youth & student rates",
-    "fr": "79,81–155,40 $ · tarifs jeunes et étudiants"
+    "en": "$79.81–155.40 · youth & student rates · Sat & Sun 3 p.m. sold out",
+    "fr": "79,81–155,40 $ · tarifs jeunes et étudiants · sam. et dim. 15 h complets"
    },
-   "tag": "popular",
+   "tag": "selling",
    "lang": null,
-   "url": "https://www.placedesarts.com/en/event/holiday-melodies",
+   "url": "https://orchestremetropolitain.com/en/concerts/holiday-melodies-2026/",
    "added": "2026-12-01",
    "image": null,
    "min": 79.81
@@ -718,6 +718,606 @@
    "tag": "free",
    "lang": null,
    "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/christmas-park-montreal",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "bach-oratorio",
+   "category": "music",
+   "title": {
+    "en": "Bach’s Christmas Oratorio · OSM & Nagano",
+    "fr": "L’Oratorio de Noël de Bach · OSM et Nagano"
+   },
+   "desc": {
+    "en": "Kent Nagano, the OSM and Chorus close the 20th Montréal Bach Festival",
+    "fr": "Kent Nagano, l’OSM et son Chœur clôturent le 20e Festival Bach de Montréal"
+   },
+   "where": "Maison symphonique",
+   "start": "2026-12-08",
+   "end": "2026-12-09",
+   "recurring": null,
+   "when": {
+    "en": "Tue Dec 8 & Wed Dec 9 · 7:30 p.m.",
+    "fr": "Mar. 8 et mer. 9 déc. · 19 h 30"
+   },
+   "price": {
+    "en": "Sold out · ticket alert on site",
+    "fr": "Complet · alerte billets sur le site"
+   },
+   "min": null,
+   "tag": "soldout",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/nagano-conducts-bach-christmas-oratorio",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "om-basilica",
+   "category": "free",
+   "title": {
+    "en": "Choral Christmas at the Basilica · Orchestre Métropolitain",
+    "fr": "Noël choral à la basilique · Orchestre Métropolitain"
+   },
+   "desc": {
+    "en": "Free holiday choral concert in Notre-Dame Basilica (tickets via Ticketpro)",
+    "fr": "Concert choral des Fêtes gratuit à la basilique Notre-Dame (billets sur Ticketpro)"
+   },
+   "where": "Notre-Dame Basilica",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Dec 8 · 7:30 p.m.",
+    "fr": "Mar. 8 déc. · 19 h 30"
+   },
+   "price": {
+    "en": "Free (ticket required)",
+    "fr": "Gratuit (billet requis)"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://orchestremetropolitain.com/en/concerts/choral-christmas-at-the-basilica/?show_date_id=33255",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "bach-festival",
+   "category": "music",
+   "title": {
+    "en": "Montréal Bach Festival (final days)",
+    "fr": "Festival Bach de Montréal (derniers jours)"
+   },
+   "desc": {
+    "en": "20th edition; includes a free Off-Bach series",
+    "fr": "20e édition; comprend une série Off-Bach gratuite"
+   },
+   "where": "Maison symphonique, Bourgie Hall & more",
+   "start": "2026-11-04",
+   "end": "2026-12-09",
+   "recurring": null,
+   "when": {
+    "en": "Until Dec 9",
+    "fr": "Jusqu’au 9 déc."
+   },
+   "price": {
+    "en": "See site · free Off-Bach series",
+    "fr": "Voir le site · série Off-Bach gratuite"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/montreal-bach-festival",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "latry",
+   "category": "music",
+   "title": {
+    "en": "The Best of Bach with Olivier Latry",
+    "fr": "Le meilleur de Bach par Olivier Latry"
+   },
+   "desc": {
+    "en": "Organ recital on the Maison symphonique’s grand organ; free pre-concert at 6:30 p.m.",
+    "fr": "Récital sur le grand orgue de la Maison symphonique; préconcert gratuit à 18 h 30"
+   },
+   "where": "Maison symphonique",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Dec 10 · 7:30 p.m.",
+    "fr": "Jeu. 10 déc. · 19 h 30"
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://osm.ca/en/concert/the-best-of-bach-with-latry/",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "oc-messiah",
+   "category": "music",
+   "title": {
+    "en": "Handel’s Messiah · Orchestre classique de Montréal",
+    "fr": "Le Messie de Haendel · Orchestre classique de Montréal"
+   },
+   "desc": {
+    "en": "Messiah in the crypt of Saint Joseph’s Oratory",
+    "fr": "Le Messie dans la crypte de l’Oratoire Saint-Joseph"
+   },
+   "where": "Saint Joseph’s Oratory (crypt)",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Dec 10 · 7:30 p.m.",
+    "fr": "Jeu. 10 déc. · 19 h 30"
+   },
+   "price": {
+    "en": "$30–110",
+    "fr": "30–110 $"
+   },
+   "min": 30,
+   "tag": "value",
+   "lang": null,
+   "url": "https://en.orchestre.ca/handels-messiah-3/",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "wolf-parade",
+   "category": "music",
+   "title": {
+    "en": "Wolf Parade",
+    "fr": "Wolf Parade"
+   },
+   "desc": {
+    "en": "Montreal indie rock band plays a hometown show",
+    "fr": "Le groupe rock indé montréalais en concert à la maison"
+   },
+   "where": "MTELUS",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Dec 10 · 8 p.m.",
+    "fr": "Jeu. 10 déc. · 20 h"
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://evenko.ca/en/events/mtelus/wolf-parade?code=e008782",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "bocelli",
+   "category": "music",
+   "title": {
+    "en": "Andrea Bocelli: Romanza 30th Anniversary Tour",
+    "fr": "Andrea Bocelli : tournée 30e anniversaire de Romanza"
+   },
+   "desc": {
+    "en": "The tenor’s anniversary world tour stops in Montreal",
+    "fr": "La tournée mondiale anniversaire du ténor s’arrête à Montréal"
+   },
+   "where": "Bell Centre",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Dec 13 · 8 p.m.",
+    "fr": "Dim. 13 déc. · 20 h"
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://evenko.ca/en/events/bell-centre/andrea-bocelli?code=e007458",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "taurey-butler",
+   "category": "music",
+   "title": {
+    "en": "A Charlie Brown Christmas · Taurey Butler Trio",
+    "fr": "Un Noël de Charlie Brown · Taurey Butler Trio"
+   },
+   "desc": {
+    "en": "Jazz trio plays the classic holiday album; only Dec 15 still has seats",
+    "fr": "Le trio jazz joue l’album classique des Fêtes; seul le 15 déc. a encore des places"
+   },
+   "where": "Bourgie Hall",
+   "start": "2026-12-15",
+   "end": "2026-12-17",
+   "recurring": null,
+   "when": {
+    "en": "Tue Dec 15 · 6 p.m. (Dec 16–17 full)",
+    "fr": "Mar. 15 déc. · 18 h (16–17 déc. complets)"
+   },
+   "price": {
+    "en": "$47 · $23.50 (34 & under)",
+    "fr": "47 $ · 23,50 $ (34 ans et moins)"
+   },
+   "min": 23.5,
+   "tag": "best",
+   "lang": null,
+   "url": "https://www.mbam.qc.ca/en/activities/taurey-butler-trio-2026---a-charlie-brown-christmas/",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "vent-du-nord",
+   "category": "music",
+   "title": {
+    "en": "Holiday Traditions: Le Vent du Nord · OSM",
+    "fr": "Tradition des Fêtes : Le Vent du Nord · OSM"
+   },
+   "desc": {
+    "en": "Québec trad band with the OSM, then a trad dance party in the foyer",
+    "fr": "Le groupe trad québécois avec l’OSM, suivi d’une veillée de danse au foyer"
+   },
+   "where": "Maison symphonique",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Dec 17 · 8 p.m.",
+    "fr": "Jeu. 17 déc. · 20 h"
+   },
+   "price": {
+    "en": "$91.98–177.06",
+    "fr": "91,98–177,06 $"
+   },
+   "min": 91.98,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/le-vent-du-nord-osm",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "hervieux",
+   "category": "music",
+   "title": {
+    "en": "Marc Hervieux: Noël Big Band",
+    "fr": "Marc Hervieux : Noël Big Band"
+   },
+   "desc": {
+    "en": "Holiday big-band show at the Casino cabaret (18+)",
+    "fr": "Spectacle big band des Fêtes au Cabaret du Casino (18 ans et plus)"
+   },
+   "where": "Cabaret du Casino de Montréal",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "recurring": null,
+   "when": {
+    "en": "Mon, Dec 21 · 7:30 p.m.",
+    "fr": "Lun. 21 déc. · 19 h 30"
+   },
+   "price": {
+    "en": "From $54.69",
+    "fr": "À partir de 54,69 $"
+   },
+   "min": 54.69,
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://casinos.lotoquebec.com/en/montreal/bars-shows/cabaret-du-casino/marc-hervieux-noel-big-band",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "charlie-brown-symph",
+   "category": "music",
+   "title": {
+    "en": "A Charlie Brown Christmas: Symphonic Tribute",
+    "fr": "Un Noël de Charlie Brown symphonique"
+   },
+   "desc": {
+    "en": "Symphonic tribute to the holiday classic",
+    "fr": "Hommage symphonique au classique des Fêtes"
+   },
+   "where": "Maison symphonique",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Dec 22 · 7 p.m.",
+    "fr": "Mar. 22 déc. · 19 h"
+   },
+   "price": {
+    "en": "Sold out",
+    "fr": "Complet"
+   },
+   "min": null,
+   "tag": "soldout",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/noel-de-charlie-brown-symphonique",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "choir-choir-choir",
+   "category": "nights",
+   "title": {
+    "en": "Choir! Choir! Choir! Un-Silent Night",
+    "fr": "Choir! Choir! Choir! Un-Silent Night"
+   },
+   "desc": {
+    "en": "Huge holiday sing-along where the audience is the choir",
+    "fr": "Grand chant collectif des Fêtes où le public est la chorale"
+   },
+   "where": "MTELUS",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Dec 22 · 7 p.m.",
+    "fr": "Mar. 22 déc. · 19 h"
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://evenko.ca/en/events/mtelus/choir-choir-choir?code=e008284",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "parapapam",
+   "category": "shows",
+   "title": {
+    "en": "Parapapam",
+    "fr": "Parapapam"
+   },
+   "desc": {
+    "en": "Holiday family show at the Maison symphonique",
+    "fr": "Spectacle familial des Fêtes à la Maison symphonique"
+   },
+   "where": "Maison symphonique",
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "recurring": null,
+   "when": {
+    "en": "Sat Dec 26 · 3 p.m. · Sun Dec 27 · 2 p.m.",
+    "fr": "Sam. 26 déc. · 15 h · dim. 27 déc. · 14 h"
+   },
+   "price": {
+    "en": "$96.50–142.50 · student rates",
+    "fr": "96,50–142,50 $ · tarifs étudiants"
+   },
+   "min": 96.5,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/parapapam",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "christmas-tea",
+   "category": "shows",
+   "title": {
+    "en": "O Christmas Tea: A British Comedy",
+    "fr": "O Christmas Tea : une comédie britannique"
+   },
+   "desc": {
+    "en": "James & Jamesy’s holiday comedy (in English)",
+    "fr": "La comédie des Fêtes de James & Jamesy (en anglais)"
+   },
+   "where": "Théâtre Jean-Duceppe",
+   "start": "2026-12-29",
+   "end": "2026-12-30",
+   "recurring": null,
+   "when": {
+    "en": "Dec 29 & 30 · 3 p.m. & 7:30 p.m.",
+    "fr": "29 et 30 déc. · 15 h et 19 h 30"
+   },
+   "price": {
+    "en": "$54.49–84.66 · youth & student rates",
+    "fr": "54,49–84,66 $ · tarifs jeunes et étudiants"
+   },
+   "min": 54.49,
+   "tag": "selling",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/o-christmas-tea-a-british-comedy",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "mononc-serge",
+   "category": "nights",
+   "title": {
+    "en": "Mononc’ Serge & Anonymus + Groovy Aardvark",
+    "fr": "Mononc’ Serge & Anonymus + Groovy Aardvark"
+   },
+   "desc": {
+    "en": "Québec metal year-end party, with Rouge Pompier",
+    "fr": "Party métal québécois de fin d’année, avec Rouge Pompier"
+   },
+   "where": "MTELUS",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "recurring": null,
+   "when": {
+    "en": "Wed, Dec 30 · 8 p.m.",
+    "fr": "Mer. 30 déc. · 20 h"
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://evenko.ca/en/events/mtelus/mononc-serge-et-anonymus-groovy-aadvark?code=e009343",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "heredis",
+   "category": "shows",
+   "title": {
+    "en": "HEREDIS: an Assassin’s Creed show",
+    "fr": "HEREDIS : un spectacle Assassin’s Creed"
+   },
+   "desc": {
+    "en": "Live stage show set in the Assassin’s Creed universe (in French)",
+    "fr": "Spectacle sur scène dans l’univers d’Assassin’s Creed"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2026-12-05",
+   "end": "2026-12-31",
+   "recurring": null,
+   "when": {
+    "en": "Dec 5 – 31 · 2 p.m. or 7:30 p.m.",
+    "fr": "5 au 31 déc. · 14 h ou 19 h 30"
+   },
+   "price": {
+    "en": "From $72.59 · 17 & under $25 · 18–34: 15% off",
+    "fr": "À partir de 72,59 $ · 17 ans et moins 25 $ · 18–34 ans : 15 % de rabais"
+   },
+   "min": 25,
+   "tag": "promo",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/heredis-spectacle-assassins-creed",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "come-from-away",
+   "category": "shows",
+   "title": {
+    "en": "Come From Away",
+    "fr": "Come From Away"
+   },
+   "desc": {
+    "en": "Hit musical, extended until Dec 20",
+    "fr": "La comédie musicale à succès, prolongée jusqu’au 20 déc."
+   },
+   "where": "Segal Centre",
+   "start": "2026-11-22",
+   "end": "2026-12-20",
+   "recurring": null,
+   "when": {
+    "en": "Until Dec 20",
+    "fr": "Jusqu’au 20 déc."
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.segalcentre.org/en/shows/2026-2027/come-from-away",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "magicien-oz",
+   "category": "shows",
+   "title": {
+    "en": "The Wizard of Oz (Le Magicien d’Oz)",
+    "fr": "Le Magicien d’Oz"
+   },
+   "desc": {
+    "en": "Family holiday show at TOHU (ages 5+)",
+    "fr": "Spectacle familial des Fêtes à la TOHU (5 ans et plus)"
+   },
+   "where": "TOHU",
+   "start": "2026-12-17",
+   "end": "2027-01-03",
+   "recurring": null,
+   "when": {
+    "en": "Dec 17 – Jan 3 · mostly 2 p.m.",
+    "fr": "17 déc. au 3 janv. · surtout 14 h"
+   },
+   "price": {
+    "en": "From $38.50",
+    "fr": "À partir de 38,50 $"
+   },
+   "min": 38.5,
+   "tag": null,
+   "lang": null,
+   "url": "https://tohu.ca/fr/programmation/le-magicien-doz",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "decembre-qi",
+   "category": "shows",
+   "title": {
+    "en": "Décembre by Québec Issime",
+    "fr": "Décembre signé Québec Issime"
+   },
+   "desc": {
+    "en": "Big holiday song-and-dance show, 30th anniversary",
+    "fr": "La grande fresque des Fêtes, 30e anniversaire"
+   },
+   "where": "Salle Pierre-Mercure",
+   "start": "2026-12-11",
+   "end": "2026-12-29",
+   "recurring": null,
+   "when": {
+    "en": "Dec 11 – 29",
+    "fr": "11 au 29 déc."
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/decembre-signe-quebec-issime",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "santa-kingdom",
+   "category": "free",
+   "title": {
+    "en": "Santa’s Kingdom at Complexe Desjardins",
+    "fr": "Le Royaume du père Noël au Complexe Desjardins"
+   },
+   "desc": {
+    "en": "Free holiday village and hourly light show from 4 p.m.; rides $3",
+    "fr": "Village des Fêtes gratuit et spectacle lumineux chaque heure dès 16 h; manèges 3 $"
+   },
+   "where": "Complexe Desjardins",
+   "start": "2026-11-21",
+   "end": "2026-12-24",
+   "recurring": null,
+   "when": {
+    "en": "Until Dec 24",
+    "fr": "Jusqu’au 24 déc."
+   },
+   "price": {
+    "en": "Free (rides $3)",
+    "fr": "Gratuit (manèges 3 $)"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/santas-kingdom-complexe-desjardins-montreal",
    "added": "2026-12-06",
    "image": null
   }

@@ -63,8 +63,9 @@ title and description, so write clear titles and descriptions (say "ballet", "op
 and Instagram story picture (`<id>-story.jpg`). The daily agent never edits, renames or deletes anything in
 `posters/` or `og/`, and never changes an existing event's `id`.
 
-`posters/needs-art.json` lists events that only got their category's general scene. Mention them in the
-summary ("needs its own poster art: …") so Soroush can ask for new symbols in a weekly poster session.
+`posters/needs-art.json` lists events that only got their category's general scene. The GitHub Action
+opens a "Posters need new art" issue for them automatically (GitHub emails Soroush) and closes it when the
+list is empty. The daily agent does not draw posters.
 
 ## events.json format
 

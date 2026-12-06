@@ -1,10 +1,10 @@
 name: Share images
 
-# Makes the link-preview picture for new or changed events, whenever events.json changes.
+# Makes the link-preview pictures for new or changed events, whenever events, posters or the site design change.
 on:
   push:
     branches: [main]
-    paths: ["events.json", "scripts/make_share_images.js"]
+    paths: ["events.json", "posters/**", "index.html", "scripts/make_share_images.js"]
   workflow_dispatch:
 
 permissions:

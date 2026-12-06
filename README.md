@@ -11,8 +11,11 @@ A free, personal guide to Montreal shows, music, free events and deals, in Engli
 | `icon.svg`, `icon-*.png` | The ticket-pin logo: browser tab and phone home-screen icons. |
 | `manifest.webmanifest` | Lets the site open like an app after "Add to Home Screen". |
 | `robots.txt` | Asks search engines not to list the site (link-preview bots are allowed, so shared links show a preview). |
-| `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens the site with that event highlighted and gives WhatsApp, Facebook, X etc. a preview with the event's title, date, place and price. |
+| `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens that event's page on the site and gives WhatsApp, Facebook, X etc. a preview with the event's picture, title, date, place and price (square picture for WhatsApp). |
 | `og.png` | The general picture shown in link previews (homepage, or events without their own picture). |
+| `posters/` | Each event's own poster (event page) and card drawing (list), for events that have one. `list.json` says which. |
+| `functions/index.js` | Gives WhatsApp a square link picture for the homepage. |
+| `og-square.png` | The homepage's square link picture for WhatsApp. |
 | `og/` | One preview picture per event (English and French), made automatically by `scripts/make_share_images.js` and the "Share images" GitHub Action whenever `events.json` changes. |
 
 ## What updates by itself

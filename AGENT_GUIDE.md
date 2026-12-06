@@ -48,8 +48,16 @@ Deals
 ## Share pictures (automatic)
 
 Every event gets its own link-preview picture in `og/` (made by `scripts/make_share_images.js`).
-A GitHub Action makes them automatically after each push that changes `events.json`, so the daily
-agent does not need to do anything. Never edit or delete files in `og/` by hand.
+A GitHub Action makes them automatically after each push that changes `events.json` or `posters/`,
+so the daily agent does not need to do anything. Never edit or delete files in `og/` by hand.
+
+## Posters (do not touch)
+
+`posters/` holds each event's own poster (`<id>.jpg`, shown on its event page) and card drawing
+(`<id>-card.svg`, shown on its card in the list); `posters/list.json` lists which events have one.
+Events without a poster automatically use their category picture. The daily agent never edits,
+renames or deletes anything in `posters/`; if an event's id must stay the same for its poster to match,
+never change an existing event's `id`.
 
 ## events.json format
 

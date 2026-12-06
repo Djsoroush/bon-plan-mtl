@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://bonplanmtl.pages.dev"><b>🌐 bonplanmtl.pages.dev</b></a>
   &nbsp;·&nbsp; 🇬🇧 English &nbsp;·&nbsp; 🇫🇷 Français
-  &nbsp;·&nbsp; 📱 Works on phones &nbsp;·&nbsp; 💸 Free, no ads, no sign-up
+  &nbsp;·&nbsp; 📱 Works on phones &nbsp;·&nbsp; 🌙 Day & night mode &nbsp;·&nbsp; 💸 Free, no ads, no sign-up
 </p>
 
 <p align="center">
@@ -14,6 +14,7 @@
   <img alt="Bilingual EN / FR" src="https://img.shields.io/badge/bilingual-EN%20%2F%20FR-1F49A6">
   <img alt="No framework" src="https://img.shields.io/badge/stack-HTML%20·%20JS%20·%20JSON-15171C">
   <img alt="Posters" src="https://img.shields.io/badge/posters-drawn%20by%20code-C2410C">
+  <img alt="Day and night mode" src="https://img.shields.io/badge/mode-day%20%2F%20night-2B2140">
 </p>
 
 ---
@@ -29,14 +30,15 @@ and every event has its **own original poster**, drawn automatically in the site
 |---|---|
 | 🎟️ **Hand-picked events** | Ballet, opera, orchestras, jazz, rock, theatre, markets and free events — only good-value or special ones. |
 | 💸 **The best deal for each** | Free, student, 18–34 and 35-and-under prices, promo codes, sales and a yearly *sale calendar*. |
-| 🔥 **Top picks slideshow** | 5 events chosen every day by deal, popularity and urgency (this weekend, last chance). |
+| 🔥 **Top picks slideshow** | 5 events chosen every day by deal, popularity and urgency (this weekend, last chance), in a soft orange frame. |
 | 🎨 **An original poster for every event** | Drawn by code from a library of ~50 symbols — a midnight clock for *Cinderella*, a jester’s hat for *Rigoletto*, an organ for a Bach recital. No AI images, nothing copied. |
 | 🔗 **Share to any app** | Each event has its own link. Previews show the event’s poster (wide for Telegram/Facebook/X, square for WhatsApp). |
 | 📸 **Instagram story in one tap** | A ready-made 1080×1920 story picture with the event’s link. |
 | 🇬🇧🇫🇷 **Fully bilingual** | Every title, date, price and button in English and French; follows the phone’s language. |
 | 🗓️ **Always up to date by itself** | “Happening now”, “This week”, “Last chance”, “New” and “Sold out” labels change with the date; past events turn grey. |
 | 🔍 **Search & filters** | Category chips with colour codes, price, date, sort, “deals only”. |
-| 📱 **Phone-first** | Clean cards on phones, can be added to the home screen like an app. |
+| 🌙 **Day & night mode** | Follows the phone or computer’s dark-mode setting, with a ☀️/🌙 button that remembers your choice. The Montreal skyline lights up at night. |
+| 📱 **Phone-first** | Clean bordered cards on phones, a compact one-line header, and can be added to the home screen like an app. |
 
 ## 🖥️ The site
 
@@ -47,6 +49,10 @@ and every event has its **own original poster**, drawn automatically in the site
 ## 📱 On the phone
 
 <p align="center"><img src="docs/screenshot-phone.png" alt="Bon Plan MTL on a phone: home, list and event page" width="100%"></p>
+
+## 🌙 Day & night
+
+<p align="center"><img src="docs/screenshot-night.png" alt="Bon Plan MTL in night mode on a computer and a phone" width="100%"></p>
 
 ## 🎨 A poster for every event
 
@@ -78,6 +84,7 @@ flowchart LR
 - **Facts only from official pages.** Every event links to its own page on the venue or organiser’s site.
 - **Posters cost nothing to make.** Only new *symbols* ever need a short design session; the rest is code.
 - **No database, no build step.** One HTML file, one JSON file and two small Cloudflare functions.
+- **This README is kept up to date** with every new feature.
 
 ## 🧰 Built with
 

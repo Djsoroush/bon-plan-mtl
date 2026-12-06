@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "events": [
   {
    "id": "choralies",
@@ -660,6 +660,66 @@
    "added": "2026-11-30",
    "image": null,
    "min": null
+  },
+  {
+   "id": "grand-minuit",
+   "category": "free",
+   "title": {
+    "en": "Grand Minuit de Montréal (New Year’s Eve)",
+    "fr": "Grand Minuit de Montréal (Nouvel An)"
+   },
+   "desc": {
+    "en": "Free outdoor New Year’s Eve party with a midnight countdown at the Old Port",
+    "fr": "Fête gratuite du Nouvel An en plein air avec décompte de minuit au Vieux-Port"
+   },
+   "where": "Quai Jacques-Cartier, Old Port",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Dec 31 · evening to after midnight (see site)",
+    "fr": "Jeu. 31 déc. · en soirée jusqu’après minuit (voir site)"
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/grand-minuit-de-montreal",
+   "added": "2026-12-06",
+   "image": null
+  },
+  {
+   "id": "noel-parc",
+   "category": "free",
+   "title": {
+    "en": "Christmas in the Park",
+    "fr": "Noël dans le Parc"
+   },
+   "desc": {
+    "en": "33rd edition: free holiday village and Marché OFF de Noël in Parc La Fontaine",
+    "fr": "33e édition : village des Fêtes gratuit et Marché OFF de Noël au parc La Fontaine"
+   },
+   "where": "Parc La Fontaine",
+   "start": "2026-12-04",
+   "end": "2026-12-25",
+   "recurring": null,
+   "when": {
+    "en": "Dec 4 – 25",
+    "fr": "4 au 25 déc."
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/christmas-park-montreal",
+   "added": "2026-12-06",
+   "image": null
   }
  ],
  "codes": [

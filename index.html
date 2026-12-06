@@ -17,7 +17,7 @@
 <style>
 :root{
   --ink:#15171C; --muted:#4A505A; --line:#E4E6EA; --soft:#F3F4F6; --accent:#C2410C; --accent-dark:#9A3412;
-  --good:#1E7B4F; --blue:#1F6FB2; --french:#1F49A6; --grey:#8A8F99;
+  --good:#1E7B4F; --sold:#C62828; --blue:#1F6FB2; --french:#1F49A6; --grey:#8A8F99;
   --serif:"Fraunces", Georgia, serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 *{box-sizing:border-box}
@@ -107,7 +107,7 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .card h4{margin:0;font-family:var(--serif);font-size:23px;line-height:1.2}
 .card .meta{font-size:14px;color:var(--muted)}
 .card .price{font-size:15px;font-weight:600}
-.card .tag{font-size:14px;font-weight:600;color:var(--muted)} .card .tag.good{color:var(--good)}
+.card .tag{font-size:14px;font-weight:600;color:var(--muted)} .card .tag.good{color:var(--good)} .card .tag.sold{color:var(--sold);font-weight:700} .sold-txt{color:var(--sold);font-weight:700}
 .card .go{margin-top:auto;padding-top:10px}
 .card .go a{height:44px;border-radius:10px;background:var(--ink);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
 .empty{padding:24px 0;font-size:16px;color:var(--muted)}
@@ -153,6 +153,7 @@ footer .wrap{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bot
   .card .meta{font-size:13px}
   .card .price{font-size:14px}
   .card .desc,.card .cat,.card .tag{display:none}
+  .card .tag.sold{display:block}
   .card .go{display:none}
   .card .stretch{position:absolute;inset:0}
   .card{position:relative}
@@ -365,6 +366,16 @@ var CORE = (function () {
     add('rect', { y: a.b[0], width: 400, height: a.b[1], fill: a.b[2] });
     return s;
   }
+  // Price line with any "sold out" / "complet" words shown in red.
+  function priceEl(txt) {
+    var el = h('div', { class: 'price' });
+    txt.split(/(sold out|complets?|full)/i).forEach(function (part, i) {
+      if (!part) return;
+      el.appendChild(i % 2 ? h('span', { class: 'sold-txt', text: part }) : document.createTextNode(part));
+    });
+    return el;
+  }
+
   function h(tag, attrs, kids) {
     var el = document.createElement(tag);
     if (attrs) for (var k in attrs) { if (k === 'class') el.className = attrs[k]; else if (k === 'text') el.textContent = attrs[k]; else el.setAttribute(k, attrs[k]); }
@@ -434,8 +445,8 @@ var CORE = (function () {
         h('h4', { text: L(e.title) }),
         h('div', { class: 'meta', text: L(e.when) + ' · ' + e.where }),
         h('div', { class: 'meta desc', text: L(e.desc) }),
-        h('div', { class: 'price', text: past ? tt.ended : L(e.price) }),
-        e.tag !== 'free' ? h('div', { class: 'tag' + (GOOD[e.tag] ? ' good' : ''), text: tt.tags[e.tag] || '' }) : null,
+        past ? h('div', { class: 'price', text: tt.ended }) : priceEl(L(e.price)),
+        e.tag !== 'free' && !(e.tag === 'soldout' && /sold out|complet/i.test(L(e.price))) ? h('div', { class: 'tag' + (GOOD[e.tag] ? ' good' : '') + (e.tag === 'soldout' ? ' sold' : ''), text: tt.tags[e.tag] || '' }) : null,
         h('div', { class: 'go' }, [h('a', { href: e.url, target: '_blank', rel: 'noopener', text: tt.official })])
       ]),
       h('a', { class: 'stretch', href: e.url, target: '_blank', rel: 'noopener', 'aria-label': L(e.title) + ' · ' + tt.official })

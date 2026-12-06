@@ -939,20 +939,20 @@
     "fr": "Un Noël de Charlie Brown · Taurey Butler Trio"
    },
    "desc": {
-    "en": "Jazz trio plays the classic holiday album; only Dec 15 still has seats",
-    "fr": "Le trio jazz joue l’album classique des Fêtes; seul le 15 déc. a encore des places"
+    "en": "Jazz trio plays the classic holiday album; seats left only Dec 15 at 6 p.m.",
+    "fr": "Le trio jazz joue l’album classique des Fêtes; places seulement le 15 déc. à 18 h"
    },
    "where": "Bourgie Hall",
    "start": "2026-12-15",
    "end": "2026-12-17",
    "recurring": null,
    "when": {
-    "en": "Tue Dec 15 · 6 p.m. (Dec 16–17 full)",
-    "fr": "Mar. 15 déc. · 18 h (16–17 déc. complets)"
+    "en": "Dec 15 – 17 · 6 p.m. & 8:30 p.m.",
+    "fr": "15 au 17 déc. · 18 h et 20 h 30"
    },
    "price": {
-    "en": "$47 · $23.50 (34 & under)",
-    "fr": "47 $ · 23,50 $ (34 ans et moins)"
+    "en": "$47 · $23.50 (34 & under) · Dec 16–17 sold out",
+    "fr": "47 $ · 23,50 $ (34 ans et moins) · 16–17 déc. complets"
    },
    "min": 23.5,
    "tag": "best",

@@ -139,10 +139,11 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .opt:disabled{opacity:.4;cursor:default}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:12px}
 .pfoot .show{height:42px;padding:0 18px;border-radius:12px;border:0;background:var(--btn);color:var(--btn-fg);font-weight:700;font-size:14px}
-.dual{position:relative;height:36px;margin:0 4px}
-.dual .track{position:absolute;left:0;right:0;top:16px;height:4px;border-radius:2px;background:var(--line)}
+.dual{position:relative;height:62px;margin:0 4px}
+.dual .pl{position:absolute;top:0;transform:translateX(-50%);background:var(--on-bg);color:var(--on-fg);border:1px solid var(--on-line);border-radius:8px;padding:1px 7px;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none}
+.dual .track{position:absolute;left:0;right:0;top:42px;height:4px;border-radius:2px;background:var(--line)}
 .dual .fill{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:2px}
-.dual input{position:absolute;left:-4px;right:-4px;top:0;width:calc(100% + 8px);height:36px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input{position:absolute;left:-4px;right:-4px;top:26px;width:calc(100% + 8px);height:36px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
 .dual input::-webkit-slider-runnable-track{background:none;height:36px}
 .dual input::-moz-range-track{background:none}
 .dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:26px;height:26px;margin-top:5px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);cursor:grab}
@@ -156,6 +157,17 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .sorts button{height:40px;border:0;border-radius:10px;background:none;text-align:left;padding:0 12px;font-size:14px;font-weight:600}
 .sorts button[aria-pressed="true"]{background:var(--on-bg);color:var(--on-fg)}
 .fback{display:none}
+.vfind{height:40px;border:1px solid var(--field);border-radius:10px;padding:0 12px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink)}
+.vlist{display:flex;flex-direction:column;max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;overscroll-behavior:contain}
+.vrow{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:14px;font-weight:600;color:var(--ink);width:100%;flex-shrink:0}
+.vrow:last-child{border-bottom:0}
+.vrow .bx{width:18px;height:18px;border-radius:5px;border:2px solid var(--field);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff}
+.vrow[aria-pressed="true"]{background:var(--on-bg);color:var(--on-fg)}
+.vrow[aria-pressed="true"] .bx{background:var(--accent);border-color:var(--accent)}
+.vrow .c{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:10px;padding:1px 8px}
+.vnone{padding:12px;font-size:13px;color:var(--muted)}
+.vrow[hidden],.vnone[hidden]{display:none}
+.fb.near.wait{opacity:.75;cursor:progress}
 .dist{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--near);white-space:nowrap}
 .dist svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:700px){
@@ -168,6 +180,7 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
   .pop .x{display:inline-flex;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px;align-items:center;justify-content:center}
   .pfoot{position:sticky;bottom:0;background:var(--surface);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
   .pfoot .show{flex-grow:1;height:48px;font-size:15px}
+  .vlist{max-height:46vh}
   .fback.on{display:block;position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.45)}
 }
 .chips .cnt{font-weight:500;font-size:12px;opacity:.7}
@@ -509,12 +522,12 @@ var CORE = (function () {
       badge: { now: 'NOW', any: 'ANY' }, newTag: 'New', lastTag: 'Last chance', frTag: 'In French', event: 'event', events: 'events', ended: 'Ended',
       chips: { all: 'All', free: 'Free', shows: 'Shows', music: 'Music', nights: 'Nights out' },
       cats: { free: 'Free', shows: 'Shows', music: 'Music', nights: 'Nights out' },
-      f: { near: 'Near me', nearOn: 'Near me · {km} km', nearTitle: 'Events near you', nearAsk: 'Your browser will ask to share your location. It stays on your device: it is never sent or saved.', nearUse: 'Use my location', nearWait: 'Finding you…', nearOff: 'Turn off', nearAny: 'Any distance', nearBlocked: 'Location is blocked for this site. To use Near me, allow location in your browser’s site settings, then try again.', nearFail: 'Could not find your location. Please try again.', nearNo: 'This browser can’t share its location.', within: 'Within', km: '{km} km', away: '{d} km', apply: 'Done', clearOne: 'Clear', sort: 'Sort', filters: 'Filters', clear: 'Clear all', show: 'Show {n} events', show1: 'Show 1 event', show0: 'No events match', close: 'Close filters', results: 'Results', hidePast: 'Hide past events',
+      f: { near: 'Near me', nearOn: 'Near me · {km} km', nearTitle: 'Events near you', nearAsk: 'Your browser will ask to share your location. It stays on your device: it is never sent or saved.', nearUse: 'Use my location', nearWait: 'Finding you…', nearOff: 'Turn off', nearAny: 'Any distance', nearBlocked: 'Your browser is blocking location for this site, so it can’t ask you. Click the icon at the left of the web address, set Location to Allow, then press Try again.', nearRetry: 'Try again', nearFail: 'Could not find your location. Please try again.', nearNo: 'This browser can’t share its location.', within: 'Within', km: '{km} km', away: '{d} km', apply: 'Done', clearOne: 'Clear', sort: 'Sort', filters: 'Filters', clear: 'Clear all', show: 'Show {n} events', show1: 'Show 1 event', show0: 'No events match', close: 'Close filters', results: 'Results', hidePast: 'Hide past events',
         price: 'Price', anyPrice: 'Any price', free: 'Free', under: 'Under {p}', from: 'From {p}', unknown: 'Include events with no price listed', priceMin: 'Lowest price', priceMax: 'Highest price',
         date: 'Date', whens: { any: 'Any time', today: 'Today', weekend: 'This weekend', week: 'Next 7 days', month: 'Next 30 days', custom: 'Pick dates' }, dFrom: 'From', dTo: 'To',
         anyDate: 'Date', anyDeal: 'Deal type', anyTime: 'Time of day', anyVenue: 'Venue', time: 'Time of day', tods: { day: 'Daytime', eve: 'Evening', late: 'Late night' },
         deal: 'Deal type', deals: { free: 'Free', code: 'Promo code', student: 'Student & youth rates', sale: 'Discount or sale' },
-        venue: 'Venue', more: 'All {n} venues', fewer: 'Fewer venues',
+        venue: 'Venue', more: 'All {n} venues', fewer: 'Fewer venues', vfind: 'Find a venue', vnone: 'No venue found', vsel: '{n} selected',
         sorts: { soon: 'Soonest', near: 'Nearest', low: 'Price: low to high', high: 'Price: high to low', deal: 'Biggest discount', added: 'Newly added', ending: 'Ending soon' } },
       tags: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 'Great value', popular: 'Popular', unique: 'Unique', selling: 'Selling fast', onenight: 'One night only', soldout: 'Sold out' } },
     fr: { navUp: 'À venir', navCodes: 'Codes et soldes', navCal: 'Calendrier des soldes', kicker: 'Montréal · cette saison', h1: 'Gratuit, abordable et inoubliable.',
@@ -527,12 +540,12 @@ var CORE = (function () {
       badge: { now: 'AUJ', any: 'TOUS' }, newTag: 'Nouveau', lastTag: 'Dernière chance', frTag: 'En français', event: 'événement', events: 'événements', ended: 'Terminé',
       chips: { all: 'Tout', free: 'Gratuit', shows: 'Spectacles', music: 'Musique', nights: 'Sorties' },
       cats: { free: 'Gratuit', shows: 'Spectacles', music: 'Musique', nights: 'Sorties' },
-      f: { near: 'Près de moi', nearOn: 'Près de moi · {km} km', nearTitle: 'Événements près de vous', nearAsk: 'Votre navigateur vous demandera de partager votre position. Elle reste sur votre appareil : elle n’est jamais envoyée ni enregistrée.', nearUse: 'Utiliser ma position', nearWait: 'Recherche…', nearOff: 'Désactiver', nearAny: 'Toute distance', nearBlocked: 'La localisation est bloquée pour ce site. Pour utiliser Près de moi, autorisez la position dans les réglages du site de votre navigateur, puis réessayez.', nearFail: 'Impossible de trouver votre position. Réessayez.', nearNo: 'Ce navigateur ne peut pas partager sa position.', within: 'Dans un rayon de', km: '{km} km', away: '{d} km', apply: 'OK', clearOne: 'Effacer', sort: 'Trier', filters: 'Filtres', clear: 'Tout effacer', show: 'Voir {n} événements', show1: 'Voir 1 événement', show0: 'Aucun événement', close: 'Fermer les filtres', results: 'Résultats', hidePast: 'Masquer les événements passés',
+      f: { near: 'Près de moi', nearOn: 'Près de moi · {km} km', nearTitle: 'Événements près de vous', nearAsk: 'Votre navigateur vous demandera de partager votre position. Elle reste sur votre appareil : elle n’est jamais envoyée ni enregistrée.', nearUse: 'Utiliser ma position', nearWait: 'Recherche…', nearOff: 'Désactiver', nearAny: 'Toute distance', nearBlocked: 'Votre navigateur bloque la position pour ce site, il ne peut donc pas vous la demander. Cliquez sur l’icône à gauche de l’adresse web, réglez Position sur Autoriser, puis touchez Réessayer.', nearRetry: 'Réessayer', nearFail: 'Impossible de trouver votre position. Réessayez.', nearNo: 'Ce navigateur ne peut pas partager sa position.', within: 'Dans un rayon de', km: '{km} km', away: '{d} km', apply: 'OK', clearOne: 'Effacer', sort: 'Trier', filters: 'Filtres', clear: 'Tout effacer', show: 'Voir {n} événements', show1: 'Voir 1 événement', show0: 'Aucun événement', close: 'Fermer les filtres', results: 'Résultats', hidePast: 'Masquer les événements passés',
         price: 'Prix', anyPrice: 'Tous les prix', free: 'Gratuit', under: 'Moins de {p}', from: 'À partir de {p}', unknown: 'Inclure les événements sans prix affiché', priceMin: 'Prix minimum', priceMax: 'Prix maximum',
         date: 'Date', whens: { any: 'N’importe quand', today: 'Aujourd’hui', weekend: 'Ce week-end', week: '7 prochains jours', month: '30 prochains jours', custom: 'Choisir les dates' }, dFrom: 'Du', dTo: 'Au',
         anyDate: 'Date', anyDeal: 'Rabais', anyTime: 'Moment', anyVenue: 'Lieu', time: 'Moment de la journée', tods: { day: 'Journée', eve: 'Soirée', late: 'Tard le soir' },
         deal: 'Type de rabais', deals: { free: 'Gratuit', code: 'Code promo', student: 'Tarifs étudiants et jeunes', sale: 'Rabais ou solde' },
-        venue: 'Lieu', more: 'Les {n} lieux', fewer: 'Moins de lieux',
+        venue: 'Lieu', more: 'Les {n} lieux', fewer: 'Moins de lieux', vfind: 'Chercher un lieu', vnone: 'Aucun lieu trouvé', vsel: '{n} choisis',
         sorts: { soon: 'Les plus tôt', near: 'Les plus près', low: 'Prix : croissant', high: 'Prix : décroissant', deal: 'Plus gros rabais', added: 'Ajouts récents', ending: 'Se termine bientôt' } },
       tags: { free: 'Gratuit', best: 'Meilleure offre', promo: 'Promotion', value: 'Bon rapport qualité-prix', popular: 'Populaire', unique: 'Unique', selling: 'Part vite', onenight: 'Un seul soir', soldout: 'Complet' } }
   };
@@ -673,7 +686,7 @@ var CORE = (function () {
       if (state.sort === 'soon') state.sort = 'near';
       if (then) then(); render();
     }, function (err) {
-      state.near = false; state.locMsg = err && err.code === 1 ? t().f.nearBlocked : t().f.nearFail; render();
+      state.near = false; state.locMsg = err && err.code === 1 ? t().f.nearBlocked : t().f.nearFail; state.pop = 'near'; render();
     }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 });
   }
   function inCat(e, c) { return c === 'all' || (c === 'free' ? (e.min === 0 || e.tag === 'free') : e.category === c); }
@@ -955,8 +968,14 @@ var CORE = (function () {
     // ----- what each small panel holds -----
     function priceBody() {
       var top = priceTop(), lo = Math.min(state.pmin, top), hi = state.pmax === null ? top : Math.min(state.pmax, top);
-      var fillEl = h('div', { class: 'fill' });
-      function paint() { fillEl.style.left = (100 * lo / top) + '%'; fillEl.style.right = (100 - 100 * hi / top) + '%'; }
+      var fillEl = h('div', { class: 'fill' }), lLo = h('span', { class: 'pl', 'aria-hidden': 'true' }), lHi = h('span', { class: 'pl', 'aria-hidden': 'true' });
+      function at(el, v) { el.style.left = 'calc(9px + (100% - 18px) * ' + (v / top) + ')'; }
+      function paint() {
+        fillEl.style.left = (100 * lo / top) + '%'; fillEl.style.right = (100 - 100 * hi / top) + '%';
+        var tLo = fmtP(lo), tHi = fmtP(hi) + (hi >= top ? '+' : '');
+        if ((hi - lo) / top < 0.24) { lHi.style.display = 'none'; lLo.textContent = lo === hi ? tLo : tLo + ' – ' + tHi; at(lLo, (lo + hi) / 2); }
+        else { lHi.style.display = ''; lLo.textContent = tLo; lHi.textContent = tHi; at(lLo, lo); at(lHi, hi); }
+      }
       function rng(cls, val, label) { return h('input', { type: 'range', class: cls, min: '0', max: String(top), step: '5', value: String(val), 'aria-label': label, 'data-fid': 'p-' + cls }); }
       var rLo = rng('lo', lo, F.priceMin), rHi = rng('hi', hi, F.priceMax);
       function slide(which) {
@@ -973,7 +992,7 @@ var CORE = (function () {
       var quick = [['any', F.anyPrice, 0, null], ['free', F.free, 0, 0], ['u25', fill(F.under, { p: fmtP(25) }), 0, 25], ['u50', fill(F.under, { p: fmtP(50) }), 0, 50], ['u100', fill(F.under, { p: fmtP(100) }), 0, 100]];
       var c = h('input', { type: 'checkbox', 'data-fid': 'unknown' }); c.checked = state.unknown;
       c.addEventListener('change', function () { state.unknown = c.checked; render(); });
-      return [h('div', { class: 'dual' }, [h('div', { class: 'track' }, [fillEl]), rLo, rHi]),
+      return [h('div', { class: 'dual' }, [lLo, lHi, h('div', { class: 'track' }, [fillEl]), rLo, rHi]),
         h('div', { class: 'opts' }, quick.map(function (q) {
           var on = q[3] === null ? !priceOn() : (state.pmin === q[2] && state.pmax === q[3]);
           return opt('pq-' + q[0], q[1], null, on, function () { state.pmin = q[2]; state.pmax = q[3]; if (q[0] === 'free') state.unknown = false; render(); });
@@ -1014,16 +1033,28 @@ var CORE = (function () {
       var list = Object.keys(vCount).map(function (w) { return { w: w, n: count('venues', function (e) { return venueOf(e) === w; }) }; })
         .filter(function (x) { return x.n > 0 || state.venues.indexOf(x.w) >= 0; })
         .sort(function (a, b) { return b.n - a.n || a.w.localeCompare(b.w); });
-      var SHOWN = 10, shown = state.allVenues ? list : list.filter(function (x, i) { return i < SHOWN || state.venues.indexOf(x.w) >= 0; });
-      var kids = shown.map(function (x) { return opt('v-' + x.w, x.w, x.n, state.venues.indexOf(x.w) >= 0, function () { toggleIn('venues', x.w); render(); }); });
-      if (list.length > SHOWN) { var more = h('button', { type: 'button', class: 'fclear', 'data-fid': 'vmore', text: state.allVenues ? F.fewer : fill(F.more, { n: list.length }) }); more.addEventListener('click', function () { state.allVenues = !state.allVenues; render(); }); kids.push(more); }
-      return [h('div', { class: 'opts' }, kids)];
+      var rows = list.map(function (x) {
+        var on = state.venues.indexOf(x.w) >= 0;
+        var r = h('button', { type: 'button', class: 'vrow', 'data-fid': 'v-' + x.w, 'aria-pressed': String(on), 'data-name': x.w.toLowerCase() }, [h('span', { class: 'bx', 'aria-hidden': 'true', text: on ? '✓' : '' }), h('span', { text: x.w }), h('span', { class: 'c', text: String(x.n) })]);
+        r.addEventListener('click', function () { var box = document.querySelector('.vlist'), y = box ? box.scrollTop : 0; toggleIn('venues', x.w); render(); var nb = document.querySelector('.vlist'); if (nb) nb.scrollTop = y; });
+        return r;
+      });
+      var none = h('div', { class: 'vnone', text: F.vnone, hidden: '' });
+      var box = h('div', { class: 'vlist', role: 'group', 'aria-label': F.venue }, rows.concat([none]));
+      var find = h('input', { type: 'search', class: 'vfind', placeholder: F.vfind, 'aria-label': F.vfind, value: state.vq || '' });
+      function filt() {
+        var q = (find.value || '').trim().toLowerCase(), any = false; state.vq = find.value;
+        rows.forEach(function (r) { var ok = !q || r.getAttribute('data-name').indexOf(q) >= 0; r.hidden = !ok; any = any || ok; });
+        none.hidden = any;
+      }
+      find.addEventListener('input', filt); filt();
+      return list.length > 8 ? [find, box] : [box];
     }
     function nearBody() {
       var out = [];
       if (!nearOn()) {
         out.push(h('p', { text: state.locMsg && state.locMsg !== F.nearWait ? state.locMsg : F.nearAsk }));
-        var use = h('button', { type: 'button', class: 'show', 'data-fid': 'near-use', text: state.locMsg === F.nearWait ? F.nearWait : F.nearUse });
+        var use = h('button', { type: 'button', class: 'show', 'data-fid': 'near-use', text: state.locMsg === F.nearWait ? F.nearWait : F.nearRetry });
         use.addEventListener('click', function () { locate(); });
         out.push(use);
         return out;
@@ -1048,7 +1079,7 @@ var CORE = (function () {
 
     function many(arr, names) { return arr.length ? names[arr[0]] + (arr.length > 1 ? ' +' + (arr.length - 1) : '') : null; }
     var defs = [
-      { k: 'near', near: true, label: nearOn() ? fill(F.nearOn, { km: state.radius || '∞' }) : F.near, on: nearOn(), title: F.nearTitle, body: nearBody, foot: false },
+      { k: 'near', near: true, label: nearOn() ? fill(F.nearOn, { km: state.radius || '∞' }) : (state.locMsg === F.nearWait ? F.nearWait : F.near), on: nearOn(), title: F.nearTitle, body: nearBody, foot: false },
       { k: 'price', label: priceOn() ? priceText() : F.price, on: priceOn(), title: F.price, value: priceText(), body: priceBody },
       { k: 'date', label: state.when !== 'any' ? whenText() : F.anyDate, on: state.when !== 'any', title: F.date, value: whenText(), body: dateBody },
       { k: 'deal', label: many(state.deals, F.deals) || F.anyDeal, on: state.deals.length > 0, title: F.deal, body: dealBody },
@@ -1059,7 +1090,7 @@ var CORE = (function () {
     var showBtns = [];
     var items = defs.map(function (d) {
       var open = state.pop === d.k;
-      var b = h('button', { type: 'button', class: 'fb' + (d.near ? ' near' : '') + (d.sort ? ' sort' : '') + (d.on ? ' on' : ''), 'data-k': d.k, 'data-fid': 'fb-' + d.k, 'aria-expanded': String(open), 'aria-haspopup': 'true' });
+      var b = h('button', { type: 'button', class: 'fb' + (d.near ? ' near' + (state.locMsg === F.nearWait ? ' wait' : '') : '') + (d.sort ? ' sort' : '') + (d.on ? ' on' : ''), 'data-k': d.k, 'data-fid': 'fb-' + d.k, 'aria-expanded': String(open), 'aria-haspopup': 'true' });
       if (d.near) b.insertAdjacentHTML('beforeend', PIN);
       if (d.sort) b.append(h('span', { class: 'k', text: F.sort }));
       b.append(h('span', { class: 'lbl', text: d.label }));
@@ -1067,6 +1098,7 @@ var CORE = (function () {
       b.addEventListener('click', function (ev) {
         ev.stopPropagation();
         if (d.near && !nearOn() && !open && state.loc) { state.near = true; if (state.sort === 'soon') state.sort = 'near'; render(); return; }
+        if (d.near && !nearOn() && !open) { if (state.locMsg !== F.nearWait) { state.pop = null; locate(); } return; }
         setPop(open ? null : d.k);
       });
       var kids = [b];

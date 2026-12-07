@@ -64,7 +64,9 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(36px,5vw,56
 .intro{margin:0;font-size:18px;color:var(--muted);max-width:520px}
 .search{display:flex;align-items:center;gap:10px;height:50px;border:1px solid var(--field);border-radius:12px;padding:0 14px;background:var(--surface);max-width:520px}
 .search svg{width:20px;height:20px;flex-shrink:0}
-.search input{flex-grow:1;border:0;outline:none;font-size:16px;font-family:inherit;background:transparent;min-width:0}
+.search input{flex-grow:1;border:0;outline:none;font-size:16px;font-family:inherit;background:transparent;min-width:0;color:var(--ink);caret-color:var(--accent)}
+.search input::placeholder{color:var(--muted);opacity:1}
+.filters select option{background:var(--surface);color:var(--ink)}
 .picks{flex:1 1 400px;min-width:0;position:relative}
 .picks .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;border:3px solid var(--pick-line);box-shadow:0 4px 18px rgba(194,65,12,.12);background:var(--surface)}
 .picks .track::-webkit-scrollbar{display:none}
@@ -242,10 +244,10 @@ footer .wrap{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bot
 @media (max-width:390px){ header.top .wrap{gap:6px} .brand{gap:6px} .brand svg{width:42px;height:24px} .brand span{font-size:17px} .mode{width:34px;height:34px} .lang button{min-width:30px;padding:0 5px;font-size:12px} }
 
 /* night mode: follows the phone/computer setting, or the 🌙/☀️ button */
-:root[data-theme="dark"]{--ink:#ECEDEF; --muted:#A9AFBA; --line:#2C303A; --soft:#1A1D25; --surface:#12141A; --field:#3A3F4B;
+:root[data-theme="dark"]{color-scheme:dark;--ink:#ECEDEF; --muted:#A9AFBA; --line:#2C303A; --soft:#1A1D25; --surface:#12141A; --field:#3A3F4B;
   --btn:#F2EDE4; --btn-fg:#15171C; --accent:#F08A4B; --accent-dark:#F7A774; --good:#4CC28A; --sold:#FF6B6B;
   --c-shows:#D9607F; --c-music:#4FC0C0; --c-free:#4CC28A; --c-nights:#9A90F0; --blue:#5AA6E8; --french:#8FA8F0; --grey:#7C828E; --pick-line:#B4612F;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#ECEDEF; --muted:#A9AFBA; --line:#2C303A; --soft:#1A1D25; --surface:#12141A; --field:#3A3F4B;
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--ink:#ECEDEF; --muted:#A9AFBA; --line:#2C303A; --soft:#1A1D25; --surface:#12141A; --field:#3A3F4B;
   --btn:#F2EDE4; --btn-fg:#15171C; --accent:#F08A4B; --accent-dark:#F7A774; --good:#4CC28A; --sold:#FF6B6B;
   --c-shows:#D9607F; --c-music:#4FC0C0; --c-free:#4CC28A; --c-nights:#9A90F0; --blue:#5AA6E8; --french:#8FA8F0; --grey:#7C828E; --pick-line:#B4612F;}}
 :root[data-theme="dark"] .hero .bg [fill="#15171C"]{fill:#E9E4DA} :root[data-theme="dark"] .hero .bg [stroke="#15171C"]{stroke:#E9E4DA}

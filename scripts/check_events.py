@@ -59,6 +59,9 @@ for i, e in enumerate(data.get("events", [])):
     if s and en and en < s:
         err(w, "end is before start")
     date(w, e.get("added"), "added")
+    tms = e.get("times")
+    if tms is not None and not (isinstance(tms, list) and all(isinstance(x, str) and len(x) in (4, 5) and ":" in x for x in tms)):
+        err(w, 'times must be a list like ["19:30"]')
     r = e.get("recurring")
     if r not in (None, "any") and not (isinstance(r, str) and r.startswith("weekly:") and r[7:].isdigit() and 0 <= int(r[7:]) <= 6):
         err(w, "recurring must be null, 'any' or 'weekly:0'…'weekly:6'")

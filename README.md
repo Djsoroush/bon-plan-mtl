@@ -36,7 +36,7 @@ and every event has its **own original poster**, drawn automatically in the site
 | 📸 **Instagram story in one tap** | A ready-made 1080×1920 story picture with the event’s link. |
 | 🇬🇧🇫🇷 **Fully bilingual** | Every title, date, price and button in English and French; follows the phone’s language. |
 | 🗓️ **Always up to date by itself** | “Happening now”, “This week”, “Last chance”, “New” and “Sold out” labels change with the date; past events turn grey. |
-| 🔍 **Search & filters** | Category chips with colour codes, price, date, sort, “deals only”. |
+| 🔍 **Search & filters** | Category chips with live counts, and a **Filters** panel (a bottom sheet on phones): a two-handle **price range slider**, dates (today, this weekend, next 7 / 30 days or **your own dates**), **time of day**, **deal type** (free, promo code, student & youth, discount), and **venue**. Active filters show as chips you can remove one by one, the result count updates live, and the site remembers your filters. Every option is built from the event list, so **new venues, prices and deals appear in the filters by themselves**. Sort by date, price, **biggest discount**, newly added or ending soon. |
 | 🌙 **Day & night mode** | Follows the phone or computer’s dark-mode setting, with a ☀️/🌙 button that remembers your choice. The Montreal skyline lights up at night. |
 | 📱 **Phone-first** | Clean bordered cards on phones, a compact one-line header, and can be added to the home screen like an app. |
 
@@ -44,6 +44,7 @@ and every event has its **own original poster**, drawn automatically in the site
 
 <p align="center"><img src="docs/screenshot-home.png" alt="Home page with the Top picks slideshow" width="100%"></p>
 <p align="center"><img src="docs/screenshot-list.png" alt="Events list with category colours and filters" width="100%"></p>
+<p align="center"><img src="docs/screenshot-filters.png" alt="The Filters panel: price range slider, dates, deal type, time of day and venue — on a computer and as a bottom sheet on a phone" width="100%"></p>
 <p align="center"><img src="docs/screenshot-event.png" alt="Event page with its poster, Official site, Share and Instagram story buttons" width="100%"></p>
 
 ## 📱 On the phone

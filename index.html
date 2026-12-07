@@ -107,6 +107,64 @@ h2{margin:0;font-family:var(--serif);font-size:32px}
 .filters .tog[aria-pressed="true"]{background:var(--btn);color:var(--btn-fg);border-color:var(--btn)}
 .filters .reset{height:40px;padding:0 10px;border:0;background:transparent;font-size:14px;font-weight:600;text-decoration:underline;color:var(--muted)}
 
+/* filters (built from events.json: venues, prices and deal types update by themselves) */
+.fwrap{display:flex;flex-direction:column;gap:10px}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fbtn{height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--field);background:var(--surface);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fbtn[aria-expanded="true"],.fbtn.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fbtn .n{min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:#FFFFFF;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.fbar label.sel{display:flex;align-items:center;gap:6px;height:40px;padding:0 6px 0 12px;border:1px solid var(--field);border-radius:10px;background:var(--surface);font-size:13px;color:var(--muted)}
+.fbar select{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--ink);height:38px;cursor:pointer}
+.fbar select option{background:var(--surface);color:var(--ink)}
+.fbar label.sel.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.active{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.active:empty{display:none}
+.achip{height:32px;padding:0 10px 0 12px;border-radius:16px;border:1px solid var(--field);background:var(--soft);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.achip .x{font-size:16px;line-height:1;color:var(--muted)}
+.clearall{border:0;background:none;font-size:13px;font-weight:600;text-decoration:underline;color:var(--muted);height:32px;padding:0 6px}
+.fpanel{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+.fpanel[hidden]{display:none}
+.fhead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.fhead strong{font-family:var(--serif);font-size:22px}
+.fhead button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px;line-height:1}
+.fsec{display:flex;flex-direction:column;gap:10px;min-width:0}
+.fsec.wide{grid-column:1/-1}
+.fsec h4{margin:0;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fsec h4 b{color:var(--ink);text-transform:none;letter-spacing:0;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--field);background:var(--surface);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.opt[aria-pressed="true"]{background:var(--btn);color:var(--btn-fg);border-color:var(--btn)}
+.opt .c{font-weight:500;font-size:12px;opacity:.75}
+.opt:disabled{opacity:.4;cursor:default}
+.dual{position:relative;height:36px;margin:0 4px}
+.dual .track{position:absolute;left:0;right:0;top:16px;height:4px;border-radius:2px;background:var(--line)}
+.dual .fill{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:2px}
+.dual input{position:absolute;left:-4px;right:-4px;top:0;width:calc(100% + 8px);height:36px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{background:none;height:36px}
+.dual input::-moz-range-track{background:none}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:26px;height:26px;margin-top:5px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);cursor:grab}
+.dual input::-moz-range-thumb{pointer-events:auto;width:20px;height:20px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);cursor:grab}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.dates label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.dates input{height:40px;border:1px solid var(--field);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink)}
+.ffoot{grid-column:1/-1;display:flex;justify-content:flex-end;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.ffoot .show{height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--btn);color:var(--btn-fg);font-weight:700;font-size:15px}
+.fback{display:none}
+@media (max-width:700px){
+  .fpanel{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;grid-template-columns:minmax(0,1fr);gap:22px;padding:16px 18px 0;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+  .ffoot{position:sticky;bottom:0;background:var(--surface);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+  .ffoot .show{flex-grow:1}
+  .fback.on{display:block;position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.45)}
+  .fbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .fbar > *{flex-shrink:0}
+  .active{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .active > *{flex-shrink:0}
+}
+.chips .cnt{font-weight:500;font-size:12px;opacity:.7}
+
 .group{display:flex;flex-direction:column;gap:14px;padding-top:14px}
 .group .gh{display:flex;align-items:center;gap:12px}
 .group h3{margin:0;font-family:var(--serif);font-size:24px}
@@ -311,7 +369,7 @@ footer .wrap{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bot
         <span class="sub" id="showing"></span>
       </div>
       <div class="chips" role="group" id="chips"></div>
-      <div class="filters" id="filters"></div>
+      <div class="fwrap" id="filters"></div>
       <div id="groups"></div>
       <div class="tip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span data-t="tip"></span></div>
     </div>
@@ -444,10 +502,13 @@ var CORE = (function () {
       badge: { now: 'NOW', any: 'ANY' }, newTag: 'New', lastTag: 'Last chance', frTag: 'In French', event: 'event', events: 'events', ended: 'Ended',
       chips: { all: 'All', free: 'Free', shows: 'Shows', music: 'Music', nights: 'Nights out' },
       cats: { free: 'Free', shows: 'Shows', music: 'Music', nights: 'Nights out' },
-      f: { sort: 'Sort', price: 'Price', when: 'When', deals: 'Deals & youth rates', hidePast: 'Hide past', reset: 'Reset', results: 'Results',
-        sorts: { soon: 'Soonest', low: 'Price: low to high', high: 'Price: high to low', added: 'Newly added', ending: 'Ending soon' },
-        prices: { any: 'Any', free: 'Free', u25: 'Under $25', u50: 'Under $50', u100: 'Under $100' },
-        whens: { any: 'Any time', today: 'Today', weekend: 'This weekend', week: 'Next 7 days', month: 'Next 30 days', three: 'Next 3 months' } },
+      f: { sort: 'Sort', filters: 'Filters', clear: 'Clear all', show: 'Show {n} events', show1: 'Show 1 event', show0: 'No events match', close: 'Close filters', results: 'Results', hidePast: 'Hide past events',
+        price: 'Price', anyPrice: 'Any price', free: 'Free', under: 'Under {p}', from: 'From {p}', unknown: 'Include events with no price listed', priceMin: 'Lowest price', priceMax: 'Highest price',
+        date: 'Date', whens: { any: 'Any time', today: 'Today', weekend: 'This weekend', week: 'Next 7 days', month: 'Next 30 days', custom: 'Pick dates' }, dFrom: 'From', dTo: 'To',
+        time: 'Time of day', tods: { day: 'Daytime', eve: 'Evening', late: 'Late night' },
+        deal: 'Deal type', deals: { free: 'Free', code: 'Promo code', student: 'Student & youth rates', sale: 'Discount or sale' },
+        venue: 'Venue', more: 'All {n} venues', fewer: 'Fewer venues',
+        sorts: { soon: 'Soonest', low: 'Price: low to high', high: 'Price: high to low', deal: 'Biggest discount', added: 'Newly added', ending: 'Ending soon' } },
       tags: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 'Great value', popular: 'Popular', unique: 'Unique', selling: 'Selling fast', onenight: 'One night only', soldout: 'Sold out' } },
     fr: { navUp: 'À venir', navCodes: 'Codes et soldes', navCal: 'Calendrier des soldes', kicker: 'Montréal · cette saison', h1: 'Gratuit, abordable et inoubliable.',
       intro: 'Spectacles, musique et sorties choisis à la main, avec le meilleur rabais pour chacun. Chaque carte mène au site officiel.',
@@ -459,10 +520,13 @@ var CORE = (function () {
       badge: { now: 'AUJ', any: 'TOUS' }, newTag: 'Nouveau', lastTag: 'Dernière chance', frTag: 'En français', event: 'événement', events: 'événements', ended: 'Terminé',
       chips: { all: 'Tout', free: 'Gratuit', shows: 'Spectacles', music: 'Musique', nights: 'Sorties' },
       cats: { free: 'Gratuit', shows: 'Spectacles', music: 'Musique', nights: 'Sorties' },
-      f: { sort: 'Trier', price: 'Prix', when: 'Quand', deals: 'Rabais et tarifs jeunes', hidePast: 'Masquer les passés', reset: 'Réinitialiser', results: 'Résultats',
-        sorts: { soon: 'Les plus proches', low: 'Prix : croissant', high: 'Prix : décroissant', added: 'Ajouts récents', ending: 'Se termine bientôt' },
-        prices: { any: 'Tous', free: 'Gratuit', u25: 'Moins de 25 $', u50: 'Moins de 50 $', u100: 'Moins de 100 $' },
-        whens: { any: 'N’importe quand', today: 'Aujourd’hui', weekend: 'Ce week-end', week: '7 prochains jours', month: '30 prochains jours', three: '3 prochains mois' } },
+      f: { sort: 'Trier', filters: 'Filtres', clear: 'Tout effacer', show: 'Voir {n} événements', show1: 'Voir 1 événement', show0: 'Aucun événement', close: 'Fermer les filtres', results: 'Résultats', hidePast: 'Masquer les événements passés',
+        price: 'Prix', anyPrice: 'Tous les prix', free: 'Gratuit', under: 'Moins de {p}', from: 'À partir de {p}', unknown: 'Inclure les événements sans prix affiché', priceMin: 'Prix minimum', priceMax: 'Prix maximum',
+        date: 'Date', whens: { any: 'N’importe quand', today: 'Aujourd’hui', weekend: 'Ce week-end', week: '7 prochains jours', month: '30 prochains jours', custom: 'Choisir les dates' }, dFrom: 'Du', dTo: 'Au',
+        time: 'Moment de la journée', tods: { day: 'Journée', eve: 'Soirée', late: 'Tard le soir' },
+        deal: 'Type de rabais', deals: { free: 'Gratuit', code: 'Code promo', student: 'Tarifs étudiants et jeunes', sale: 'Rabais ou solde' },
+        venue: 'Lieu', more: 'Les {n} lieux', fewer: 'Moins de lieux',
+        sorts: { soon: 'Les plus proches', low: 'Prix : croissant', high: 'Prix : décroissant', deal: 'Plus gros rabais', added: 'Ajouts récents', ending: 'Se termine bientôt' } },
       tags: { free: 'Gratuit', best: 'Meilleure offre', promo: 'Promotion', value: 'Bon rapport qualité-prix', popular: 'Populaire', unique: 'Unique', selling: 'Part vite', onenight: 'Un seul soir', soldout: 'Complet' } }
   };
   var MON = { en: ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], fr: ['JANV','FÉVR','MARS','AVR','MAI','JUIN','JUIL','AOÛT','SEPT','OCT','NOV','DÉC'] };
@@ -510,8 +574,18 @@ var CORE = (function () {
   var TODAY = qs.get('today') ? CORE.parse(qs.get('today')) : (function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
 
   var saved = null; try { saved = localStorage.getItem('bpm-lang'); } catch (e) {}
-  var state = { lang: saved || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'), chip: 'all', q: '', sort: 'soon', price: 'any', when: 'any', deals: false, hidePast: false };
-  var DEFAULTS = { chip: 'all', sort: 'soon', price: 'any', when: 'any', deals: false, hidePast: false };
+  // Filter choices (remembered on this device). pmax null = no upper limit.
+  var FDEF = { chip: 'all', sort: 'soon', pmin: 0, pmax: null, unknown: true, when: 'any', from: '', to: '', tod: [], deals: [], venues: [], hidePast: false };
+  var state = { lang: saved || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'), q: '', panel: false };
+  (function () {
+    var keep = {}; try { keep = JSON.parse(localStorage.getItem('bpm-filters') || '{}') || {}; } catch (e) {}
+    Object.keys(FDEF).forEach(function (k) {
+      var d = FDEF[k], v = keep[k];
+      var ok = Array.isArray(d) ? Array.isArray(v) : (k === 'pmax' ? (v === null || typeof v === 'number') : typeof v === typeof d);
+      state[k] = ok ? v : (Array.isArray(d) ? d.slice() : d);
+    });
+  })();
+  function saveFilters() { var o = {}; Object.keys(FDEF).forEach(function (k) { o[k] = state[k]; }); try { localStorage.setItem('bpm-filters', JSON.stringify(o)); } catch (e) {} }
   var DATA = null, POSTERS = {}, SLIDE = { timer: null, paused: false };
 
   function t() { return T[state.lang]; }
@@ -527,26 +601,79 @@ var CORE = (function () {
     return { e: e, st: st, bucket: CORE.bucket(st), soon: soon, cls: cls, mon: mon, day: day, isNew: CORE.isNew(e, TODAY), last: CORE.lastChance(e, st) };
   }
 
-  function matches(v) {
-    var e = v.e, c = state.chip;
-    if (c === 'free' && e.min !== 0 && e.tag !== 'free') return false;
-    if (['shows', 'music', 'nights'].indexOf(c) >= 0 && e.category !== c) return false;
-    if (state.deals && !isDeal(e)) return false;
+  // ---- Filter helpers. Everything is read from events.json, so new venues, prices and deals show up by themselves. ----
+  // "Monument-National (Ludger-Duvernay)" and "Monument-National, Salle Ludger-Duvernay" both count as "Monument-National"
+  function venueOf(e) { return String(e.where || '').replace(/\s*\([^)]*\)\s*/g, ' ').split(/,|\s·\s|\s–\s/)[0].trim(); }
+  function priceTop() { var m = 0; (DATA ? DATA.events : []).forEach(function (e) { if (typeof e.min === 'number' && e.min > m) m = e.min; }); return Math.max(50, Math.ceil(m / 10) * 10); }
+  function priceOn() { return state.pmin > 0 || state.pmax !== null; }
+  // Start times as hours (19.5 = 7:30 p.m.): from an optional "times" list (["19:30"]) or read from the English "when" text.
+  var TIMES = {};
+  function hoursOf(e) {
+    if (TIMES[e.id]) return TIMES[e.id];
+    var out = [];
+    if (Array.isArray(e.times)) e.times.forEach(function (x) { var m = /^(\d{1,2})(?::(\d{2}))?/.exec(x); if (m) out.push(+m[1] + (m[2] ? +m[2] / 60 : 0)); });
+    else String((e.when && e.when.en) || '').split('·').forEach(function (seg) {
+      if (!/[ap]\.m\./.test(seg)) return;
+      var re = /(\d{1,2})(?::(\d{2}))?\s*(a\.m\.|p\.m\.)?/g, m, pend = [];
+      while ((m = re.exec(seg))) {
+        if (/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s*$/i.test(seg.slice(0, m.index))) continue; // a day of the month, not a time
+        pend.push(+m[1] + (m[2] ? +m[2] / 60 : 0));
+        if (m[3]) { var pm = m[3] === 'p.m.'; pend.forEach(function (x) { out.push((x % 12) + (pm ? 12 : 0)); }); pend = []; }
+      }
+    });
+    return (TIMES[e.id] = out);
+  }
+  function todOf(e) { var o = {}; hoursOf(e).forEach(function (x) { if (x >= 4 && x < 17) o.day = 1; else if (x >= 17 && x < 21) o.eve = 1; else o.late = 1; }); return o; }
+  function dealsOf(e) {
+    var p = (e.price && e.price.en) || '', all = p + ' ' + ((e.desc && e.desc.en) || ''), out = [];
+    if (e.min === 0 || e.tag === 'free') out.push('free');
+    if (e.tag === 'promo' || /promo|\bcode\b|je me pointe/i.test(all)) out.push('code');
+    if (/student|youth|18–34|18-34|34 and under|35 and under|30 and under|under 3\d/i.test(all)) out.push('student');
+    if (e.tag === 'best' || /\d\s?%|\boff\b|sale|presale|discount|regular \$/i.test(p)) out.push('sale');
+    return out;
+  }
+  function discountOf(e) {
+    if (e.min === 0 || e.tag === 'free') return 100;
+    var p = (e.price && e.price.en) || '', m = p.match(/(\d{1,2})\s?%/), best = m ? +m[1] : 0;
+    var r = p.match(/regular \$(\d+(?:\.\d+)?)/i);
+    if (r && typeof e.min === 'number' && +r[1] > e.min) best = Math.max(best, Math.round(100 * (1 - e.min / +r[1])));
+    return best;
+  }
+  function dateDays() {
+    if (state.when === 'custom') {
+      var a = state.from ? CORE.parse(state.from) : TODAY, b = state.to ? CORE.parse(state.to) : a, out = [];
+      if (b < a) { var x = a; a = b; b = x; }
+      for (var d = new Date(a); d <= b && out.length < 400; d.setDate(d.getDate() + 1)) out.push(new Date(d));
+      return out;
+    }
+    if (state.when === 'weekend') return CORE.weekend(TODAY).filter(function (d) { return CORE.diff(d, TODAY) >= 0; });
+    return range({ today: 1, week: 7, month: 30 }[state.when] || 1);
+  }
+  function inCat(e, c) { return c === 'all' || (c === 'free' ? (e.min === 0 || e.tag === 'free') : e.category === c); }
+
+  // skip = one filter group to ignore (used to count how many events each option would show)
+  function matches(v, skip) {
+    var e = v.e;
+    if (skip !== 'chip' && !inCat(e, state.chip)) return false;
     if (state.hidePast && v.bucket === 'past') return false;
-    var lim = { free: 0, u25: 25, u50: 50, u100: 100 }[state.price];
-    if (lim !== undefined && (e.min === null || e.min === undefined || e.min > lim)) return false;
-    if (state.when !== 'any') {
+    if (skip !== 'price' && priceOn()) {
+      if (typeof e.min !== 'number') { if (!state.unknown) return false; }
+      else if (e.min < state.pmin || (state.pmax !== null && e.min > state.pmax)) return false;
+    }
+    if (skip !== 'when' && state.when !== 'any') {
       if (v.bucket === 'past') return false;
-      var days = state.when === 'weekend' ? CORE.weekend(TODAY).filter(function (d) { return CORE.diff(d, TODAY) >= 0; }) : range({ today: 1, week: 7, month: 30, three: 92 }[state.when]);
+      var days = dateDays();
       if (!days.some(function (d) { return CORE.activeOn(e, d); })) return false;
     }
+    if (skip !== 'tod' && state.tod.length) { var t0 = todOf(e); if (!state.tod.some(function (k) { return t0[k]; })) return false; }
+    if (skip !== 'deals' && state.deals.length) { var d0 = dealsOf(e); if (!state.deals.some(function (k) { return d0.indexOf(k) >= 0; })) return false; }
+    if (skip !== 'venues' && state.venues.length && state.venues.indexOf(venueOf(e)) < 0) return false;
     var q = state.q.trim().toLowerCase();
     if (!q) return true;
     var hay = [e.title.en, e.title.fr, e.desc.en, e.desc.fr, e.where, e.price.en, e.price.fr, T.en.cats[e.category], T.fr.cats[e.category], T.en.tags[e.tag], T.fr.tags[e.tag]].join(' ').toLowerCase();
     return hay.indexOf(q) >= 0;
   }
 
-  function isDeal(e) { return ['best', 'promo', 'value'].indexOf(e.tag) >= 0 || /youth|student|18–34/i.test(e.price.en); }
   function range(n) { var out = []; for (var i = 0; i < n; i++) out.push(new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + i)); return out; }
   function priceKey(e, dir) { return (e.min === null || e.min === undefined) ? Infinity : dir * e.min; }
 
@@ -741,6 +868,230 @@ var CORE = (function () {
     ]);
   }
 
+  // ---------- Filters UI ----------
+  function baseViews() { return DATA.events.map(view).filter(function (v) { return !(v.bucket === 'past' && v.st.days < -365); }); }
+  function fmtP(n) { return state.lang === 'fr' ? n + ' $' : '$' + n; }
+  function fill(str, map) { return str.replace(/\{(\w+)\}/g, function (m, k) { return map[k]; }); }
+  function fdate(iso) { var d = CORE.parse(iso); return state.lang === 'fr' ? d.getDate() + ' ' + MON.fr[d.getMonth()].toLowerCase() : MON.en[d.getMonth()].charAt(0) + MON.en[d.getMonth()].slice(1).toLowerCase() + ' ' + d.getDate(); }
+  function priceText() {
+    var F = t().f, top = priceTop();
+    if (!priceOn()) return F.anyPrice;
+    if (state.pmax === 0) return F.free;
+    if (state.pmin === 0) return fill(F.under, { p: fmtP(state.pmax) });
+    if (state.pmax === null || state.pmax >= top) return fill(F.from, { p: fmtP(state.pmin) });
+    return fmtP(state.pmin) + ' – ' + fmtP(state.pmax);
+  }
+  function whenText() {
+    var F = t().f;
+    if (state.when !== 'custom') return F.whens[state.when];
+    if (!state.from && !state.to) return F.whens.custom;
+    return (state.from ? fdate(state.from) : '…') + ' – ' + (state.to ? fdate(state.to) : '…');
+  }
+  function activeCount() { return (state.chip !== 'all') + priceOn() + (state.when !== 'any') + (state.tod.length > 0) + (state.deals.length > 0) + (state.venues.length > 0) + state.hidePast; }
+  function toggleIn(key, val) { var a = state[key].slice(), i = a.indexOf(val); if (i >= 0) a.splice(i, 1); else a.push(val); state[key] = a; }
+  function clearAll() { Object.keys(FDEF).forEach(function (k) { if (k !== 'sort') state[k] = Array.isArray(FDEF[k]) ? FDEF[k].slice() : FDEF[k]; }); }
+  function setPanel(open) {
+    state.panel = open;
+    document.body.style.overflow = open && window.matchMedia('(max-width:700px)').matches ? 'hidden' : '';
+    render();
+    if (open) { var f = document.querySelector('.fpanel .fhead button'); if (f && window.matchMedia('(max-width:700px)').matches) f.focus(); }
+    else { var b = document.querySelector('.fbtn'); if (b) b.focus(); }
+  }
+
+  function renderFilters() {
+    var tt = t(), F = tt.f, base = baseViews(), live = base.filter(function (v) { return v.bucket !== 'past'; });
+    var focusId = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-fid');
+    function count(group, test) { return live.filter(function (v) { return matches(v, group) && test(v.e); }).length; }
+    function opt(fid, label, n, pressed, onclick, disabled) {
+      var b = h('button', { type: 'button', class: 'opt', 'data-fid': fid, 'aria-pressed': String(!!pressed) }, [document.createTextNode(label), n === null ? null : h('span', { class: 'c', text: String(n) })]);
+      if (disabled && !pressed) b.disabled = true;
+      b.addEventListener('click', onclick);
+      return b;
+    }
+
+    // Category chips, with counts
+    var chips = document.getElementById('chips');
+    chips.setAttribute('aria-label', tt.navUp);
+    chips.replaceChildren.apply(chips, Object.keys(tt.chips).map(function (k) {
+      var n = count('chip', function (e) { return inCat(e, k); });
+      var b = h('button', { type: 'button', 'aria-pressed': String(state.chip === k), 'data-fid': 'chip-' + k }, [k !== 'all' ? h('span', { class: 'dot', style: 'background:var(--c-' + k + ')' }) : null, document.createTextNode(tt.chips[k] + ' '), h('span', { class: 'cnt', text: String(n) })]);
+      b.addEventListener('click', function () { state.chip = k; render(); });
+      return b;
+    }));
+
+    // Bar: Filters button + Sort
+    var nOn = activeCount() - (state.chip !== 'all');
+    var fbtn = h('button', { type: 'button', class: 'fbtn' + (nOn ? ' on' : ''), 'aria-expanded': String(state.panel), 'aria-controls': 'fpanel' }, []);
+    fbtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+    fbtn.append(document.createTextNode(F.filters));
+    if (nOn) fbtn.append(h('span', { class: 'n', text: String(nOn) }));
+    fbtn.addEventListener('click', function () { setPanel(!state.panel); });
+    var sortSel = h('select', { 'aria-label': F.sort, 'data-fid': 'sort' }, Object.keys(F.sorts).map(function (k) { var o = h('option', { value: k, text: F.sorts[k] }); if (state.sort === k) o.selected = true; return o; }));
+    sortSel.addEventListener('change', function () { state.sort = sortSel.value; render(); });
+    var bar = h('div', { class: 'fbar' }, [fbtn, h('label', { class: 'sel' + (state.sort !== 'soon' ? ' on' : '') }, [h('span', { text: F.sort }), sortSel])]);
+
+    // Panel
+    var top = priceTop(), lo = Math.min(state.pmin, top), hi = state.pmax === null ? top : Math.min(state.pmax, top);
+    var priceLabel = h('b', { text: priceText() });
+    var fillEl = h('div', { class: 'fill' });
+    function paint() { fillEl.style.left = (100 * lo / top) + '%'; fillEl.style.right = (100 - 100 * hi / top) + '%'; }
+    function rng(cls, val, label) { var r = h('input', { type: 'range', class: cls, min: '0', max: String(top), step: '5', value: String(val), 'aria-label': label, 'data-fid': 'p-' + cls }); return r; }
+    var rLo = rng('lo', lo, F.priceMin), rHi = rng('hi', hi, F.priceMax);
+    function slide(which) {
+      lo = +rLo.value; hi = +rHi.value;
+      if (lo > hi) { if (which === 'lo') { hi = lo; rHi.value = hi; } else { lo = hi; rLo.value = lo; } }
+      state.pmin = lo; state.pmax = hi >= top ? null : hi;
+      priceLabel.textContent = priceText(); paint(); renderResults();
+    }
+    rLo.addEventListener('input', function () { slide('lo'); }); rHi.addEventListener('input', function () { slide('hi'); });
+    rLo.addEventListener('change', render); rHi.addEventListener('change', render);
+    paint();
+    var quick = [['any', F.anyPrice, 0, null], ['free', F.free, 0, 0], ['u25', fill(F.under, { p: fmtP(25) }), 0, 25], ['u50', fill(F.under, { p: fmtP(50) }), 0, 50], ['u100', fill(F.under, { p: fmtP(100) }), 0, 100]];
+    var priceSec = h('div', { class: 'fsec' }, [
+      h('h4', {}, [document.createTextNode(F.price + ' '), priceLabel]),
+      h('div', { class: 'dual' }, [h('div', { class: 'track' }, [fillEl]), rLo, rHi]),
+      h('div', { class: 'opts' }, quick.map(function (q) {
+        var on = q[3] === null ? !priceOn() : (state.pmin === q[2] && state.pmax === q[3]);
+        return opt('pq-' + q[0], q[1], null, on, function () { state.pmin = q[2]; state.pmax = q[3]; if (q[0] === 'free') state.unknown = false; render(); });
+      })),
+      (function () {
+        var c = h('input', { type: 'checkbox', 'data-fid': 'unknown' }); c.checked = state.unknown;
+        c.addEventListener('change', function () { state.unknown = c.checked; render(); });
+        return h('label', { class: 'check' }, [c, document.createTextNode(F.unknown)]);
+      })()
+    ]);
+
+    var whenKeys = ['any', 'today', 'weekend', 'week', 'month', 'custom'];
+    var dateSec = h('div', { class: 'fsec' }, [
+      h('h4', {}, [document.createTextNode(F.date + ' '), h('b', { text: whenText() })]),
+      h('div', { class: 'opts' }, whenKeys.map(function (k) {
+        var n = k === 'any' || k === 'custom' ? null : (function () { var keep = state.when; state.when = k; var c = live.filter(function (v) { return matches(v); }).length; state.when = keep; return c; })();
+        return opt('w-' + k, F.whens[k], n, state.when === k, function () { state.when = k; render(); });
+      })),
+      state.when === 'custom' ? (function () {
+        function di(key, label) {
+          var i = h('input', { type: 'date', value: state[key] || '', min: CORE.iso ? CORE.iso(TODAY) : '', 'data-fid': 'd-' + key });
+          i.addEventListener('change', function () { state[key] = i.value; render(); });
+          return h('label', {}, [document.createTextNode(label), i]);
+        }
+        return h('div', { class: 'dates' }, [di('from', F.dFrom), di('to', F.dTo)]);
+      })() : null
+    ]);
+
+    var todSec = h('div', { class: 'fsec' }, [
+      h('h4', { text: F.time }),
+      h('div', { class: 'opts' }, ['day', 'eve', 'late'].map(function (k) {
+        var n = count('tod', function (e) { return todOf(e)[k]; });
+        return opt('t-' + k, F.tods[k], n, state.tod.indexOf(k) >= 0, function () { toggleIn('tod', k); render(); }, n === 0);
+      }))
+    ]);
+
+    var dealSec = h('div', { class: 'fsec' }, [
+      h('h4', { text: F.deal }),
+      h('div', { class: 'opts' }, ['free', 'code', 'student', 'sale'].map(function (k) {
+        var n = count('deals', function (e) { return dealsOf(e).indexOf(k) >= 0; });
+        return opt('dl-' + k, F.deals[k], n, state.deals.indexOf(k) >= 0, function () { toggleIn('deals', k); render(); }, n === 0);
+      }))
+    ]);
+
+    // Venues: every place that has an upcoming event, most events first (new places appear by themselves)
+    var vCount = {};
+    live.forEach(function (v) { var w = venueOf(v.e); if (w) vCount[w] = (vCount[w] || 0) + 1; });
+    state.venues.forEach(function (w) { if (!(w in vCount)) vCount[w] = 0; });
+    var venues = Object.keys(vCount).map(function (w) { return { w: w, n: count('venues', function (e) { return venueOf(e) === w; }) }; })
+      .filter(function (x) { return x.n > 0 || state.venues.indexOf(x.w) >= 0; })
+      .sort(function (a, b) { return b.n - a.n || a.w.localeCompare(b.w); });
+    var SHOWN = 8, shown = state.allVenues ? venues : venues.filter(function (x, i) { return i < SHOWN || state.venues.indexOf(x.w) >= 0; });
+    var more = null;
+    if (venues.length > SHOWN) {
+      more = h('button', { type: 'button', class: 'clearall', 'data-fid': 'vmore', text: state.allVenues ? F.fewer : fill(F.more, { n: venues.length }) });
+      more.addEventListener('click', function () { state.allVenues = !state.allVenues; render(); });
+    }
+    var venueSec = h('div', { class: 'fsec wide' }, [
+      h('h4', { text: F.venue }),
+      h('div', { class: 'opts' }, shown.map(function (x) {
+        return opt('v-' + x.w, x.w, x.n, state.venues.indexOf(x.w) >= 0, function () { toggleIn('venues', x.w); render(); });
+      }).concat(more ? [more] : []))
+    ]);
+
+    var past = h('input', { type: 'checkbox', 'data-fid': 'past' }); past.checked = state.hidePast;
+    past.addEventListener('change', function () { state.hidePast = past.checked; render(); });
+    var clearBtn = h('button', { type: 'button', class: 'clearall', text: F.clear, 'data-fid': 'clear2' });
+    clearBtn.addEventListener('click', function () { clearAll(); render(); });
+    var showBtn = h('button', { type: 'button', class: 'show', id: 'fshow', 'data-fid': 'show' });
+    showBtn.addEventListener('click', function () { setPanel(false); var u = document.getElementById('groups'); if (u && window.matchMedia('(max-width:700px)').matches) u.scrollIntoView({ block: 'start' }); });
+    var closeBtn = h('button', { type: 'button', 'aria-label': F.close, text: '×', 'data-fid': 'close' });
+    closeBtn.addEventListener('click', function () { setPanel(false); });
+
+    var panel = h('div', { class: 'fpanel', id: 'fpanel', role: 'region', 'aria-label': F.filters }, [
+      h('div', { class: 'fhead' }, [h('strong', { text: F.filters }), closeBtn]),
+      priceSec, dateSec, dealSec, todSec, venueSec,
+      h('div', { class: 'fsec wide' }, [h('label', { class: 'check' }, [past, document.createTextNode(F.hidePast)])]),
+      h('div', { class: 'ffoot' }, [clearBtn, showBtn])
+    ]);
+    panel.hidden = !state.panel;
+    var back = h('div', { class: 'fback' + (state.panel ? ' on' : '') });
+    back.addEventListener('click', function () { setPanel(false); });
+
+    var fEl = document.getElementById('filters');
+    fEl.replaceChildren(bar, h('div', { class: 'active', id: 'factive' }), back, panel);
+    if (focusId) { var again = fEl.querySelector('[data-fid="' + focusId + '"]') || chips.querySelector('[data-fid="' + focusId + '"]'); if (again) again.focus(); }
+  }
+
+  // Removable chips for each filter that is on
+  function renderActive() {
+    var el = document.getElementById('factive'); if (!el) return;
+    var F = t().f, tt = t(), out = [];
+    function chip(label, undo) {
+      var b = h('button', { type: 'button', class: 'achip', 'aria-label': label + ' ✕' }, [document.createTextNode(label), h('span', { class: 'x', 'aria-hidden': 'true', text: '×' })]);
+      b.addEventListener('click', function () { undo(); render(); });
+      out.push(b);
+    }
+    if (state.chip !== 'all') chip(tt.chips[state.chip], function () { state.chip = 'all'; });
+    if (priceOn()) chip(priceText(), function () { state.pmin = 0; state.pmax = null; });
+    if (state.when !== 'any') chip(whenText(), function () { state.when = 'any'; state.from = ''; state.to = ''; });
+    state.tod.forEach(function (k) { chip(F.tods[k], function () { toggleIn('tod', k); }); });
+    state.deals.forEach(function (k) { chip(F.deals[k], function () { toggleIn('deals', k); }); });
+    state.venues.forEach(function (w) { chip(w, function () { toggleIn('venues', w); }); });
+    if (state.hidePast) chip(F.hidePast, function () { state.hidePast = false; });
+    if (out.length > 1) { var c = h('button', { type: 'button', class: 'clearall', text: F.clear }); c.addEventListener('click', function () { clearAll(); render(); }); out.push(c); }
+    el.replaceChildren.apply(el, out);
+  }
+
+  function renderResults() {
+    var tt = t(), F = tt.f;
+    var views = baseViews().filter(function (v) { return matches(v); });
+    var live = views.filter(function (v) { return v.bucket !== 'past'; }).length;
+    document.getElementById('showing').textContent = live + ' ' + (live === 1 ? tt.event : tt.events) + ' · ' + F.sorts[state.sort].toLowerCase();
+    var sb = document.getElementById('fshow'); if (sb) sb.textContent = live === 0 ? F.show0 : live === 1 ? F.show1 : fill(F.show, { n: live });
+    renderActive();
+    saveFilters();
+    var flat = state.sort !== 'soon';
+    var order = flat ? ['results', 'past'] : ['now', 'week', 'twoweeks', 'later', 'past'];
+    var groupsEl = document.getElementById('groups'); groupsEl.replaceChildren();
+    order.forEach(function (g) {
+      var items = views.filter(function (v) { return g === 'results' ? v.bucket !== 'past' : v.bucket === g; });
+      if (!items.length) return;
+      items.sort(function (a, b) {
+        if (g === 'results') {
+          if (state.sort === 'low') return priceKey(a.e, 1) - priceKey(b.e, 1) || a.st.date - b.st.date;
+          if (state.sort === 'high') return priceKey(a.e, -1) - priceKey(b.e, -1) || a.st.date - b.st.date;
+          if (state.sort === 'deal') return discountOf(b.e) - discountOf(a.e) || a.st.date - b.st.date;
+          if (state.sort === 'added') return CORE.parse(b.e.added) - CORE.parse(a.e.added) || a.st.date - b.st.date;
+          if (state.sort === 'ending') return CORE.parse(a.e.end) - CORE.parse(b.e.end);
+        }
+        if (g === 'past') return b.st.date - a.st.date;
+        if (g === 'now') return (a.st.kind === 'any') - (b.st.kind === 'any') || (a.st.left || 0) - (b.st.left || 0);
+        return a.st.date - b.st.date;
+      });
+      groupsEl.append(h('div', { class: 'group' }, [
+        h('div', { class: 'gh' }, [h('h3', { text: g === 'results' ? F.results : tt.groups[g] }), h('span', { class: 'count', text: items.length + ' ' + (items.length > 1 ? tt.events : tt.event) }), h('div', { class: 'rule' })]),
+        h('div', { class: 'cards' }, items.map(card))
+      ]));
+    });
+    if (!views.length) groupsEl.append(h('div', { class: 'empty', text: tt.empty }));
+  }
+
   function render() {
     var tt = t();
     document.documentElement.lang = state.lang;
@@ -794,57 +1145,8 @@ var CORE = (function () {
       ]);
     }));
 
-    // Chips
-    var chips = document.getElementById('chips');
-    chips.setAttribute('aria-label', tt.navUp);
-    chips.replaceChildren.apply(chips, Object.keys(tt.chips).map(function (k) {
-      var b = h('button', { type: 'button', 'aria-pressed': String(state.chip === k) }, [k !== 'all' ? h('span', { class: 'dot', style: 'background:var(--c-' + k + ')' }) : null, document.createTextNode(tt.chips[k])]);
-      b.addEventListener('click', function () { state.chip = k; render(); });
-      return b;
-    }));
-    var fEl = document.getElementById('filters'), F = tt.f;
-    function sel(key, label, opts) {
-      var s = h('select', { 'aria-label': label }, Object.keys(opts).map(function (k) { var o = h('option', { value: k, text: opts[k] }); if (state[key] === k) o.selected = true; return o; }));
-      s.addEventListener('change', function () { state[key] = s.value; render(); });
-      return h('label', { class: 'sel' + (state[key] !== DEFAULTS[key] ? ' on' : '') }, [h('span', { text: label }), s]);
-    }
-    function tog(key, label) {
-      var b = h('button', { type: 'button', class: 'tog', 'aria-pressed': String(state[key]), text: (state[key] ? '✓ ' : '') + label });
-      b.addEventListener('click', function () { state[key] = !state[key]; render(); });
-      return b;
-    }
-    var changed = Object.keys(DEFAULTS).some(function (k) { return state[k] !== DEFAULTS[k]; });
-    var resetBtn = null;
-    if (changed) { resetBtn = h('button', { type: 'button', class: 'reset', text: F.reset }); resetBtn.addEventListener('click', function () { Object.assign(state, DEFAULTS); render(); }); }
-    fEl.replaceChildren.apply(fEl, [sel('sort', F.sort, F.sorts), sel('when', F.when, F.whens), sel('price', F.price, F.prices), tog('deals', F.deals), tog('hidePast', F.hidePast), resetBtn].filter(Boolean));
-
-    // Events, grouped by time
-    var views = DATA.events.map(view).filter(function (v) { return !(v.bucket === 'past' && v.st.days < -365); }).filter(matches);
-    var live = views.filter(function (v) { return v.bucket !== 'past'; }).length;
-    document.getElementById('showing').textContent = live + ' ' + (live === 1 ? tt.event : tt.events) + ' · ' + F.sorts[state.sort].toLowerCase();
-    var flat = state.sort !== 'soon';
-    var order = flat ? ['results', 'past'] : ['now', 'week', 'twoweeks', 'later', 'past'];
-    var groupsEl = document.getElementById('groups'); groupsEl.replaceChildren();
-    order.forEach(function (g) {
-      var items = views.filter(function (v) { return g === 'results' ? v.bucket !== 'past' : v.bucket === g; });
-      if (!items.length) return;
-      items.sort(function (a, b) {
-        if (g === 'results') {
-          if (state.sort === 'low') return priceKey(a.e, 1) - priceKey(b.e, 1) || a.st.date - b.st.date;
-          if (state.sort === 'high') return priceKey(a.e, -1) - priceKey(b.e, -1) || a.st.date - b.st.date;
-          if (state.sort === 'added') return CORE.parse(b.e.added) - CORE.parse(a.e.added) || a.st.date - b.st.date;
-          if (state.sort === 'ending') return CORE.parse(a.e.end) - CORE.parse(b.e.end);
-        }
-        if (g === 'past') return b.st.date - a.st.date;
-        if (g === 'now') return (a.st.kind === 'any') - (b.st.kind === 'any') || (a.st.left || 0) - (b.st.left || 0);
-        return a.st.date - b.st.date;
-      });
-      groupsEl.append(h('div', { class: 'group' }, [
-        h('div', { class: 'gh' }, [h('h3', { text: g === 'results' ? F.results : tt.groups[g] }), h('span', { class: 'count', text: items.length + ' ' + (items.length > 1 ? tt.events : tt.event) }), h('div', { class: 'rule' })]),
-        h('div', { class: 'cards' }, items.map(card))
-      ]));
-    });
-    if (!views.length) groupsEl.append(h('div', { class: 'empty', text: tt.empty }));
+    renderFilters();
+    renderResults();
 
     // Sale calendar
     var sl = document.getElementById('salesList');
@@ -871,7 +1173,8 @@ var CORE = (function () {
     document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', sync); });
     sync();
   })();
-  document.getElementById('q').addEventListener('input', function (ev) { state.q = ev.target.value; render(); });
+  document.getElementById('q').addEventListener('input', function (ev) { state.q = ev.target.value; if (DATA) renderResults(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && state.panel) setPanel(false); });
 
   render();
   fetch('/posters/meta.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) { POSTERS = m || {}; if (DATA) render(); if (OPEN) drawSheet(); }).catch(function () {});

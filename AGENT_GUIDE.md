@@ -92,7 +92,17 @@ Event:
  "image": null
 }
 ```
-- `min` = lowest confirmed ticket price as a number (0 for free, `null` if unknown).
+- `min` = lowest confirmed ticket price as a number (0 for free, `null` if unknown). The price slider and
+  the "Biggest discount" sort use it, so fill it whenever the official page shows a price.
+- `where` = the venue's official name, written the same way every time (e.g. `Maison symphonique`,
+  `Théâtre Maisonneuve`, `Monument-National`). The Venue filter is built from these names, so a new venue
+  appears in it automatically. Extra detail goes after a comma or in brackets (`Monument-National, Salle
+  Ludger-Duvernay`): the filter keeps only the part before it.
+- `times` (optional) = start times in 24-hour form, e.g. `["19:30"]` or `["11:00", "15:00"]`. The Time of day
+  filter (daytime / evening / late night) uses it; without it, the site reads the times from `when.en`
+  ("7:30 p.m."), so always write times there as `7:30 p.m.` / `11 a.m.`.
+- Write deals in `price.en` with clear words, because the Deal type filter reads them: `student`, `youth`,
+  `18–34`, `promo code`, `% off`, `sale`, `regular $X`.
 - `lang` = `"fr"` when the show is in French only; otherwise `null`.
 - `recurring` = `null`, `"any"` (any night) or `"weekly:N"` (N = 0 Sun … 6 Sat).
 - Opera and ballet go in `shows`. Free events go in `free`.

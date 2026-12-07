@@ -1126,7 +1126,7 @@ var CORE = (function () {
       return h('div', { class: 'fitem' + (d.right ? ' right' : '') }, kids);
     });
     var nOn = activeCount();
-    if (nOn > 1) { var ca = h('button', { type: 'button', class: 'fclear', text: F.clear, 'data-fid': 'clear-all' }); ca.addEventListener('click', function () { clearAll(); state.pop = null; render(); }); items.push(ca); }
+    if (nOn > 0) { var ca = h('button', { type: 'button', class: 'fclear', text: F.clear, 'data-fid': 'clear-all' }); ca.addEventListener('click', function () { clearAll(); state.pop = null; render(); }); items.push(ca); }
     var back = h('div', { class: 'fback' + (state.pop ? ' on' : '') });
     back.addEventListener('click', function () { setPop(null); });
     var fEl = document.getElementById('filters');

@@ -76,6 +76,25 @@ for i, e in enumerate(data.get("events", [])):
     elif e.get("source") != "ticketmaster" and url.rstrip("/").endswith(tuple(x.rstrip("/") for x in BAD_URL_ENDINGS)):
         err(w, f"url looks like a general listing page, not the event's own page: {url}")
 
+# Map positions for "Near me": {"Venue name": [latitude, longitude]}
+import re as _re
+venues = data.get("venues", {})
+if not isinstance(venues, dict):
+    err("events.json", "venues must be an object of name: [latitude, longitude]")
+    venues = {}
+for name, ll in venues.items():
+    if not (isinstance(ll, list) and len(ll) == 2 and all(isinstance(x, (int, float)) for x in ll) and 45.0 < ll[0] < 46.2 and -74.5 < ll[1] < -73.0):
+        err(f"venue {name}", "needs [latitude, longitude] in the Montreal area, e.g. [45.5084, -73.5664]")
+missing = set()
+for e in data.get("events", []):
+    if e.get("source") == "ticketmaster":
+        continue
+    v = _re.split(r",| · | – ", _re.sub(r"\s*\([^)]*\)\s*", " ", e.get("where", "")))[0].strip()
+    if v and v not in venues:
+        missing.add(v)
+if missing:
+    print("Note: add map positions to \"venues\" for: " + ", ".join(sorted(missing)))
+
 for i, c in enumerate(data.get("codes", [])):
     w = f"code {i} ({c.get('org', '?')})"
     if not c.get("org"):

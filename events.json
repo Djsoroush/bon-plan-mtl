@@ -1525,5 +1525,103 @@
     "fr": "Préventes pour les abonnés"
    }
   }
- ]
+ ],
+ "venues": {
+  "Maison symphonique": [
+   45.5084,
+   -73.5664
+  ],
+  "Place des Arts": [
+   45.5081,
+   -73.5669
+  ],
+  "Théâtre Maisonneuve": [
+   45.5076,
+   -73.5661
+  ],
+  "Place des Arts esplanade": [
+   45.5083,
+   -73.5674
+  ],
+  "Théâtre Jean-Duceppe": [
+   45.5078,
+   -73.5671
+  ],
+  "Monument-National": [
+   45.5087,
+   -73.5623
+  ],
+  "MTELUS": [
+   45.5101,
+   -73.5633
+  ],
+  "Quartier des Spectacles": [
+   45.5089,
+   -73.565
+  ],
+  "Complexe Desjardins": [
+   45.5076,
+   -73.5631
+  ],
+  "Salle Pierre-Mercure": [
+   45.5136,
+   -73.5598
+  ],
+  "Atwater Market": [
+   45.4807,
+   -73.577
+  ],
+  "Bar de Courcelle": [
+   45.4729,
+   -73.5888
+  ],
+  "Bell Centre": [
+   45.4961,
+   -73.5693
+  ],
+  "Bourgie Hall": [
+   45.499,
+   -73.5786
+  ],
+  "Cabaret du Casino de Montréal": [
+   45.5054,
+   -73.5258
+  ],
+  "Chapelle Notre-Dame-de-Bon-Secours": [
+   45.5098,
+   -73.5513
+  ],
+  "Dièse Onze": [
+   45.5213,
+   -73.5787
+  ],
+  "Notre-Dame Basilica": [
+   45.5045,
+   -73.5562
+  ],
+  "Parc La Fontaine": [
+   45.527,
+   -73.569
+  ],
+  "Quai Jacques-Cartier": [
+   45.5079,
+   -73.5496
+  ],
+  "Saint Joseph’s Oratory": [
+   45.4925,
+   -73.6175
+  ],
+  "Segal Centre": [
+   45.4924,
+   -73.6339
+  ],
+  "TOHU": [
+   45.5602,
+   -73.6156
+  ],
+  "Théâtre Outremont": [
+   45.5225,
+   -73.6093
+  ]
+ }
 }

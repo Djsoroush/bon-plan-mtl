@@ -98,6 +98,10 @@ Event:
   `Théâtre Maisonneuve`, `Monument-National`). The Venue filter is built from these names, so a new venue
   appears in it automatically. Extra detail goes after a comma or in brackets (`Monument-National, Salle
   Ludger-Duvernay`): the filter keeps only the part before it.
+- **Map positions for "Near me":** `events.json` has a top-level `venues` object, `{"Venue name": [latitude, longitude]}`.
+  When you add an event at a venue that is not in it yet, add the venue there too, using the same name as in
+  `where` (only the part before any comma). Take the position from the venue's official site or a map; 4 decimals
+  is enough (e.g. `"Maison symphonique": [45.5084, -73.5664]`). The checker prints a note for any venue missing.
 - `times` (optional) = start times in 24-hour form, e.g. `["19:30"]` or `["11:00", "15:00"]`. The Time of day
   filter (daytime / evening / late night) uses it; without it, the site reads the times from `when.en`
   ("7:30 p.m."), so always write times there as `7:30 p.m.` / `11 a.m.`.

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "events": [
   {
    "id": "choralies",
@@ -1320,6 +1320,66 @@
    "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/santas-kingdom-complexe-desjardins-montreal",
    "added": "2026-12-06",
    "image": null
+  },
+  {
+   "id": "atys",
+   "category": "shows",
+   "title": {
+    "en": "Atys (opera premiere)",
+    "fr": "Atys (création d’opéra)"
+   },
+   "desc": {
+    "en": "New opera by Jonathan Dawe and Stéphanie Jasmin, sung in French with surtitles",
+    "fr": "Nouvel opéra de Jonathan Dawe et Stéphanie Jasmin, chanté en français, surtitres"
+   },
+   "where": "Monument-National, Salle Ludger-Duvernay",
+   "start": "2027-03-25",
+   "end": "2027-03-27",
+   "recurring": null,
+   "when": {
+    "en": "Mar 25, 26 & 27 · 7:30 p.m.",
+    "fr": "25, 26 et 27 mars · 19 h 30"
+   },
+   "price": {
+    "en": "From $35",
+    "fr": "À partir de 35 $"
+   },
+   "tag": "value",
+   "lang": "fr",
+   "url": "https://operademontreal.com/en/programs/atys-dawe-jasmin",
+   "added": "2026-12-07",
+   "image": null,
+   "min": 35
+  },
+  {
+   "id": "janette",
+   "category": "shows",
+   "title": {
+    "en": "Janette (Duceppe)",
+    "fr": "Janette (Duceppe)"
+   },
+   "desc": {
+    "en": "Play with Guylaine Tremblay; in French, English surtitles Dec 16",
+    "fr": "Pièce avec Guylaine Tremblay; surtitres anglais le 16 déc."
+   },
+   "where": "Théâtre Jean-Duceppe, Place des Arts",
+   "start": "2026-12-04",
+   "end": "2026-12-17",
+   "recurring": null,
+   "when": {
+    "en": "Dec 4–17 · almost sold out",
+    "fr": "4–17 déc. · presque complet"
+   },
+   "price": {
+    "en": "Almost sold out · $49.75–107.75 (Dec 11: few seats left)",
+    "fr": "Presque complet · 49,75–107,75 $ (11 déc. : quelques places)"
+   },
+   "tag": "soldout",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/janette",
+   "added": "2026-12-07",
+   "image": null,
+   "min": 49.75
   }
  ],
  "codes": [

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-09",
  "events": [
   {
    "id": "choralies",
@@ -1380,6 +1380,138 @@
    "added": "2026-12-07",
    "image": null,
    "min": 49.75
+  },
+  {
+   "id": "osm-lalo-debussy",
+   "category": "music",
+   "title": {
+    "en": "Lalo and Debussy: Iberian Brilliance · OSM",
+    "fr": "Lalo et Debussy : Éclats ibériques · OSM"
+   },
+   "desc": {
+    "en": "Spanish-flavoured afternoon concert with the OSM",
+    "fr": "Concert d’après-midi aux couleurs espagnoles avec l’OSM"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jan 16 · 2:30 p.m.",
+    "fr": "Sam. 16 janv. · 14 h 30"
+   },
+   "price": {
+    "en": "Mystery seats $28–30 (promo code MYST)",
+    "fr": "Places mystère 28–30 $ (code promo MYST)"
+   },
+   "min": 28,
+   "tag": "promo",
+   "lang": null,
+   "url": "https://osm.ca/en/concert/lalo-and-debussy-iberian-brilliance/",
+   "added": "2026-12-09",
+   "image": null,
+   "times": [
+    "14:30"
+   ]
+  },
+  {
+   "id": "osm-metropolis",
+   "category": "music",
+   "title": {
+    "en": "Metropolis · live-to-film concert · OSM",
+    "fr": "Metropolis en ciné-concert · OSM"
+   },
+   "desc": {
+    "en": "Fritz Lang’s silent film screened with the OSM playing live",
+    "fr": "Le film muet de Fritz Lang projeté avec l’OSM en direct"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Jan 19 · 7:30 p.m.",
+    "fr": "Mar. 19 janv. · 19 h 30"
+   },
+   "price": {
+    "en": "Mystery seats $28–30 (promo code MYST)",
+    "fr": "Places mystère 28–30 $ (code promo MYST)"
+   },
+   "min": 28,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://osm.ca/en/concert/metropolis-in-concert-live-to-film/",
+   "added": "2026-12-09",
+   "image": null,
+   "times": [
+    "19:30"
+   ]
+  },
+  {
+   "id": "osm-essentials-express",
+   "category": "music",
+   "title": {
+    "en": "Your Symphonic Essentials – Express · OSM",
+    "fr": "Vos incontournables symphoniques – Express · OSM"
+   },
+   "desc": {
+    "en": "One-hour OSM concert, audience votes on the works",
+    "fr": "Concert d’une heure avec l’OSM, le public vote pour les œuvres"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-21",
+   "end": "2027-01-21",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Jan 21 · 7:30 p.m.",
+    "fr": "Jeu. 21 janv. · 19 h 30"
+   },
+   "price": {
+    "en": "Mystery seats $28–30 (promo code MYST)",
+    "fr": "Places mystère 28–30 $ (code promo MYST)"
+   },
+   "min": 28,
+   "tag": "promo",
+   "lang": null,
+   "url": "https://osm.ca/en/concert/your-symphonic-essentials-express/",
+   "added": "2026-12-09",
+   "image": null,
+   "times": [
+    "19:30"
+   ]
+  },
+  {
+   "id": "osm-cirque",
+   "category": "music",
+   "title": {
+    "en": "OSM × Cirque du Soleil: The Musical Experience",
+    "fr": "OSM × Cirque du Soleil : L’expérience musicale"
+   },
+   "desc": {
+    "en": "The orchestra plays Cirque du Soleil music (no circus acts)",
+    "fr": "L’orchestre joue la musique du Cirque du Soleil (sans numéros de cirque)"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-06",
+   "end": "2027-01-07",
+   "recurring": null,
+   "when": {
+    "en": "Wed, Jan 6 & Thu, Jan 7 · 8 p.m.",
+    "fr": "Mer. 6 et jeu. 7 janv. · 20 h"
+   },
+   "price": {
+    "en": "See site (35 & under: $30, limited seats)",
+    "fr": "Voir le site (35 ans et moins : 30 $, places limitées)"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://osm.ca/en/concert/osm-x-cirque-du-soleil-the-musical-experience/",
+   "added": "2026-12-09",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
   }
  ],
  "codes": [
@@ -1466,6 +1598,20 @@
    "url": "https://placedesarts.com/en/black-friday",
    "code": null,
    "ends": "2026-12-02"
+  },
+  {
+   "org": "OSM",
+   "offer": {
+    "en": "Mystery seats $28–30",
+    "fr": "Places mystère 28–30 $"
+   },
+   "note": {
+    "en": "Surprise seats, promo code MYST, on selected January 2027 concerts",
+    "fr": "Places surprise, code promo MYST, à certains concerts de janvier 2027"
+   },
+   "url": "https://osm.ca/en/concert/lalo-and-debussy-iberian-brilliance/",
+   "code": "MYST",
+   "ends": "2027-01-21"
   }
  ],
  "sales": [

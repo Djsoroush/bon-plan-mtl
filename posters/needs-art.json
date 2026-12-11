@@ -1,12 +1,58 @@
 [
  {
-  "id": "tranquille-rink",
-  "title": "Skating at Esplanade Tranquille",
-  "category": "free"
+  "id": "osm-cirque",
+  "title": "OSM × Cirque du Soleil: The Musical Experience",
+  "category": "music",
+  "scene": "theatre",
+  "reason": "shares the \"theatre\" scene with janette"
+ },
+ {
+  "id": "osm-lalo-debussy",
+  "title": "Lalo and Debussy: Iberian Brilliance · OSM",
+  "category": "music",
+  "scene": "orchestra",
+  "reason": "shares the \"orchestra\" scene with osm-essentials-express"
+ },
+ {
+  "id": "osm-metropolis",
+  "title": "Metropolis · live-to-film concert · OSM",
+  "category": "music",
+  "scene": "filmconcert",
+  "reason": "shares the \"filmconcert\" scene with lotr"
  },
  {
   "id": "igloofest-2027",
   "title": "Igloofest 2027",
-  "category": "nights"
+  "category": "nights",
+  "scene": "nights",
+  "reason": "no matching scene"
+ },
+ {
+  "id": "messe-de-minuit",
+  "title": "À la messe de minuit · Les Violons du Roy",
+  "category": "music",
+  "scene": "chapel",
+  "reason": "shares the \"chapel\" scene with choralies"
+ },
+ {
+  "id": "riverdance-2027",
+  "title": "Riverdance",
+  "category": "shows",
+  "scene": "theatre",
+  "reason": "shares the \"theatre\" scene with janette"
+ },
+ {
+  "id": "salon-metiers-art",
+  "title": "Quebec Craft Fair (Salon des métiers d’art)",
+  "category": "nights",
+  "scene": "market",
+  "reason": "shares the \"market\" scene with xmas-market"
+ },
+ {
+  "id": "tranquille-rink",
+  "title": "Skating at Esplanade Tranquille",
+  "category": "free",
+  "scene": "free",
+  "reason": "no matching scene"
  }
 ]

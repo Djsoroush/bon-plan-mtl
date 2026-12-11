@@ -79,14 +79,20 @@ flowchart LR
     B --> C["⚙️ GitHub Action<br/>(free, no AI)"]
     C --> D["🎨 Posters + card drawings<br/>+ Instagram stories"]
     C --> E["🔗 Link-preview pictures<br/>(EN · FR · WhatsApp)"]
-    C -.->|"if an event needs new art"| F["📬 GitHub issue / email"]
+    A -.->|"new kind of event?<br/>free poster check"| P["🎨 Poster artist<br/>(draws new art the same day)"]
+    P --> C
+    W["📋 Saturday review<br/>whole site + seasonal art + picture report"] --> C
     D --> G["☁️ Cloudflare Pages<br/>bonplanmtl.pages.dev"]
     E --> G
     B --> G
 ```
 
 - **Facts only from official pages.** Every event links to its own page on the venue or organiser’s site.
-- **Posters cost nothing to make.** Only new *symbols* ever need a short design session; the rest is code.
+- **Posters cost almost nothing to make.** Code draws every poster from our own symbol library. A free check
+  (`scripts/check_posters.js`) spots events with no art of their own; only then does an AI "poster artist"
+  draw new symbols, the same day, in the same style. Two events never share a drawing.
+- **Saturday review.** Once a week an AI task checks the whole site and the week's data, draws any missing art,
+  adds seasonal symbols once a month (2–3 months ahead), and sends Soroush a one-page picture report.
 - **No database, no build step.** One HTML file, one JSON file and two small Cloudflare functions.
 - **This README is kept up to date** with every new feature.
 
@@ -110,11 +116,11 @@ Plain **HTML, CSS and JavaScript** (no framework) · **Cloudflare Pages** + Page
 | `robots.txt` | Asks search engines not to list the site (link-preview bots are allowed, so shared links show a preview). |
 | `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens that event's page on the site and gives WhatsApp, Facebook, X etc. a preview with the event's picture, title, date, place and price (square picture for WhatsApp). |
 | `og.png` | The general picture shown in link previews (homepage, or events without their own picture). |
-| `posters/` | Each event's own poster (event page), card drawing (list) and Instagram story picture, made automatically by `scripts/make_posters.js` (no AI: a symbol library + rules that read each event's title). `needs-art.json` lists events that only got a general scene. |
+| `posters/` | Each event's own poster (event page), card drawing (list) and Instagram story picture, made automatically by `scripts/make_posters.js` (no AI: a symbol library + rules that read each event's title). `needs-art.json` lists events that still need their own art (no matching scene, or a scene another event already uses). |
 | `functions/index.js` | Gives WhatsApp a square link picture for the homepage. |
 | `og-square.png` | The homepage's square link picture for WhatsApp. |
 | `og/` | One preview picture per event (English and French), made automatically by `scripts/make_share_images.js` and the "Posters and share images" GitHub Action whenever `events.json` changes. |
-| `scripts/` | `check_events.py` (checks `events.json`), `make_posters.js` (posters), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |
+| `scripts/` | `check_events.py` (checks `events.json`), `make_posters.js` (posters), `check_posters.js` (free check: which events need new art), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |
 | `AGENT_GUIDE.md` | The rules the update assistant follows (sources, facts only from official pages, EN + FR, never delete events). |
 | `docs/` | The pictures in this README. |
 

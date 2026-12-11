@@ -63,9 +63,13 @@ title and description, so write clear titles and descriptions (say "ballet", "op
 and Instagram story picture (`<id>-story.jpg`). The daily agent never edits, renames or deletes anything in
 `posters/` or `og/`, and never changes an existing event's `id`.
 
-`posters/needs-art.json` lists events that only got their category's general scene. The GitHub Action
-opens a "Posters need new art" issue for them automatically (GitHub emails Soroush) and closes it when the
-list is empty. The daily agent does not draw posters.
+Every event must end up with its **own** hand-drawn poster art (two events never share a drawing).
+After saving `events.json`, run `node scripts/check_posters.js` (free, a few seconds). It lists events with no
+hand-drawn scene of their own yet: no scene matches them, or their scene is already used by an earlier event.
+Until new art is drawn they get a temporary colour variant, so nothing on the site breaks. If the list has any
+event that is **new in this run**, the daily agent starts the "Bon Plan MTL poster artist" scheduled task
+(see its own prompt); the daily agent itself never draws posters or edits `posters/` or `scripts/`.
+The Saturday review also draws art for anything still on the list and adds seasonal symbols once a month.
 
 ## events.json format
 

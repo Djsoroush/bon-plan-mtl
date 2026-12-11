@@ -7,12 +7,12 @@
 //   <id>.jpg        portrait poster (event page)          <id>-card.svg  drawing for the list card (never cropped)
 //   <id>-story.jpg  1080×1920 Instagram story image        list.json      events that have a poster
 //   manifest.json   fingerprints (only new/changed events are redrawn)
-//   needs-art.json  events that only got their category's general scene (candidates for new symbols)
+//   needs-art.json  events with no hand-drawn scene of their own yet (no matching scene, or their scene is
+//                   already used by an earlier event). `node scripts/check_posters.js` prints the same list.
 //
 // To add a symbol: draw it in S below (SVG, 800×650 drawing area) and use it in a scene in SCENES.
 
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const { chromium } = require('playwright');
 const REPO = path.join(__dirname, '..'), OUT = path.join(REPO, 'posters'), FONTS = path.join(__dirname, 'fonts');
 const TEMPLATE_VERSION = '3';
 const C = { ink: '#15171C', cream: '#F2EDE4', yellow: '#F2C14E', orange: '#C2410C', teal: '#2E8B8B', teal2: '#267A7A', green: '#1E7B4F', blue: '#1F6FB2', plum: '#8E2C48', purple: '#2B2140', navy: '#1B1E3A', red: '#B3141A', wine: '#5A1424', glass: '#BFE6EE' };
@@ -237,6 +237,19 @@ const text = (e) => [e.title.en, e.title.fr, e.desc.en, e.desc.fr].join(' ');
 const sceneFor = (e) => SCENES.find((s) => !s.fallback && s.k.test(text(e))) || SCENES.find((s) => s.cat === e.category) || SCENES.find((s) => s.cat === 'music');
 
 // ---------- variants: every event gets its own combination (scene + colours + mirror) ----------
+// Events that still need their own hand-drawn art: no scene matches them (category fallback), or the scene that
+// matches is already used by an earlier event (they get a colour variant of it until new art is drawn).
+function needsArt(events) {
+  const taken = {}, out = [];
+  const order = [...events].sort((a, b) => (a.added || '').localeCompare(b.added || '') || a.id.localeCompare(b.id));
+  for (const e of order) {
+    const sc = sceneFor(e), item = { id: e.id, title: e.title.en, category: e.category, scene: sc.id };
+    if (sc.fallback) out.push({ ...item, reason: 'no matching scene' });
+    else if (taken[sc.id]) out.push({ ...item, reason: `shares the "${sc.id}" scene with ${taken[sc.id]}` });
+    else taken[sc.id] = e.id;
+  }
+  return out;
+}
 function variants(sc) { const out = []; sc.pal.forEach((_, i) => { out.push({ pal: i, flip: false }); if (sc.mirror) out.push({ pal: i, flip: true }); }); return out; }
 function assignVariants(events) {
   const used = new Set(), out = {};
@@ -322,17 +335,18 @@ const posterHtml = (e, a) => { const pal = a.sc.pal[a.v.pal]; return `${head}<di
 const storyHtml = (e, a) => { const pal = a.sc.pal[a.v.pal]; const svg = cardSvg(e, a).replace('preserveAspectRatio="xMidYMid meet"', 'preserveAspectRatio="xMidYMax meet" width="1080" height="1250"'); return `${head}<div class="p story" style="background:${pal.band}"><div class="art">${svg}</div>${textBand(e, pal, 'en', true)}</div></body></html>`; };
 
 // ---------- run ----------
+const activeEvents = (data) => { const keepFrom = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10); return data.events.filter((e) => !(e.end && e.end < keepFrom)); };
 function fingerprint(e, a) {
   const f = [TEMPLATE_VERSION, a.sc.id, a.v, e.title, e.when, e.where, e.price, e.tag, e.min, e.desc, fs.statSync(__filename).size];
   return crypto.createHash('sha1').update(JSON.stringify(f)).digest('hex').slice(0, 10);
 }
 if (require.main === module) (async () => {
+  const { chromium } = require('playwright');
   const data = JSON.parse(fs.readFileSync(path.join(REPO, 'events.json'), 'utf8'));
   fs.mkdirSync(OUT, { recursive: true });
   const manFile = path.join(OUT, 'manifest.json');
   const manifest = fs.existsSync(manFile) ? JSON.parse(fs.readFileSync(manFile, 'utf8')) : {};
-  const keepFrom = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
-  const events = data.events.filter((e) => !(e.end && e.end < keepFrom));
+    const events = activeEvents(data);
   const A = assignVariants(events);
   const files = (id) => [id + '.jpg', id + '-card.svg', id + '-story.jpg'];
   const todo = events.filter((e) => manifest[e.id] !== fingerprint(e, A[e.id]) || files(e.id).some((f) => !fs.existsSync(path.join(OUT, f))));
@@ -358,7 +372,8 @@ if (require.main === module) (async () => {
   fs.writeFileSync(path.join(OUT, 'list.json'), JSON.stringify(ids) + '\n');
   // Colours of each poster's text band and background, so the event page can fill around the poster.
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(Object.fromEntries(ids.map((id) => { const x = A[id]; const pal = x ? x.sc.pal[x.v.pal] : { bg: C.ink, band: C.ink }; return [id, { bg: pal.bg, band: pal.band }]; }))) + '\n');
-  fs.writeFileSync(path.join(OUT, 'needs-art.json'), JSON.stringify(events.filter((e) => A[e.id].sc.fallback).map((e) => ({ id: e.id, title: e.title.en, category: e.category })), null, 1) + '\n');
-  console.log(`Posters: drew ${todo.length} event(s); ${ids.length} events have posters; ${events.filter((e) => A[e.id].sc.fallback).length} use a general category scene.`);
+  const need = needsArt(events);
+  fs.writeFileSync(path.join(OUT, 'needs-art.json'), JSON.stringify(need, null, 1) + '\n');
+  console.log(`Posters: drew ${todo.length} event(s); ${ids.length} events have posters; ${need.length} still need their own art.`);
 })().catch((err) => { console.error(err); process.exit(1); });
-module.exports = { SCENES, sceneFor };
+module.exports = { SCENES, sceneFor, needsArt, activeEvents };

@@ -69,7 +69,7 @@ hand-drawn scene of their own yet: no scene matches them, or their scene is alre
 Until new art is drawn they get a temporary colour variant, so nothing on the site breaks. If the list has any
 event that is **new in this run**, the daily agent starts the "Bon Plan MTL poster artist" scheduled task
 (see its own prompt); the daily agent itself never draws posters or edits `posters/` or `scripts/`.
-The Saturday review also draws art for anything still on the list and adds seasonal symbols once a month.
+The Saturday review starts the poster artist for anything still on the list, and once a month for seasonal symbols.
 
 ## events.json format
 

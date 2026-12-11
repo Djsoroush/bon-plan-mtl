@@ -1,7 +1,7 @@
 # Poster artist guide — Bon Plan MTL
 
-Used by the **"Bon Plan MTL poster artist"** scheduled task (started by the Mon/Wed/Fri update when a new
-event has no art of its own) and by the **Saturday review**. Goal: every event has its **own** hand-drawn
+Used by the **"Bon Plan MTL poster artist"** scheduled task, started by the Mon/Wed/Fri update when a new
+event has no art of its own, and by the **Saturday review** (missing art, and monthly seasonal symbols). Goal: every event has its **own** hand-drawn
 poster in the site's current style. Two events never share a drawing.
 
 ## 1. Find what needs art
@@ -52,7 +52,7 @@ Commit **only `scripts/make_posters.js`** to `main` (message like `Poster art: i
 and push with `git -c push.negotiate=true push origin main`. The "Posters and share images" Action redraws
 the posters and Cloudflare Pages publishes them (live, no approval needed).
 
-## Seasonal symbols (Saturday review, once a month)
+## Seasonal symbols (asked by the Saturday review, once a month)
 
 Look 2–3 months ahead (events already announced on the sources in `AGENT_GUIDE.md`, plus the season:
 winter festivals, spring, summer festivals such as jazz, comedy, fireworks, outdoor shows). Add about 8–15

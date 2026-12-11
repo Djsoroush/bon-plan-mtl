@@ -81,7 +81,7 @@ flowchart LR
     C --> E["🔗 Link-preview pictures<br/>(EN · FR · WhatsApp)"]
     A -.->|"new kind of event?<br/>free poster check"| P["🎨 Poster artist<br/>(draws new art the same day)"]
     P --> C
-    W["📋 Saturday review<br/>whole site + seasonal art + picture report"] --> C
+    W["📋 Saturday review<br/>whole site + text report"] -.->|"art missing /<br/>monthly seasonal"| P
     D --> G["☁️ Cloudflare Pages<br/>bonplanmtl.pages.dev"]
     E --> G
     B --> G
@@ -91,8 +91,9 @@ flowchart LR
 - **Posters cost almost nothing to make.** Code draws every poster from our own symbol library. A free check
   (`scripts/check_posters.js`) spots events with no art of their own; only then does an AI "poster artist"
   draw new symbols, the same day, in the same style. Two events never share a drawing.
-- **Saturday review.** Once a week an AI task checks the whole site and the week's data, draws any missing art,
-  adds seasonal symbols once a month (2–3 months ahead), and sends Soroush a one-page picture report.
+- **Saturday review.** Once a week an AI task checks the whole site and the week's data, sends Soroush a
+  short text report, and starts the poster artist (Opus) only if art is missing or for the monthly seasonal
+  symbols (2–3 months ahead).
 - **No database, no build step.** One HTML file, one JSON file and two small Cloudflare functions.
 - **This README is kept up to date** with every new feature.
 

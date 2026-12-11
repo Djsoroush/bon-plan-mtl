@@ -29,6 +29,13 @@ Shows, music and dance
 - https://www.mtl.org/en/what-to-do/festivals-and-events and "things to do this month" pages
 - https://www.quartierdesspectacles.com/en/
 
+Festivals (see "Festivals" below): check each one's lineup page for newly announced shows
+- https://montrealjazzfest.com/en/ (Festival International de Jazz, late June – early July)
+- https://igloofest.ca/en/ (January – February) and https://www.montrealenlumiere.com/en (February – March)
+- https://francosmontreal.com/en/ (Les Francos, June) and https://www.hahaha.com/en (Just for Laughs, July)
+- https://osheaga.com/en (Osheaga, early August) and https://festivalnuitsdafrique.com/en/ (Nuits d'Afrique, July)
+- https://muralfestival.com/en/ (MURAL, June) and https://fantasiafestival.com/en/ (Fantasia, July – August)
+
 Deals
 - Promo codes, presales, Black Friday / holiday / end-of-season sales on the sites above.
 
@@ -47,6 +54,44 @@ Deals
 7. **Do not touch** events with `"source": "ticketmaster"`; another script manages them.
 8. Skip sports, private events, parking/VIP packages and anything not in Montreal.
 9. At most 5 new events per run; pick the best ones and leave the rest for the next run.
+
+## Festivals
+
+A festival (Jazz Fest, Igloofest, Francos…) is **one entry** in the top-level `festivals` list, and each of its
+shows is a **normal event** with `"festival": "<festival id>"`. The site then shows the festival in its own
+"Festivals" row with a festival page (`/f/<id>`) listing every show by day, a coloured band in the calendar, and a
+festival badge on its shows.
+
+- **A new festival counts as 1 of the 5 new events per run**, and all of its announced shows are added in the same
+  run (they don't count toward the 5). Shows announced later are updates (they don't count either).
+- **Add every show** of the festival, not only the best ones. Give the best ones a `tag` (`best`, `promo`, `free`,
+  `value`, `popular`, `unique`, `selling`, `onenight`, `soldout`): **only tagged shows appear in the main list**; the
+  others are on the festival page, in the calendar ("Festival shows: All") and in search. Tag about 4–8 per festival.
+- Festival show ids start with the festival's short name: `jazzfest27-norah-jones-jun30`. Two nights of the same
+  act are two events (`-jun30`, `-jul1`).
+- Each show links to its **own page** on the festival site (not the lineup page). If prices are not shown yet, write
+  `"Tickets on sale · see official site"` / `"Billets en vente · voir le site officiel"` and `min: null`.
+- Write the venue in `where` the usual way (`Salle Wilfrid-Pelletier`, `MTELUS`, `Club Soda`, `Gesù`…) and add
+  new venues to `venues`.
+
+Festival:
+```json
+{
+ "id": "jazzfest-2027",
+ "name": {"en": "Montreal International Jazz Festival 2027", "fr": "Festival International de Jazz de Montréal 2027"},
+ "short": {"en": "Jazz Fest", "fr": "Festival de jazz"},
+ "desc": {"en": "One short line", "fr": "Une ligne courte"},
+ "start": "2027-06-25", "end": "2027-07-04",
+ "where": "Quartier des Spectacles",
+ "deals": [{"en": "Early-bird passes until March 1", "fr": "Passes en prévente jusqu'au 1er mars"}],
+ "url": "https://montrealjazzfest.com/en/",
+ "added": "YYYY-MM-DD"
+}
+```
+- `short` is the badge on its shows (2–3 words). `deals` = passes, presales, free days, youth prices (can be `[]`).
+- `url` may be the festival's home page. Never delete a festival; past ones are hidden automatically.
+- A new festival needs **one** poster drawing for all its shows: `check_posters.js` lists it as
+  `fest-<id>` until the poster artist adds a scene with `fest: '<id>'` (see `POSTER_ARTIST.md`).
 
 ## Share pictures (automatic)
 
@@ -73,7 +118,7 @@ The Saturday review starts the poster artist for anything still on the list, and
 
 ## events.json format
 
-Top level: `updated` (YYYY-MM-DD), `events[]`, `codes[]`, `sales[]`.
+Top level: `updated` (YYYY-MM-DD), `festivals[]`, `events[]`, `codes[]`, `sales[]`, `venues`.
 
 Event:
 ```json
@@ -112,6 +157,7 @@ Event:
 - Write deals in `price.en` with clear words, because the Deal type filter reads them: `student`, `youth`,
   `18–34`, `promo code`, `% off`, `sale`, `regular $X`.
 - `lang` = `"fr"` when the show is in French only; otherwise `null`.
+- `festival` (optional) = the id of the festival this show is part of (see "Festivals").
 - `recurring` = `null`, `"any"` (any night) or `"weekly:N"` (N = 0 Sun … 6 Sat).
 - Opera and ballet go in `shows`. Free events go in `free`.
 

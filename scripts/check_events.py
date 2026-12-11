@@ -76,6 +76,40 @@ for i, e in enumerate(data.get("events", [])):
     elif e.get("source") != "ticketmaster" and url.rstrip("/").endswith(tuple(x.rstrip("/") for x in BAD_URL_ENDINGS)):
         err(w, f"url looks like a general listing page, not the event's own page: {url}")
 
+# Festivals: {"id", "name", "short", "desc", "start", "end", "where", "url", "deals": [{en, fr}], "added"}.
+# A festival's shows are normal events with "festival": "<festival id>".
+fest_ids = set()
+for i, f in enumerate(data.get("festivals", [])):
+    w = f"festival {i} ({f.get('id', '?')})"
+    if not f.get("id"):
+        err(w, "missing id")
+    elif f["id"] in fest_ids:
+        err(w, "duplicate id")
+    fest_ids.add(f.get("id"))
+    for fld in ("name", "short", "desc"):
+        pair(w, f, fld)
+    s, en = date(w, f.get("start"), "start"), date(w, f.get("end"), "end")
+    if s and en and en < s:
+        err(w, "end is before start")
+    date(w, f.get("added"), "added")
+    if not isinstance(f.get("where"), str) or not f["where"]:
+        err(w, "missing where")
+    if not str(f.get("url", "")).startswith("https://"):
+        err(w, "url must start with https://")
+    for j, deal in enumerate(f.get("deals") or []):
+        pair(f"{w} deal {j}", {"x": deal}, "x")
+shows = {}
+for e in data.get("events", []):
+    fid = e.get("festival")
+    if fid is None:
+        continue
+    if fid not in fest_ids:
+        err(f"event {e.get('id')}", f"festival {fid!r} is not in the 'festivals' list")
+    shows[fid] = shows.get(fid, 0) + 1
+for fid in fest_ids:
+    if not shows.get(fid):
+        err(f"festival {fid}", "has no shows yet (add events with \"festival\": \"%s\")" % fid)
+
 # Map positions for "Near me": {"Venue name": [latitude, longitude]}
 import re as _re
 venues = data.get("venues", {})
@@ -112,4 +146,4 @@ if errors:
     print("Problems found:")
     print("\n".join(" - " + x for x in errors))
     sys.exit(1)
-print(f"OK: {len(data['events'])} events, {len(data['codes'])} codes, {len(data['sales'])} sale-calendar items.")
+print(f"OK: {len(data['events'])} events, {len(data.get('festivals', []))} festivals, {len(data['codes'])} codes, {len(data['sales'])} sale-calendar items.")

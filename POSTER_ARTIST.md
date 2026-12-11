@@ -52,6 +52,22 @@ Commit **only `scripts/make_posters.js`** to `main` (message like `Poster art: i
 and push with `git -c push.negotiate=true push origin main`. The "Posters and share images" Action redraws
 the posters and Cloudflare Pages publishes them (live, no approval needed).
 
+## Festivals: one drawing per festival
+
+A festival's shows all share **one** drawing (Soroush's choice): each show still gets its own poster file with its
+own title, date and price, in a different colour variant. `check_posters.js` lists a festival that has no drawing
+yet as `fest-<festival id>`. Add **one scene** for it in the "festivals" part of `SCENES`:
+
+```js
+{ id: 'francos', fest: 'francos-2027', k: /$^/, pal: [P(...), P(...), P(...)], stars: C.yellow, floor: [600, C.ink],
+  draw: (R) => ... },
+```
+- `fest` = the festival's id in `events.json`; `k: /$^/` (never matches other events).
+- Give it **2–3 palettes** (and `mirror: true` if it reads well flipped), so its shows look a bit different.
+- Make it a great, rich poster: it is the festival's own poster on its festival page and in shared links. Draw what
+  makes that festival special (Jazz Fest: an outdoor stage with a double bass and a sax; Igloofest: an igloo with
+  a DJ deck, lasers and a crowd in tuques).
+
 ## Seasonal symbols (asked by the Saturday review, once a month)
 
 Look 2–3 months ahead (events already announced on the sources in `AGENT_GUIDE.md`, plus the season:

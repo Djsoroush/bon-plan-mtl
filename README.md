@@ -29,6 +29,9 @@ and every event has its **own original poster**, drawn automatically in the site
 | | |
 |---|---|
 | 🎟️ **Hand-picked events** | Ballet, opera, orchestras, jazz, rock, theatre, markets and free events — only good-value or special ones. |
+| 🎪 **Festivals** | Festivals (Jazz Fest, Igloofest…) get their own **Festivals** row above “Coming up”, with a countdown (“Starts in 196 days”). Each one opens a **festival page** (`/f/<id>`, shareable) with its poster, dates, deals and **every show, grouped by day** — switch between *All*, *Our picks* and *My plan*. Only the tagged picks also appear in the main list, with a coloured festival badge, so one big festival never floods it. One hand-drawn poster per festival covers all its shows (each in its own colours). |
+| ♡ **My plan** | A ♡ on every event and festival show saves it to **My plan** (a chip next to the categories). It mixes regular events and festival shows in one personal list and calendar. Nothing to sign up for: it stays on the device. |
+| 📆 **Add to calendar** | Every event page has **Add to calendar**: iPhone, Mac or Outlook (an `.ics` file) or Google Calendar, with the right time, place and a link back to the event. In My plan, **Add all to my calendar** puts every saved event in one go. |
 | 💸 **The best deal for each** | Free, student, 18–34 and 35-and-under prices, promo codes, sales and a yearly list of *sale dates*. |
 | 🔥 **Top picks slideshow** | 5 events chosen every day by deal, popularity and urgency (this weekend, last chance), in a soft orange frame. |
 | 🎨 **An original poster for every event** | Drawn by code from a library of ~50 symbols — a midnight clock for *Cinderella*, a jester’s hat for *Rigoletto*, an organ for a Bach recital. No AI images, nothing copied. |
@@ -37,7 +40,7 @@ and every event has its **own original poster**, drawn automatically in the site
 | 🇬🇧🇫🇷 **Fully bilingual** | Every title, date, price and button in English and French; follows the phone’s language. |
 | 🗓️ **Always up to date by itself** | “Happening now”, “This week”, “Last chance”, “New” and “Sold out” labels change with the date; past events turn grey. |
 | 🔍 **Search & filters** | Category chips with live counts, then **one small button per filter**: **📍 Near me** (orange outline), Price, Date, Deal type, Time of day, Venue and Sort. Each opens its own little panel (a bottom sheet on phones) with a two-handle **price slider** that shows the lowest and highest price above its handles, your own dates, deal types, and a **scrollable venue list** (busiest venues first, with a search box), all with live counts. A chosen filter turns **light orange** and shows its value (“Under $50”), and a **Clear all** link appears as soon as any filter is on; the site remembers your choices. Every option is built from the event list, so **new venues, prices and deals appear by themselves**. |
-| 📅 **Calendar view** | A **List \| Calendar** switch next to “Coming up” (and a *Calendar* link in the menu, or `/#calendar`). The month view is a wall of posters: each day square splits to show every one-time event’s poster (1 full, 2 halves, 3 = one big + two small, 4 quarters, “+N” after that) with an orange count; click a day to see its events, times and prices on the right. Shows that run for a week or more (The Nutcracker, markets) sit in an **“On all month”** row and under **“Also on this day”**, so they don’t fill every square. Switch to **Week** for a planner of poster cards; change month and year, jump to Today, and **search** inside the calendar. The chips, filters and search all apply to the calendar too. |
+| 📅 **Calendar view** | A **List \| Calendar** switch next to “Coming up” (and a *Calendar* link in the menu, or `/#calendar`). The month view is a wall of posters: each day square splits to show every one-time event’s poster (1 full, 2 halves, 3 = one big + two small, 4 quarters, “+N” after that) with an orange count; click a day to see its events, times and prices on the right. Shows that run for a week or more (The Nutcracker, markets) sit in an **“On all month”** row and under **“Also on this day”**, so they don’t fill every square. Switch to **Week** for a planner of poster cards; change month and year, jump to Today, and **search** inside the calendar. The chips, filters and search all apply to the calendar too. **Festivals** show as a coloured band under their days, with a festival chip and a **Festival shows: Picks \| All** switch, and the chosen day says which festival is on. |
 | 📍 **Near me** | Tap it and the browser asks straight away to share your location (if location is blocked for the site, a short note says how to allow it); then every event shows its distance, you can pick 1, 3, 5 or 10 km, and the list sorts nearest first. The location stays on the device: it is never sent or saved. Each venue’s map position is kept in `events.json`, and the update assistant adds new venues. |
 | 🌙 **Day & night mode** | Follows the phone or computer’s dark-mode setting, with a ☀️/🌙 button that remembers your choice. The Montreal skyline lights up at night. |
 | 📱 **Phone-first** | Clean bordered cards on phones, a compact one-line header, and can be added to the home screen like an app. |
@@ -49,6 +52,15 @@ and every event has its **own original poster**, drawn automatically in the site
 <p align="center"><img src="docs/screenshot-calendar.png" alt="Calendar view: a month of event posters with the chosen day on the right on a computer, and the same calendar on a phone" width="100%"></p>
 <p align="center"><img src="docs/screenshot-filters.png" alt="One small button per filter, with Near me in orange: the Price panel with its price labels on a computer, and the Venue list as a bottom sheet on a phone" width="100%"></p>
 <p align="center"><img src="docs/screenshot-event.png" alt="Event page with its poster, Official site, Share and Instagram story buttons" width="100%"></p>
+
+## 🎪 Festivals
+
+<p align="center"><img src="docs/screenshot-festivals.png" alt="The Jazz Fest festival page with its poster, deals and every show by day on a computer; the same page on a phone; and the Festivals row in French" width="100%"></p>
+<p align="center"><img src="docs/screenshot-calendar-festival.png" alt="The calendar in June 2027 with the Jazz Fest band under its days and a Picks | All switch; a festival show's page on a phone with ♡, Share and Add to calendar" width="100%"></p>
+
+## ♡ My plan and Add to calendar
+
+<p align="center"><img src="docs/screenshot-plan.png" alt="My plan: saved events from the list and from festivals, with Add all to my calendar" width="100%"></p>
 
 ## 📱 On the phone
 
@@ -74,7 +86,7 @@ get the same poster. The logo line sits at exactly the same place on every one.
 
 ```mermaid
 flowchart LR
-    A["🤖 Update assistant<br/>Mon · Wed · Fri"] -->|"checks official sites,<br/>adds up to 5 events"| B["events.json"]
+    A["🤖 Update assistant<br/>Mon · Wed · Fri"] -->|"checks official sites + festival lineups,<br/>adds up to 5 events (a festival = 1)"| B["events.json"]
     T["🎫 Ticketmaster script<br/>(GitHub Action, daily)"] --> B
     B --> C["⚙️ GitHub Action<br/>(free, no AI)"]
     C --> D["🎨 Posters + card drawings<br/>+ Instagram stories"]
@@ -94,7 +106,9 @@ flowchart LR
 - **Saturday review.** Once a week an AI task checks the whole site and the week's data, sends Soroush a
   short text report, and starts the poster artist (Opus) only if art is missing or for the monthly seasonal
   symbols (2–3 months ahead).
-- **No database, no build step.** One HTML file, one JSON file and two small Cloudflare functions.
+- **Festivals count as one.** A new festival is 1 of the 5 new events per run, and all its announced shows come
+  with it. Only its tagged picks reach the main list; the rest wait on its festival page.
+- **No database, no build step.** One HTML file, one JSON file and four small Cloudflare functions.
 - **This README is kept up to date** with every new feature.
 
 ## 🧰 Built with
@@ -111,11 +125,13 @@ Plain **HTML, CSS and JavaScript** (no framework) · **Cloudflare Pages** + Page
 | File | What it is |
 |---|---|
 | `index.html` | The whole website: design, English/French text and logic. Works on phones and computers. |
-| `events.json` | The list of events, codes and sales. **This is the only file you edit to add events.** |
+| `events.json` | The list of festivals, events, codes and sales. **This is the only file you edit to add events.** |
 | `icon.svg`, `icon-*.png` | The ticket-pin logo: browser tab and phone home-screen icons. |
 | `manifest.webmanifest` | Lets the site open like an app after "Add to Home Screen". |
 | `robots.txt` | Asks search engines not to list the site (link-preview bots are allowed, so shared links show a preview). |
 | `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens that event's page on the site and gives WhatsApp, Facebook, X etc. a preview with the event's picture, title, date, place and price (square picture for WhatsApp). |
+| `functions/f/[id].js` | Shared festival links (`/f/<festival id>`): opens that festival's page and gives link previews the festival's poster, dates and number of shows. |
+| `functions/cal/[id].js` | “Add to calendar” files: `/cal/<event id>` for one event, `/cal/plan?ids=…` for everything in My plan (`.ics`, for iPhone, Mac and Outlook). |
 | `og.png` | The general picture shown in link previews (homepage, or events without their own picture). |
 | `posters/` | Each event's own poster (event page), card drawing (list) and Instagram story picture, made automatically by `scripts/make_posters.js` (no AI: a symbol library + rules that read each event's title). `needs-art.json` lists events that still need their own art (no matching scene, or a scene another event already uses). |
 | `functions/index.js` | Gives WhatsApp a square link picture for the homepage. |
@@ -155,12 +171,36 @@ Copy one block in `events.json` and change it:
 - `lang`: `"fr"` for shows in French (shows the "In French" tag), otherwise `null`
 - `recurring`: `null`, `"any"` (most nights) or `"weekly:1"` (every Monday; 0 = Sunday … 6 = Saturday)
 - `added`: the day you add it (for the "New" badge)
+- `festival` (optional): the festival's id, for a show that is part of a festival
 - `image`: always `null` (posters are drawn automatically; real posters are never copied)
 
 
+### Adding a festival by hand
+
+Add the festival to `festivals` in `events.json`, then add each show as a normal event with `"festival": "<festival id>"`
+(see `AGENT_GUIDE.md` → *Festivals*). Tag the best shows: only tagged shows appear in the main list.
+
+```json
+{
+  "id": "jazzfest-2027",
+  "name": { "en": "Montreal International Jazz Festival 2027", "fr": "Festival International de Jazz de Montréal 2027" },
+  "short": { "en": "Jazz Fest", "fr": "Festival de jazz" },
+  "desc": { "en": "One short sentence", "fr": "Une courte phrase" },
+  "start": "2027-06-25", "end": "2027-07-04",
+  "where": "Quartier des Spectacles",
+  "deals": [{ "en": "Newsletter subscribers get offers first", "fr": "Offres en premier pour les abonnés" }],
+  "url": "https://montrealjazzfest.com/en/",
+  "added": "2026-12-11"
+}
+```
+
+A new festival needs one poster drawing (a scene with `fest: "<festival id>"` in `scripts/make_posters.js`);
+`node scripts/check_posters.js` reminds you.
+
 ### Testing another date
 
-Open the site with `?today=2027-01-10` at the end of the address to see it as it will look that day.
+Open the site with `?today=2027-01-10` at the end of the address to see it as it will look that day
+(`?today=2027-06-27#calendar` shows Jazz Fest in the calendar).
 
 ### Publishing
 

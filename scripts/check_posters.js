@@ -4,9 +4,9 @@
 // An event needs art when no scene in make_posters.js matches it, or when the scene that matches is already
 // used by an earlier event (two events must never share a poster drawing).
 const fs = require('fs'), path = require('path');
-const { needsArt, activeEvents } = require('./make_posters');
+const { needsArt, posterItems } = require("./make_posters");
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'events.json'), 'utf8'));
-const need = needsArt(activeEvents(data));
+const need = needsArt(posterItems(data));
 if (process.argv.includes('--json')) console.log(JSON.stringify(need, null, 1));
 else if (!need.length) console.log('OK: every event has its own poster art.');
 else { console.log(`${need.length} event(s) need their own poster art:`); need.forEach((n) => console.log(`- ${n.id}: ${n.title} (${n.category}) — ${n.reason}`)); }

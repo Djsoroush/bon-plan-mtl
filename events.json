@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-11",
  "events": [
   {
    "id": "choralies",
@@ -261,8 +261,8 @@
     "fr": "Dim. 13 déc. · 18 h"
    },
    "price": {
-    "en": "$127.47–254.95",
-    "fr": "127,47–254,95 $"
+    "en": "$127.47–254.95 · limited seats",
+    "fr": "127,47–254,95 $ · places limitées"
    },
    "tag": "onenight",
    "lang": null,
@@ -981,8 +981,8 @@
     "fr": "Jeu. 17 déc. · 20 h"
    },
    "price": {
-    "en": "$91.98–177.06",
-    "fr": "91,98–177,06 $"
+    "en": "$91.98–177.06 · limited seats",
+    "fr": "91,98–177,06 $ · places limitées"
    },
    "min": 91.98,
    "tag": "unique",
@@ -1512,6 +1512,163 @@
    "times": [
     "20:00"
    ]
+  },
+  {
+   "id": "salon-metiers-art",
+   "category": "nights",
+   "title": {
+    "en": "Quebec Craft Fair (Salon des métiers d’art)",
+    "fr": "Salon des métiers d’art du Québec"
+   },
+   "desc": {
+    "en": "70th edition: Quebec artisans’ holiday gift market by the river",
+    "fr": "70e édition : le marché des Fêtes des artisans québécois au bord du fleuve"
+   },
+   "where": "Grand Quai du Port de Montréal",
+   "start": "2026-12-15",
+   "end": "2026-12-20",
+   "recurring": null,
+   "when": {
+    "en": "Tue–Sun, Dec 15–20",
+    "fr": "Mar. au dim., 15 au 20 déc."
+   },
+   "price": {
+    "en": "Paid entry · see site",
+    "fr": "Entrée payante · voir le site"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.metiersdart.ca/evenements/salon-des-metiers-d-art-du-quebec",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "tranquille-rink",
+   "category": "free",
+   "title": {
+    "en": "Skating at Esplanade Tranquille",
+    "fr": "Patin à l’esplanade Tranquille"
+   },
+   "desc": {
+    "en": "Free outdoor ice rink downtown, with skate rentals",
+    "fr": "Patinoire extérieure gratuite au centre-ville, location de patins sur place"
+   },
+   "where": "Esplanade Tranquille",
+   "start": "2026-11-28",
+   "end": "2027-04-04",
+   "recurring": null,
+   "when": {
+    "en": "Winter season, until about Apr 4",
+    "fr": "Saison d’hiver, jusqu’au 4 avr. environ"
+   },
+   "price": {
+    "en": "Free (rentals extra)",
+    "fr": "Gratuit (location en sus)"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/sport-activities/esplanade-tranquille-ice-skating-rink-montreal",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "messe-de-minuit",
+   "category": "music",
+   "title": {
+    "en": "À la messe de minuit · Les Violons du Roy",
+    "fr": "À la messe de minuit · Les Violons du Roy"
+   },
+   "desc": {
+    "en": "Christmas concert with La Chapelle de Québec, led by Bernard Labadie",
+    "fr": "Concert de Noël avec La Chapelle de Québec, sous la direction de Bernard Labadie"
+   },
+   "where": "Maison symphonique",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "recurring": null,
+   "when": {
+    "en": "Mon, Dec 21 · 7:30 p.m.",
+    "fr": "Lun. 21 déc. · 19 h 30"
+   },
+   "price": {
+    "en": "$110 · youth & student rates · limited seats",
+    "fr": "110 $ · tarifs jeunes et étudiants · places limitées"
+   },
+   "min": 110,
+   "tag": "selling",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/a-la-messe-de-minuit",
+   "added": "2026-12-11",
+   "image": null,
+   "times": [
+    "19:30"
+   ]
+  },
+  {
+   "id": "igloofest-2027",
+   "category": "nights",
+   "title": {
+    "en": "Igloofest 2027",
+    "fr": "Igloofest 2027"
+   },
+   "desc": {
+    "en": "Outdoor winter electronic music festival",
+    "fr": "Festival de musique électronique en plein air, en plein hiver"
+   },
+   "where": "Old Port of Montreal",
+   "start": "2027-01-14",
+   "end": "2027-02-06",
+   "recurring": null,
+   "when": {
+    "en": "Jan 14 – Feb 6",
+    "fr": "14 janv. au 6 févr."
+   },
+   "price": {
+    "en": "General admission $59",
+    "fr": "Admission générale 59 $"
+   },
+   "min": 59,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.bonjourquebec.com/en/listing/events/igloofest-montreal/0nyj",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "riverdance-2027",
+   "category": "shows",
+   "title": {
+    "en": "Riverdance",
+    "fr": "Riverdance"
+   },
+   "desc": {
+    "en": "The Irish dance and music show, on its Broadway series run",
+    "fr": "Le grand spectacle de danse et musique irlandaises, dans la série Broadway"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-02-04",
+   "end": "2027-02-07",
+   "recurring": null,
+   "when": {
+    "en": "Feb 4–7 · 7:30 p.m., plus 1 p.m. Sat & Sun",
+    "fr": "4 au 7 févr. · 19 h 30, et 13 h sam. et dim."
+   },
+   "price": {
+    "en": "$59–170",
+    "fr": "59–170 $"
+   },
+   "min": 59,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/riverdance",
+   "added": "2026-12-11",
+   "image": null,
+   "times": [
+    "13:00",
+    "19:30"
+   ]
   }
  ],
  "codes": [
@@ -1768,6 +1925,22 @@
   "Théâtre Outremont": [
    45.5225,
    -73.6093
+  ],
+  "Grand Quai du Port de Montréal": [
+   45.5003,
+   -73.5517
+  ],
+  "Esplanade Tranquille": [
+   45.5092,
+   -73.5652
+  ],
+  "Old Port of Montreal": [
+   45.5075,
+   -73.554
+  ],
+  "Salle Wilfrid-Pelletier": [
+   45.5086,
+   -73.5668
   ]
  }
 }

@@ -7,19 +7,14 @@
 //   <id>.jpg        portrait poster (event page)          <id>-card.svg  drawing for the list card (never cropped)
 //   <id>-story.jpg  1080×1920 Instagram story image        list.json      events that have a poster
 //   manifest.json   fingerprints (only new/changed events are redrawn)
-//   icons.json      which library drawings each icon poster uses     CREDITS.md  authors of those drawings
+//   needs-art.json  events that only got their category's general scene (candidates for new symbols)
 //
 // To add a symbol: draw it in S below (SVG, 800×650 drawing area) and use it in a scene in SCENES.
-//
-// Each hand-drawn scene is used by ONE event only (the first one added). Any other event — and any event with
-// no scene of its own — gets an icon poster (scripts/icon_scenes.js): drawings from the free game-icons.net
-// library picked from its title and description, in the same template and colours. No two posters repeat.
 
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { chromium } = require('playwright');
-const { DRAWN, iconsFor, makeScene, index: iconIndex, author } = require('./icon_scenes');
 const REPO = path.join(__dirname, '..'), OUT = path.join(REPO, 'posters'), FONTS = path.join(__dirname, 'fonts');
-const TEMPLATE_VERSION = '4';
+const TEMPLATE_VERSION = '3';
 const C = { ink: '#15171C', cream: '#F2EDE4', yellow: '#F2C14E', orange: '#C2410C', teal: '#2E8B8B', teal2: '#267A7A', green: '#1E7B4F', blue: '#1F6FB2', plum: '#8E2C48', purple: '#2B2140', navy: '#1B1E3A', red: '#B3141A', wine: '#5A1424', glass: '#BFE6EE' };
 // ---------- seeded randomness (same event -> same poster) ----------
 function rng(seed) { let h = crypto.createHash('md5').update(seed).digest(); let i = 0; return () => { const v = h.readUInt32LE(i % 12) / 4294967296; i += 4; if (i >= 12) { h = crypto.createHash('md5').update(h).digest(); i = 0; } return v; }; }
@@ -228,7 +223,7 @@ const SCENES = [
     draw: (R) => sky(R, C.yellow, 6, 200) + S.violin(300, 470, 1.15, -18) + S.bow(470, 300, .7, 32) + S.bigNotes(R, 4, [C.cream, C.yellow]) },
   { id: 'dance', k: /dance party|dj\b|club|disco|danse/i, pal: [P('#2B2140', '#211833'), P(C.navy, '#121429')], floor: [620, C.ink],
     draw: (R) => S.discoBall(400, 220, 110) + S.confetti(R, 30, [C.yellow, '#FF7AA8', C.teal, C.cream]) + S.heads(R, 7, 660, [C.ink, C.plum, C.teal]) },
-  // ---- category fallbacks (colours/decorations only: these events always get an icon poster) ----
+  // ---- category fallbacks (the event goes to needs-art.json) ----
   { id: 'free', cat: 'free', k: /$^/, pal: [P(C.yellow, '#B7791F'), P(C.teal, C.teal2), P(C.green, '#165C3B')], floor: [600, C.green], mirror: true, fallback: true,
     draw: (R) => S.confetti(R, 30, [C.orange, C.cream, C.plum, C.blue]) + star(400, 280, 120, C.cream) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.green}"/>` },
   { id: 'shows', cat: 'shows', k: /$^/, pal: [P(C.wine, '#3E0D18'), P(C.plum, '#6E2238')], sides: C.red, floor: [620, '#3E0D18'], fallback: true,
@@ -244,28 +239,19 @@ const sceneFor = (e) => SCENES.find((s) => !s.fallback && s.k.test(text(e))) || 
 // ---------- variants: every event gets its own combination (scene + colours + mirror) ----------
 function variants(sc) { const out = []; sc.pal.forEach((_, i) => { out.push({ pal: i, flip: false }); if (sc.mirror) out.push({ pal: i, flip: true }); }); return out; }
 function assignVariants(events) {
-  const used = new Set(), taken = new Set(), heroes = new Set(), out = {};
-  const firstChoice = (list) => list.find((n) => !heroes.has(n) && !DRAWN.includes(n)) || list.find((n) => !heroes.has(n));
+  const used = new Set(), out = {};
   const order = [...events].sort((a, b) => (a.added || '').localeCompare(b.added || '') || a.id.localeCompare(b.id));
   for (const e of order) {
-    const base = sceneFor(e), h = parseInt(crypto.createHash('md5').update(e.id).digest('hex').slice(0, 6), 16);
-    let sc = base;
-    if (base.fallback || taken.has(base.id)) {
-      // no hand-drawn scene of its own -> icon poster; its main drawing is never used by another poster
-      const list = iconsFor(e), hero = firstChoice(list) || list[h % list.length];
-      heroes.add(hero);
-      sc = makeScene(e, base, { hero, comp: list.filter((n) => n !== hero).slice(0, 2) }, h, { S, C, sky });
-    } else taken.add(base.id);
-    const vs = variants(sc), start = h % vs.length;
+    const sc = sceneFor(e), vs = variants(sc), start = parseInt(crypto.createHash('md5').update(e.id).digest('hex').slice(0, 6), 16) % vs.length;
     let pick = null; for (let i = 0; i < vs.length; i++) { const v = vs[(start + i) % vs.length]; if (!used.has(sc.id + v.pal + v.flip)) { pick = v; break; } }
-    pick = pick || vs[start]; used.add(sc.id + pick.pal + pick.flip);
+    pick = pick || vs[start]; used.add(sc.id + pick.pal + pick.flip); // a shared scene still gets its own stars/snow/confetti from the event's name
     out[e.id] = { sc, v: pick };
   }
   return out;
 }
 
 // ---------- drawings ----------
-function art(e, a) { const R = rng(e.id), body = a.sc.draw(R, a.v.pal); return a.v.flip ? `<g transform="translate(800 0) scale(-1 1)">${body}</g>` : body; }
+function art(e, a) { const R = rng(e.id), body = a.sc.draw(R); return a.v.flip ? `<g transform="translate(800 0) scale(-1 1)">${body}</g>` : body; }
 function wideSky(R, color, n = 40) { let s = ''; for (let i = 0; i < n; i++) { const x = -1400 + R() * 3600, y = -500 + R() * 1000; if (x > 0 && x < 800 && y > 0) continue; s += R() < .4 ? star(x, y, 10 + R() * 12, color) : `<circle cx="${x}" cy="${y}" r="${3 + R() * 3}" fill="${color}"/>`; } return s; }
 // Card drawing: the whole scene fitted into any card shape; background, floor and decorations extend to the edges.
 function cardSvg(e, a) {
@@ -372,16 +358,7 @@ if (require.main === module) (async () => {
   fs.writeFileSync(path.join(OUT, 'list.json'), JSON.stringify(ids) + '\n');
   // Colours of each poster's text band and background, so the event page can fill around the poster.
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(Object.fromEntries(ids.map((id) => { const x = A[id]; const pal = x ? x.sc.pal[x.v.pal] : { bg: C.ink, band: C.ink }; return [id, { bg: pal.bg, band: pal.band }]; }))) + '\n');
-  // Which library drawings each icon poster uses, and who drew them (CC BY 3.0 asks for credit).
-  const iconEvents = events.filter((e) => A[e.id].sc.icons);
-  fs.writeFileSync(path.join(OUT, 'icons.json'), JSON.stringify(Object.fromEntries(iconEvents.map((e) => [e.id, A[e.id].sc.icons])), null, 1) + '\n');
-  const usedIcons = [...new Set(iconEvents.flatMap((e) => [A[e.id].sc.icons.hero, ...A[e.id].sc.icons.comp]))].sort();
-  const byAuthor = {}; usedIcons.forEach((n) => { const a = author(iconIndex().get(n).dir); (byAuthor[a] = byAuthor[a] || []).push(n); });
-  fs.writeFileSync(path.join(OUT, 'CREDITS.md'), '# Poster icon credits\n\nSome posters use drawings from [game-icons.net](https://game-icons.net), '
-    + 'licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Colours, size and layout were changed to fit the Bon Plan MTL poster style.\n\n'
-    + Object.keys(byAuthor).sort().map((a) => `- **${a}**: ${byAuthor[a].join(', ')}`).join('\n') + '\n');
-  fs.rmSync(path.join(OUT, 'needs-art.json'), { force: true });
-  console.log(`Posters: drew ${todo.length} event(s); ${ids.length} events have posters; ${iconEvents.length} are icon posters:`);
-  iconEvents.forEach((e) => console.log(`  ${e.id}: ${A[e.id].sc.icons.hero} + ${A[e.id].sc.icons.comp.join(', ')}`));
+  fs.writeFileSync(path.join(OUT, 'needs-art.json'), JSON.stringify(events.filter((e) => A[e.id].sc.fallback).map((e) => ({ id: e.id, title: e.title.en, category: e.category })), null, 1) + '\n');
+  console.log(`Posters: drew ${todo.length} event(s); ${ids.length} events have posters; ${events.filter((e) => A[e.id].sc.fallback).length} use a general category scene.`);
 })().catch((err) => { console.error(err); process.exit(1); });
 module.exports = { SCENES, sceneFor };

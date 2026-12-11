@@ -6,3 +6,5 @@
 - Test site changes on the `preview` branch (preview.bonplanmtl.pages.dev) and show Soroush before
   merging to `main`, unless he says to publish directly.
 - The scheduled update assistant follows `AGENT_GUIDE.md` and edits only `events.json`.
+- New poster art follows `POSTER_ARTIST.md` (poster artist task + Saturday review). Poster/art changes go
+  straight to `main` (Soroush's choice, Dec 2026); other site changes still go through `preview` first.

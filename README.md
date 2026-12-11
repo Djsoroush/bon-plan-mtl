@@ -31,7 +31,7 @@ and every event has its **own original poster**, drawn automatically in the site
 | 🎟️ **Hand-picked events** | Ballet, opera, orchestras, jazz, rock, theatre, markets and free events — only good-value or special ones. |
 | 💸 **The best deal for each** | Free, student, 18–34 and 35-and-under prices, promo codes, sales and a yearly list of *sale dates*. |
 | 🔥 **Top picks slideshow** | 5 events chosen every day by deal, popularity and urgency (this weekend, last chance), in a soft orange frame. |
-| 🎨 **An original poster for every event** | Drawn by code from a library of ~50 symbols — a midnight clock for *Cinderella*, a jester’s hat for *Rigoletto*, an organ for a Bach recital. No AI images, nothing copied. |
+| 🎨 **An original poster for every event** | Drawn by code: hand-made scenes (a midnight clock for *Cinderella*, a jester’s hat for *Rigoletto*) plus thousands of free drawings picked from each event’s own words (an igloo for *Igloofest*, a juggler for *Cirque du Soleil*). Same style everywhere, never repeated, no AI, nothing copied. |
 | 🔗 **Share to any app** | Each event has its own link. Previews show the event’s poster (wide for Telegram/Facebook/X, square for WhatsApp). |
 | 📸 **Instagram story in one tap** | A ready-made 1080×1920 story picture with the event’s link. |
 | 🇬🇧🇫🇷 **Fully bilingual** | Every title, date, price and button in English and French; follows the phone’s language. |
@@ -60,11 +60,22 @@ and every event has its **own original poster**, drawn automatically in the site
 
 ## 🎨 A poster for every event
 
-Each poster is assembled by `scripts/make_posters.js` from a fixed template and a symbol library,
-using rules that read the event’s title and description. Same event → same poster; two events never
-get the same poster. The logo line sits at exactly the same place on every one.
+Each poster is assembled by `scripts/make_posters.js` from a fixed template (same fonts, colours, floor,
+stars or snow, and the logo line in exactly the same place), in one of two ways:
 
-<p align="center"><img src="docs/posters.png" alt="A dozen automatically drawn posters" width="100%"></p>
+1. **Hand-made scene** — about 50 scenes drawn for this site, chosen by rules that read the event’s title and
+   description (a clock and pumpkin for *Cinderella*, chalets for a Christmas market). Each scene is given to
+   **one event only**: the first one added.
+2. **Icon poster** — every other event. `scripts/icon_scenes.js` reads the event’s English title and description,
+   picks matching drawings from the free [game-icons.net](https://game-icons.net) library (about 4,000 drawings,
+   CC BY 3.0) and places one big drawing with two small ones in the same template. A pattern seeded by the event
+   (spotlight, moon, rays or rings) makes each one different. Drawings of weapons or other dark themes are never
+   used, and **no two posters ever share the same main drawing**.
+
+Same event → same poster, every time. Everything is automatic and free: no AI, no design sessions, nothing copied.
+
+<p align="center"><img src="docs/posters.png" alt="A dozen hand-made scene posters" width="100%"></p>
+<p align="center"><img src="docs/icon-posters.jpg" alt="Eight icon posters: Igloofest, skating, Cirque du Soleil, Riverdance, Metropolis, a craft fair, a midnight mass and an orchestra concert" width="100%"></p>
 
 ## 🔗 Made for sharing
 
@@ -77,23 +88,24 @@ flowchart LR
     A["🤖 Update assistant<br/>Mon · Wed · Fri"] -->|"checks official sites,<br/>adds up to 5 events"| B["events.json"]
     T["🎫 Ticketmaster script<br/>(GitHub Action, daily)"] --> B
     B --> C["⚙️ GitHub Action<br/>(free, no AI)"]
+    I["🖼️ Free icon library<br/>game-icons.net"] --> C
     C --> D["🎨 Posters + card drawings<br/>+ Instagram stories"]
     C --> E["🔗 Link-preview pictures<br/>(EN · FR · WhatsApp)"]
-    C -.->|"if an event needs new art"| F["📬 GitHub issue / email"]
     D --> G["☁️ Cloudflare Pages<br/>bonplanmtl.pages.dev"]
     E --> G
     B --> G
 ```
 
 - **Facts only from official pages.** Every event links to its own page on the venue or organiser’s site.
-- **Posters cost nothing to make.** Only new *symbols* ever need a short design session; the rest is code.
+- **Posters cost nothing to make.** Every event gets its own poster automatically, with no AI usage.
 - **No database, no build step.** One HTML file, one JSON file and two small Cloudflare functions.
 - **This README is kept up to date** with every new feature.
 
 ## 🧰 Built with
 
 Plain **HTML, CSS and JavaScript** (no framework) · **Cloudflare Pages** + Pages Functions ·
-**GitHub Actions** · **Playwright** (to draw posters) · fonts **Lora** and **Inter** (SIL Open Font License).
+**GitHub Actions** · **Playwright** (to draw posters) · fonts **Lora** and **Inter** (SIL Open Font License) ·
+drawings from **[game-icons.net](https://game-icons.net)** (CC BY 3.0, credited in `posters/CREDITS.md` and on the site).
 
 ---
 
@@ -110,11 +122,11 @@ Plain **HTML, CSS and JavaScript** (no framework) · **Cloudflare Pages** + Page
 | `robots.txt` | Asks search engines not to list the site (link-preview bots are allowed, so shared links show a preview). |
 | `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens that event's page on the site and gives WhatsApp, Facebook, X etc. a preview with the event's picture, title, date, place and price (square picture for WhatsApp). |
 | `og.png` | The general picture shown in link previews (homepage, or events without their own picture). |
-| `posters/` | Each event's own poster (event page), card drawing (list) and Instagram story picture, made automatically by `scripts/make_posters.js` (no AI: a symbol library + rules that read each event's title). `needs-art.json` lists events that only got a general scene. |
+| `posters/` | Each event's own poster (event page), card drawing (list) and Instagram story picture, made automatically by `scripts/make_posters.js` (no AI: hand-made scenes + free icon drawings picked from each event's words). `icons.json` lists which drawings each icon poster uses; `CREDITS.md` credits their authors. |
 | `functions/index.js` | Gives WhatsApp a square link picture for the homepage. |
 | `og-square.png` | The homepage's square link picture for WhatsApp. |
 | `og/` | One preview picture per event (English and French), made automatically by `scripts/make_share_images.js` and the "Posters and share images" GitHub Action whenever `events.json` changes. |
-| `scripts/` | `check_events.py` (checks `events.json`), `make_posters.js` (posters), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |
+| `scripts/` | `check_events.py` (checks `events.json`), `make_posters.js` (posters), `icon_scenes.js` (icon posters), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |
 | `AGENT_GUIDE.md` | The rules the update assistant follows (sources, facts only from official pages, EN + FR, never delete events). |
 | `docs/` | The pictures in this README. |
 

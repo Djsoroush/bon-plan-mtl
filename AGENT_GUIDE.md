@@ -63,9 +63,10 @@ title and description, so write clear titles and descriptions (say "ballet", "op
 and Instagram story picture (`<id>-story.jpg`). The daily agent never edits, renames or deletes anything in
 `posters/` or `og/`, and never changes an existing event's `id`.
 
-`posters/needs-art.json` lists events that only got their category's general scene. The GitHub Action
-opens a "Posters need new art" issue for them automatically (GitHub emails Soroush) and closes it when the
-list is empty. The daily agent does not draw posters.
+Events without a hand-made scene of their own get an "icon poster": drawings picked automatically from the
+free game-icons.net library using the words in the event's English title and description (so clear, concrete
+words help: "skating rink", "igloo", "circus", "harp"). Every poster is unique and made by the Action for free.
+The daily agent does not draw posters.
 
 ## events.json format
 

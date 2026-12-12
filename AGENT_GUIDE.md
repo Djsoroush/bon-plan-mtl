@@ -29,6 +29,13 @@ Shows, music and dance
 - https://www.mtl.org/en/what-to-do/festivals-and-events and "things to do this month" pages
 - https://www.quartierdesspectacles.com/en/
 
+Festivals (see "Festivals" below): check each one's lineup page for newly announced shows
+- https://montrealjazzfest.com/en/ (Festival International de Jazz, late June – early July)
+- https://igloofest.ca/en/ (January – February) and https://www.montrealenlumiere.com/en (February – March)
+- https://francosmontreal.com/en/ (Les Francos, June) and https://www.hahaha.com/en (Just for Laughs, July)
+- https://osheaga.com/en (Osheaga, early August) and https://festivalnuitsdafrique.com/en/ (Nuits d'Afrique, July)
+- https://muralfestival.com/en/ (MURAL, June) and https://fantasiafestival.com/en/ (Fantasia, July – August)
+
 Deals
 - Promo codes, presales, Black Friday / holiday / end-of-season sales on the sites above.
 
@@ -48,6 +55,68 @@ Deals
 8. Skip sports, private events, parking/VIP packages and anything not in Montreal.
 9. At most 5 new events per run; pick the best ones and leave the rest for the next run.
 
+## Festivals
+
+A festival (Jazz Fest, Igloofest, Francos…) is **one entry** in the top-level `festivals` list, and each of its
+shows is a **normal event** with `"festival": "<festival id>"`. The site then shows the festival in its own
+"Festivals" row with a festival page (`/f/<id>`) listing every show by day, a coloured band in the calendar, and a
+festival badge on its shows.
+
+- **A new festival counts as 1 of the 5 new events per run**, and all of its announced shows are added in the same
+  run (they don't count toward the 5). Shows announced later are updates (they don't count either).
+- **Add every show** of the festival, not only the best ones. Give the best ones a `tag` (`best`, `promo`, `free`,
+  `value`, `popular`, `unique`, `selling`, `onenight`, `soldout`): **only tagged shows appear in the main list**; the
+  others are on the festival page, in the calendar ("Festival shows: All") and in search. Tag about 4–8 per festival.
+- Festival show ids start with the festival's short name: `jazzfest27-norah-jones-jun30`. Two nights of the same
+  act are two events (`-jun30`, `-jul1`).
+- Each show links to its **own page** on the festival site (not the lineup page). If prices are not shown yet, write
+  `"Tickets on sale · see official site"` / `"Billets en vente · voir le site officiel"` and `min: null`.
+- Write the venue in `where` the usual way (`Salle Wilfrid-Pelletier`, `MTELUS`, `Club Soda`, `Gesù`…) and add
+  new venues to `venues`.
+
+Festival:
+```json
+{
+ "id": "jazzfest-2027",
+ "name": {"en": "Montreal International Jazz Festival 2027", "fr": "Festival International de Jazz de Montréal 2027"},
+ "short": {"en": "Jazz Fest", "fr": "Festival de jazz"},
+ "desc": {"en": "One short line", "fr": "Une ligne courte"},
+ "start": "2027-06-25", "end": "2027-07-04",
+ "where": "Quartier des Spectacles",
+ "deals": [{"en": "Early-bird passes until March 1", "fr": "Passes en prévente jusqu'au 1er mars"}],
+ "url": "https://montrealjazzfest.com/en/",
+ "added": "YYYY-MM-DD"
+}
+```
+- `short` is the badge on its shows (2–3 words). `deals` = passes, presales, free days, youth prices (can be `[]`).
+- `url` may be the festival's home page. Never delete a festival; past ones are hidden automatically.
+- A new festival needs **one** poster drawing for all its shows: `check_posters.js` lists it as
+  `fest-<id>` until the poster artist adds a scene with `fest: '<id>'` (see `POSTER_ARTIST.md`).
+
+## Festival watch (the "Bon Plan MTL festival watch" task)
+
+Every morning a free GitHub check (`scripts/watch_festivals.py`, list in `festivals/watch.json`) opens each
+main festival's program page and compares its show links with yesterday's (`festivals/state.json`). New
+links go to **`festivals/pending.json`**. The festival task then:
+
+1. Reads `festivals/pending.json`. If `festivals` is empty (and it is not Saturday) → stop: nothing to do.
+2. For each pending festival, open its `site` and each `new_links` page (WebFetch; WebSearch on that domain if
+   refused) and follow **Festivals** above:
+   - Festival not in `events.json` yet and its **dates are announced** → add it to `festivals` (with deals such
+     as early-bird passes), even before the lineup ("Lineup coming soon" in `desc`), then add the shows.
+   - New shows → add them (each with its own page). Tag the best ones. No 5-per-run limit for festival shows.
+   - Changed shows (price now shown, sold out, new date, extra show) → update them.
+   - Links that are not shows (news, merch, a year-round club night) → ignore.
+3. Put the festival's id in `ids` in `festivals/watch.json` when you add a new festival.
+4. Empty the list: `{"festivals": [], "updated": "<today>"}` in `festivals/pending.json`.
+5. **Saturdays only:** also check the festivals marked `"check": "weekly"` in `festivals/watch.json` (their pages
+   need a browser) and any whose `festivals/state.json` entry has `"readable": false` for 3+ days: search
+   their site / news for new dates, lineup announcements, ticket on-sales and early-bird deals.
+6. Run `python3 scripts/check_events.py`, commit `events.json` + `festivals/` ("Festival watch: Jazz Fest +4
+   shows"), push. If a new festival has no poster drawing, start the poster artist (as the daily update does).
+
+The Mon/Wed/Fri update does **not** touch `festivals/pending.json`.
+
 ## Share pictures (automatic)
 
 Every event gets its own link-preview picture in `og/` (made by `scripts/make_share_images.js`).
@@ -63,13 +132,17 @@ title and description, so write clear titles and descriptions (say "ballet", "op
 and Instagram story picture (`<id>-story.jpg`). The daily agent never edits, renames or deletes anything in
 `posters/` or `og/`, and never changes an existing event's `id`.
 
-`posters/needs-art.json` lists events that only got their category's general scene. The GitHub Action
-opens a "Posters need new art" issue for them automatically (GitHub emails Soroush) and closes it when the
-list is empty. The daily agent does not draw posters.
+Every event must end up with its **own** hand-drawn poster art (two events never share a drawing).
+After saving `events.json`, run `node scripts/check_posters.js` (free, a few seconds). It lists events with no
+hand-drawn scene of their own yet: no scene matches them, or their scene is already used by an earlier event.
+Until new art is drawn they get a temporary colour variant, so nothing on the site breaks. If the list has any
+event that is **new in this run**, the daily agent starts the "Bon Plan MTL poster artist" scheduled task
+(see its own prompt); the daily agent itself never draws posters or edits `posters/` or `scripts/`.
+The Saturday review starts the poster artist for anything still on the list, and once a month for seasonal symbols.
 
 ## events.json format
 
-Top level: `updated` (YYYY-MM-DD), `events[]`, `codes[]`, `sales[]`.
+Top level: `updated` (YYYY-MM-DD), `festivals[]`, `events[]`, `codes[]`, `sales[]`, `venues`.
 
 Event:
 ```json
@@ -108,6 +181,7 @@ Event:
 - Write deals in `price.en` with clear words, because the Deal type filter reads them: `student`, `youth`,
   `18–34`, `promo code`, `% off`, `sale`, `regular $X`.
 - `lang` = `"fr"` when the show is in French only; otherwise `null`.
+- `festival` (optional) = the id of the festival this show is part of (see "Festivals").
 - `recurring` = `null`, `"any"` (any night) or `"weekly:N"` (N = 0 Sun … 6 Sat).
 - Opera and ballet go in `shows`. Free events go in `free`.
 

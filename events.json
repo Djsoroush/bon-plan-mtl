@@ -1,5 +1,110 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
+ "festivals": [
+  {
+   "id": "jazzfest-2027",
+   "name": {
+    "en": "Montreal International Jazz Festival 2027",
+    "fr": "Festival International de Jazz de Montréal 2027"
+   },
+   "short": {
+    "en": "Jazz Fest",
+    "fr": "Festival de jazz"
+   },
+   "desc": {
+    "en": "Ten days of jazz, soul, funk and more in the Quartier des Spectacles. The free outdoor shows are announced later.",
+    "fr": "Dix jours de jazz, de soul, de funk et plus dans le Quartier des Spectacles. Les spectacles extérieurs gratuits sont annoncés plus tard."
+   },
+   "start": "2027-06-25",
+   "end": "2027-07-04",
+   "where": "Quartier des Spectacles",
+   "deals": [
+    {
+     "en": "Newsletter subscribers get exclusive offers first",
+     "fr": "Les abonnés à l’infolettre reçoivent les offres exclusives en premier"
+    }
+   ],
+   "url": "https://montrealjazzfest.com/en/",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "igloofest-2027",
+   "name": {
+    "en": "Igloofest 2027",
+    "fr": "Igloofest 2027"
+   },
+   "short": {
+    "en": "Igloofest",
+    "fr": "Igloofest"
+   },
+   "desc": {
+    "en": "Outdoor winter electronic music festival in the Old Port, four weekends of DJs.",
+    "fr": "Festival de musique électronique en plein hiver au Vieux-Port, quatre week-ends de DJ."
+   },
+   "start": "2027-01-14",
+   "end": "2027-02-06",
+   "where": "Old Port of Montreal",
+   "deals": [
+    {
+     "en": "General admission from $49 (+ tax) per night",
+     "fr": "Admission générale à partir de 49 $ (+ taxes) par soir"
+    },
+    {
+     "en": "Igloopass (12 events): sold out",
+     "fr": "Igloopass (12 événements) : complet"
+    }
+   ],
+   "url": "https://igloofest.ca/en/",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "enlumiere-2027",
+   "name": {
+    "en": "Montréal en Lumière 2027",
+    "fr": "Montréal en Lumière 2027"
+   },
+   "short": {
+    "en": "En Lumière",
+    "fr": "En Lumière"
+   },
+   "desc": {
+    "en": "Winter festival of shows, food and free outdoor fun",
+    "fr": "Festival d’hiver : spectacles, gastronomie et plaisirs extérieurs gratuits"
+   },
+   "start": "2027-02-18",
+   "end": "2027-02-28",
+   "where": "Quartier des Spectacles",
+   "deals": [
+    {
+     "en": "Many free outdoor shows at Place des Festivals",
+     "fr": "Plusieurs spectacles extérieurs gratuits à la place des Festivals"
+    }
+   ],
+   "url": "https://www.montrealenlumiere.com/",
+   "added": "2026-12-12"
+  },
+  {
+   "id": "francos-2027",
+   "name": {
+    "en": "Les Francos de Montréal 2027",
+    "fr": "Les Francos de Montréal 2027"
+   },
+   "short": {
+    "en": "Francos",
+    "fr": "Francos"
+   },
+   "desc": {
+    "en": "French-language music festival; more of the lineup to come",
+    "fr": "Festival de musique francophone; la suite de la programmation à venir"
+   },
+   "start": "2027-06-11",
+   "end": "2027-06-19",
+   "where": "Quartier des Spectacles",
+   "deals": [],
+   "url": "https://francosmontreal.com/",
+   "added": "2026-12-12"
+  }
+ ],
  "events": [
   {
    "id": "choralies",
@@ -21,8 +126,8 @@
     "fr": "Sam. et dim. · 13 h 30 et 15 h"
    },
    "price": {
-    "en": "Free",
-    "fr": "Gratuit"
+    "en": "Free entry, pay what you can · opening and closing concerts paid",
+    "fr": "Contribution volontaire · concerts d’ouverture et de clôture payants"
    },
    "tag": "free",
    "lang": null,
@@ -107,8 +212,8 @@
    "end": "2027-02-21",
    "recurring": null,
    "when": {
-    "en": "Until Feb 21",
-    "fr": "Jusqu’au 21 févr."
+    "en": "Until Feb 21 · closed Mon and Dec 24–25, Dec 31–Jan 1",
+    "fr": "Jusqu’au 21 févr. · fermé lun., 24–25 déc., 31 déc.–1er janv."
    },
    "price": {
     "en": "Free",
@@ -201,8 +306,8 @@
     "fr": "Jusqu’au 30 déc. · matinées moins chères"
    },
    "price": {
-    "en": "From $79",
-    "fr": "Dès 79 $"
+    "en": "From $79 · ages 18–34: 30% off",
+    "fr": "Dès 79 $ · 18–34 ans : 30 % de rabais"
    },
    "tag": "popular",
    "lang": null,
@@ -1209,16 +1314,16 @@
     "fr": "Come From Away"
    },
    "desc": {
-    "en": "Hit musical, extended until Dec 20",
-    "fr": "La comédie musicale à succès, prolongée jusqu’au 20 déc."
+    "en": "Hit musical, extended until Dec 22",
+    "fr": "La comédie musicale à succès, prolongée jusqu’au 22 déc."
    },
    "where": "Segal Centre",
    "start": "2026-11-22",
-   "end": "2026-12-20",
+   "end": "2026-12-22",
    "recurring": null,
    "when": {
-    "en": "Until Dec 20",
-    "fr": "Jusqu’au 20 déc."
+    "en": "Until Dec 22",
+    "fr": "Jusqu’au 22 déc."
    },
    "price": {
     "en": "See site",
@@ -1367,19 +1472,19 @@
    "end": "2026-12-17",
    "recurring": null,
    "when": {
-    "en": "Dec 4–17 · almost sold out",
-    "fr": "4–17 déc. · presque complet"
+    "en": "Dec 4–17 · sold out except Dec 12 matinee",
+    "fr": "4–17 déc. · complet sauf le 12 déc. en après-midi"
    },
    "price": {
-    "en": "Almost sold out · $49.75–107.75 (Dec 11: few seats left)",
-    "fr": "Presque complet · 49,75–107,75 $ (11 déc. : quelques places)"
+    "en": "Sold out · a few seats Dec 12 at 3 p.m. ($93.50)",
+    "fr": "Complet · quelques places le 12 déc. à 15 h (93,50 $)"
    },
    "tag": "soldout",
    "lang": "fr",
    "url": "https://www.placedesarts.com/en/event/janette",
    "added": "2026-12-07",
    "image": null,
-   "min": 49.75
+   "min": 93.5
   },
   {
    "id": "osm-lalo-debussy",
@@ -1626,15 +1731,16 @@
     "fr": "14 janv. au 6 févr."
    },
    "price": {
-    "en": "General admission $59",
-    "fr": "Admission générale 59 $"
+    "en": "General admission from $49 (+ tax)",
+    "fr": "Admission générale à partir de 49 $ (+ taxes)"
    },
-   "min": 59,
+   "min": 49,
    "tag": "popular",
    "lang": null,
-   "url": "https://www.bonjourquebec.com/en/listing/events/igloofest-montreal/0nyj",
+   "url": "https://igloofest.ca/en/news/prog-2027",
    "added": "2026-12-11",
-   "image": null
+   "image": null,
+   "festival": "igloofest-2027"
   },
   {
    "id": "riverdance-2027",
@@ -1669,6 +1775,2445 @@
     "13:00",
     "19:30"
    ]
+  },
+  {
+   "id": "jazzfest27-snarky-puppy",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Snarky Puppy",
+    "fr": "Snarky Puppy"
+   },
+   "desc": {
+    "en": "Grammy-winning jazz-funk big band",
+    "fr": "Big band jazz-funk lauréat de Grammy"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 26 · 7:30 p.m.",
+    "fr": "Sam. 26 juin · 19 h 30"
+   },
+   "times": [
+    "19:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/snarky-puppy-e009408",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-jean-michel-blais",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Jean-Michel Blais",
+    "fr": "Jean-Michel Blais"
+   },
+   "desc": {
+    "en": "Quebec pianist and composer",
+    "fr": "Pianiste et compositeur québécois"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-06-27",
+   "end": "2027-06-27",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jun 27 · 7:30 p.m.",
+    "fr": "Dim. 27 juin · 19 h 30"
+   },
+   "times": [
+    "19:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/jean-michel-blais-e009213",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-arthur-verocai",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Arthur Verocai",
+    "fr": "Arthur Verocai"
+   },
+   "desc": {
+    "en": "Brazilian composer and arranger",
+    "fr": "Compositeur et arrangeur brésilien"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-06-28",
+   "end": "2027-06-28",
+   "recurring": null,
+   "when": {
+    "en": "Mon, Jun 28 · 7:30 p.m.",
+    "fr": "Lun. 28 juin · 19 h 30"
+   },
+   "times": [
+    "19:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/arthur-verocai-e009708",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-norah-jones-jun30",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Norah Jones",
+    "fr": "Norah Jones"
+   },
+   "desc": {
+    "en": "Jazz and pop singer-songwriter, first of two nights",
+    "fr": "Autrice-compositrice-interprète jazz et pop, premier de deux soirs"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-06-30",
+   "end": "2027-06-30",
+   "recurring": null,
+   "when": {
+    "en": "Wed, Jun 30 · 7:30 p.m.",
+    "fr": "Mer. 30 juin · 19 h 30"
+   },
+   "times": [
+    "19:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/norah-jones-e009719",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-norah-jones-jul1",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Norah Jones",
+    "fr": "Norah Jones"
+   },
+   "desc": {
+    "en": "Jazz and pop singer-songwriter, second night",
+    "fr": "Autrice-compositrice-interprète jazz et pop, deuxième soir"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-07-01",
+   "end": "2027-07-01",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Jul 1 · 7:30 p.m.",
+    "fr": "Jeu. 1 juil. · 19 h 30"
+   },
+   "times": [
+    "19:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/norah-jones-e009738",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-samara-joy",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Samara Joy · An Evening with Samara Joy",
+    "fr": "Samara Joy · An Evening with Samara Joy"
+   },
+   "desc": {
+    "en": "Grammy-winning jazz singer",
+    "fr": "Chanteuse jazz lauréate de Grammy"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-07-02",
+   "end": "2027-07-02",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jul 2 · 7:30 p.m.",
+    "fr": "Ven. 2 juil. · 19 h 30"
+   },
+   "times": [
+    "19:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/samara-joy-e009390",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-the-brooks",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "The Brooks",
+    "fr": "The Brooks"
+   },
+   "desc": {
+    "en": "Montreal funk and soul band",
+    "fr": "Groupe funk et soul montréalais"
+   },
+   "where": "MTELUS",
+   "start": "2027-06-25",
+   "end": "2027-06-25",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jun 25 · 8:30 p.m.",
+    "fr": "Ven. 25 juin · 20 h 30"
+   },
+   "times": [
+    "20:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/the-brooks-e009393",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-bon-entendeur",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Bon Entendeur",
+    "fr": "Bon Entendeur"
+   },
+   "desc": {
+    "en": "French electronic music collective",
+    "fr": "Collectif français de musique électronique"
+   },
+   "where": "MTELUS",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 26 · 8:30 p.m.",
+    "fr": "Sam. 26 juin · 20 h 30"
+   },
+   "times": [
+    "20:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/bon-entendeur-e009392",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-george-thorogood",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "George Thorogood & The Destroyers",
+    "fr": "George Thorogood & The Destroyers"
+   },
+   "desc": {
+    "en": "Blues-rock guitar classics",
+    "fr": "Classiques du blues-rock à la guitare"
+   },
+   "where": "MTELUS",
+   "start": "2027-06-28",
+   "end": "2027-06-28",
+   "recurring": null,
+   "when": {
+    "en": "Mon, Jun 28 · 8 p.m.",
+    "fr": "Lun. 28 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/george-thorogood-the-destroyers-e009717",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-flaming-lips",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "The Flaming Lips",
+    "fr": "The Flaming Lips"
+   },
+   "desc": {
+    "en": "Psychedelic rock band known for wild live shows",
+    "fr": "Groupe rock psychédélique connu pour ses spectacles éclatés"
+   },
+   "where": "MTELUS",
+   "start": "2027-06-29",
+   "end": "2027-06-29",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Jun 29 · 8 p.m.",
+    "fr": "Mar. 29 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/the-flaming-lips-e009415",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-glass-beams",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Glass Beams",
+    "fr": "Glass Beams"
+   },
+   "desc": {
+    "en": "Psychedelic instrumental trio",
+    "fr": "Trio instrumental psychédélique"
+   },
+   "where": "MTELUS",
+   "start": "2027-06-30",
+   "end": "2027-06-30",
+   "recurring": null,
+   "when": {
+    "en": "Wed, Jun 30 · 8:30 p.m.",
+    "fr": "Mer. 30 juin · 20 h 30"
+   },
+   "times": [
+    "20:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/glass-beams-e009412",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-flying-lotus",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Flying Lotus",
+    "fr": "Flying Lotus"
+   },
+   "desc": {
+    "en": "Electronic producer mixing jazz and hip-hop",
+    "fr": "Producteur électro qui mélange jazz et hip-hop"
+   },
+   "where": "MTELUS",
+   "start": "2027-07-02",
+   "end": "2027-07-02",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jul 2 · 8:30 p.m.",
+    "fr": "Ven. 2 juil. · 20 h 30"
+   },
+   "times": [
+    "20:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/flying-lotus-e009716",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-beyries",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "BEYRIES",
+    "fr": "BEYRIES"
+   },
+   "desc": {
+    "en": "Quebec singer-songwriter",
+    "fr": "Autrice-compositrice-interprète québécoise"
+   },
+   "where": "Club Soda",
+   "start": "2027-06-25",
+   "end": "2027-06-25",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jun 25 · 9 p.m.",
+    "fr": "Ven. 25 juin · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/beyries-e009391",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-tord-gustavsen-trio",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Tord Gustavsen Trio",
+    "fr": "Tord Gustavsen Trio"
+   },
+   "desc": {
+    "en": "Norwegian jazz piano trio",
+    "fr": "Trio jazz norvégien au piano"
+   },
+   "where": "Théâtre Jean-Duceppe",
+   "start": "2027-06-25",
+   "end": "2027-06-25",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jun 25 · 9 p.m.",
+    "fr": "Ven. 25 juin · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/tord-gustavsen-trio-e009389",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-al-di-meola",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Al Di Meola",
+    "fr": "Al Di Meola"
+   },
+   "desc": {
+    "en": "Jazz-fusion guitar legend",
+    "fr": "Légende de la guitare jazz-fusion"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 26 · 8 p.m.",
+    "fr": "Sam. 26 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/al-di-meola-e009709",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-andrea-vanzo",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Andrea Vanzo · Intimacy Vol.2 World Tour",
+    "fr": "Andrea Vanzo · Intimacy Vol.2 World Tour"
+   },
+   "desc": {
+    "en": "Italian pianist and composer",
+    "fr": "Pianiste et compositeur italien"
+   },
+   "where": "Théâtre Jean-Duceppe",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 26 · 9 p.m.",
+    "fr": "Sam. 26 juin · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/andrea-vanzo-e009411",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-farka-toure-fonseca",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Vieux Farka Touré & Roberto Fonseca",
+    "fr": "Vieux Farka Touré & Roberto Fonseca"
+   },
+   "desc": {
+    "en": "Malian guitar meets Cuban piano",
+    "fr": "La guitare malienne rencontre le piano cubain"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-06-27",
+   "end": "2027-06-27",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jun 27 · 8 p.m.",
+    "fr": "Dim. 27 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/vieux-farka-toure-roberto-fonseca-e009410",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-moran-akinmusire",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Jason Moran & Ambrose Akinmusire duo",
+    "fr": "Jason Moran & Ambrose Akinmusire duo"
+   },
+   "desc": {
+    "en": "Piano and trumpet jazz duo",
+    "fr": "Duo jazz piano et trompette"
+   },
+   "where": "Théâtre Jean-Duceppe",
+   "start": "2027-06-27",
+   "end": "2027-06-27",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jun 27 · 9 p.m.",
+    "fr": "Dim. 27 juin · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/jason-moran-ambrose-akinmusire-duo-e009409",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-corinne-bailey-rae",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Corinne Bailey Rae",
+    "fr": "Corinne Bailey Rae"
+   },
+   "desc": {
+    "en": "British soul singer-songwriter",
+    "fr": "Autrice-compositrice-interprète soul britannique"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-06-28",
+   "end": "2027-06-28",
+   "recurring": null,
+   "when": {
+    "en": "Mon, Jun 28 · 9 p.m.",
+    "fr": "Lun. 28 juin · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/corinne-bailey-rae-e009713",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-dave-holland-quintet",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Dave Holland Quintet",
+    "fr": "Dave Holland Quintet"
+   },
+   "desc": {
+    "en": "Jazz bass master with Chris Potter, Steve Nelson, Robin Eubanks and Billy Kilson",
+    "fr": "Maître de la contrebasse jazz avec Chris Potter, Steve Nelson, Robin Eubanks et Billy Kilson"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-06-29",
+   "end": "2027-06-29",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Jun 29 · 8 p.m.",
+    "fr": "Mar. 29 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/dave-holland-quintet-e009714",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-adigery-pupul",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Charlotte Adigéry & Bolis Pupul",
+    "fr": "Charlotte Adigéry & Bolis Pupul"
+   },
+   "desc": {
+    "en": "Belgian electro-pop duo",
+    "fr": "Duo électro-pop belge"
+   },
+   "where": "Club Soda",
+   "start": "2027-06-29",
+   "end": "2027-06-29",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Jun 29 · 9 p.m.",
+    "fr": "Mar. 29 juin · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/charlotte-adigery-bolis-pupul-e009718",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-teke-teke",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "TEKE::TEKE",
+    "fr": "TEKE::TEKE"
+   },
+   "desc": {
+    "en": "Montreal psych-rock band: an anniversary retrospective",
+    "fr": "Groupe rock psychédélique montréalais : un anniversaire, une rétrospective"
+   },
+   "where": "Club Soda",
+   "start": "2027-07-02",
+   "end": "2027-07-02",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jul 2 · 9 p.m.",
+    "fr": "Ven. 2 juil. · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/teke-teke-e009711",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-takuya-nakamura",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Takuya Nakamura",
+    "fr": "Takuya Nakamura"
+   },
+   "desc": {
+    "en": "Jazz Fest concert at Club Soda",
+    "fr": "Concert du Festival de jazz au Club Soda"
+   },
+   "where": "Club Soda",
+   "start": "2027-07-03",
+   "end": "2027-07-03",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jul 3 · 9 p.m.",
+    "fr": "Sam. 3 juil. · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/takuya-nakamura-e009710",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-jesse-cook",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Jesse Cook",
+    "fr": "Jesse Cook"
+   },
+   "desc": {
+    "en": "Flamenco-flavoured guitar",
+    "fr": "Guitare aux couleurs flamenco"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-07-04",
+   "end": "2027-07-04",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jul 4 · 8 p.m.",
+    "fr": "Dim. 4 juil. · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/jesse-cook-e009388",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-isaac-delusion",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Isaac Delusion",
+    "fr": "Isaac Delusion"
+   },
+   "desc": {
+    "en": "French indie-pop band",
+    "fr": "Groupe indie-pop français"
+   },
+   "where": "Club Soda",
+   "start": "2027-07-04",
+   "end": "2027-07-04",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jul 4 · 9 p.m.",
+    "fr": "Dim. 4 juil. · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/isaac-delusion-e009715",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-kid-koala-jun25",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Kid Koala · The Storyville Mosquito",
+    "fr": "Kid Koala · The Storyville Mosquito"
+   },
+   "desc": {
+    "en": "Family-friendly puppet show on stage and screen, with live music",
+    "fr": "Spectacle de marionnettes pour toute la famille, sur scène et à l’écran, avec musique live"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-06-25",
+   "end": "2027-06-25",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jun 25 · 7 p.m.",
+    "fr": "Ven. 25 juin · 19 h"
+   },
+   "times": [
+    "19:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/kid-koala-e009404",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-kid-koala-jun26-matinee",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Kid Koala · The Storyville Mosquito",
+    "fr": "Kid Koala · The Storyville Mosquito"
+   },
+   "desc": {
+    "en": "Family-friendly puppet show with live music (matinee)",
+    "fr": "Spectacle de marionnettes pour toute la famille avec musique live (matinée)"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 26 · 3 p.m.",
+    "fr": "Sam. 26 juin · 15 h"
+   },
+   "times": [
+    "15:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/kid-koala-e009405",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-kid-koala-jun26",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Kid Koala · The Storyville Mosquito",
+    "fr": "Kid Koala · The Storyville Mosquito"
+   },
+   "desc": {
+    "en": "Family-friendly puppet show with live music (evening)",
+    "fr": "Spectacle de marionnettes pour toute la famille avec musique live (soirée)"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 26 · 8 p.m.",
+    "fr": "Sam. 26 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/kid-koala-e009406",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-kid-koala-jun27",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Kid Koala · The Storyville Mosquito",
+    "fr": "Kid Koala · The Storyville Mosquito"
+   },
+   "desc": {
+    "en": "Family-friendly puppet show with live music (matinee)",
+    "fr": "Spectacle de marionnettes pour toute la famille avec musique live (matinée)"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-06-27",
+   "end": "2027-06-27",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jun 27 · 3 p.m.",
+    "fr": "Dim. 27 juin · 15 h"
+   },
+   "times": [
+    "15:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/kid-koala-e009407",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-brekky-boy",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Brekky Boy",
+    "fr": "Brekky Boy"
+   },
+   "desc": {
+    "en": "Late show at the Gesù",
+    "fr": "Spectacle en fin de soirée au Gesù"
+   },
+   "where": "Gesù",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 26 · 10:30 p.m.",
+    "fr": "Sam. 26 juin · 22 h 30"
+   },
+   "times": [
+    "22:30"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/brekky-boy-e009403",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-django-allstars",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Django Festival Allstars",
+    "fr": "Django Festival Allstars"
+   },
+   "desc": {
+    "en": "Gypsy jazz in the style of Django Reinhardt",
+    "fr": "Jazz manouche dans l’esprit de Django Reinhardt"
+   },
+   "where": "Gesù",
+   "start": "2027-06-29",
+   "end": "2027-06-29",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Jun 29 · 6 p.m.",
+    "fr": "Mar. 29 juin · 18 h"
+   },
+   "times": [
+    "18:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/django-festival-allstars-e009413",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "jazzfest27-clerel",
+   "category": "music",
+   "festival": "jazzfest-2027",
+   "title": {
+    "en": "Clerel · Tribute to Donny Hathaway",
+    "fr": "Clerel · Hommage à Donny Hathaway"
+   },
+   "desc": {
+    "en": "Soul tribute to Donny Hathaway",
+    "fr": "Hommage soul à Donny Hathaway"
+   },
+   "where": "Gesù",
+   "start": "2027-07-03",
+   "end": "2027-07-03",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jul 3 · 6 p.m.",
+    "fr": "Sam. 3 juil. · 18 h"
+   },
+   "times": [
+    "18:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://montrealjazzfest.com/en/programmation/clerel-e009712",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "igloofest27-weekend-1",
+   "category": "nights",
+   "festival": "igloofest-2027",
+   "title": {
+    "en": "Igloofest · Weekend 1",
+    "fr": "Igloofest · Week-end 1"
+   },
+   "desc": {
+    "en": "Outdoor DJs: KAYTRANADA, Make A Dance, James Hype, Prïa b2b Zac Martel b2b NAB, Chris Lorenzo, SALOME",
+    "fr": "DJ en plein air : KAYTRANADA, Make A Dance, James Hype, Prïa b2b Zac Martel b2b NAB, Chris Lorenzo, SALOME"
+   },
+   "where": "Old Port of Montreal",
+   "start": "2027-01-14",
+   "end": "2027-01-16",
+   "recurring": null,
+   "when": {
+    "en": "Thu–Sat, Jan 14–16",
+    "fr": "Jeu. au sam., 14 au 16 janv."
+   },
+   "price": {
+    "en": "General admission from $49 (+ tax)",
+    "fr": "Admission générale à partir de 49 $ (+ taxes)"
+   },
+   "min": 49,
+   "tag": null,
+   "lang": null,
+   "url": "https://igloofest.ca/en/festival/2027-week-end-1",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "igloofest27-weekend-2",
+   "category": "nights",
+   "festival": "igloofest-2027",
+   "title": {
+    "en": "Igloofest · Weekend 2",
+    "fr": "Igloofest · Week-end 2"
+   },
+   "desc": {
+    "en": "Outdoor DJs: Fatboy Slim, KETTAMA (sold out), Chippy Nonstop b2b Nino Brown b2b Young Teesh, Ninajirachi, Mowie b2b the bald girl",
+    "fr": "DJ en plein air : Fatboy Slim, KETTAMA (complet), Chippy Nonstop b2b Nino Brown b2b Young Teesh, Ninajirachi, Mowie b2b the bald girl"
+   },
+   "where": "Old Port of Montreal",
+   "start": "2027-01-21",
+   "end": "2027-01-23",
+   "recurring": null,
+   "when": {
+    "en": "Thu–Sat, Jan 21–23",
+    "fr": "Jeu. au sam., 21 au 23 janv."
+   },
+   "price": {
+    "en": "General admission from $49 (+ tax)",
+    "fr": "Admission générale à partir de 49 $ (+ taxes)"
+   },
+   "min": 49,
+   "tag": null,
+   "lang": null,
+   "url": "https://igloofest.ca/en/festival/2027-week-end-2",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "igloofest27-weekend-3",
+   "category": "nights",
+   "festival": "igloofest-2027",
+   "title": {
+    "en": "Igloofest · Weekend 3",
+    "fr": "Igloofest · Week-end 3"
+   },
+   "desc": {
+    "en": "Outdoor DJs: Mosimann, Seven Lions, Chris Luno, deadmau5, Rodriguez Jr. (DJ set)",
+    "fr": "DJ en plein air : Mosimann, Seven Lions, Chris Luno, deadmau5, Rodriguez Jr. (DJ set)"
+   },
+   "where": "Old Port of Montreal",
+   "start": "2027-01-28",
+   "end": "2027-01-30",
+   "recurring": null,
+   "when": {
+    "en": "Thu–Sat, Jan 28–30",
+    "fr": "Jeu. au sam., 28 au 30 janv."
+   },
+   "price": {
+    "en": "General admission from $49 (+ tax)",
+    "fr": "Admission générale à partir de 49 $ (+ taxes)"
+   },
+   "min": 49,
+   "tag": null,
+   "lang": null,
+   "url": "https://igloofest.ca/en/festival/2027-week-end-3",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "igloofest27-weekend-4",
+   "category": "nights",
+   "festival": "igloofest-2027",
+   "title": {
+    "en": "Igloofest · Weekend 4",
+    "fr": "Igloofest · Week-end 4"
+   },
+   "desc": {
+    "en": "Outdoor DJs: Fcukers (DJs), Boris Brejcha, tINI, Subtronics, Miss Bashful",
+    "fr": "DJ en plein air : Fcukers (DJs), Boris Brejcha, tINI, Subtronics, Miss Bashful"
+   },
+   "where": "Old Port of Montreal",
+   "start": "2027-02-04",
+   "end": "2027-02-06",
+   "recurring": null,
+   "when": {
+    "en": "Thu–Sat, Feb 4–6",
+    "fr": "Jeu. au sam., 4 au 6 févr."
+   },
+   "price": {
+    "en": "General admission from $49 (+ tax)",
+    "fr": "Admission générale à partir de 49 $ (+ taxes)"
+   },
+   "min": 49,
+   "tag": null,
+   "lang": null,
+   "url": "https://igloofest.ca/en/festival/2027-week-end-4",
+   "added": "2026-12-11",
+   "image": null
+  },
+  {
+   "id": "francos27-carbonne",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Carbonne",
+    "fr": "Carbonne"
+   },
+   "desc": {
+    "en": "Concert at the Francos",
+    "fr": "Concert aux Francos"
+   },
+   "where": "Club Soda",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 12 · 8 p.m.",
+    "fr": "Sam. 12 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/carbonne-e009578",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-vigneault",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Celebrating Gilles Vigneault",
+    "fr": "Célébrer Gilles Vigneault – Au cœur du pays"
+   },
+   "desc": {
+    "en": "A show celebrating Gilles Vigneault",
+    "fr": "Un spectacle pour célébrer Gilles Vigneault"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 12 · 8 p.m.",
+    "fr": "Sam. 12 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "See official site",
+    "fr": "Voir le site officiel"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/celebrer-gilles-vigneault-au-coeur-du-pays-e009185",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-ultra-vomit",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Ultra Vomit",
+    "fr": "Ultra Vomit"
+   },
+   "desc": {
+    "en": "Concert at the Francos",
+    "fr": "Concert aux Francos"
+   },
+   "where": "MTELUS",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 12 · 8 p.m.",
+    "fr": "Sam. 12 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/ultra-vomit-e009365",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-nono-la-grinta",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Nono La Grinta",
+    "fr": "Nono La Grinta"
+   },
+   "desc": {
+    "en": "Concert at the Francos",
+    "fr": "Concert aux Francos"
+   },
+   "where": "MTELUS",
+   "start": "2027-06-13",
+   "end": "2027-06-13",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jun 13 · 8 p.m.",
+    "fr": "Dim. 13 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "See official site",
+    "fr": "Voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/nono-la-grinta-e009721",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-lafleur-jun16",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Stéphane Lafleur",
+    "fr": "Stéphane Lafleur"
+   },
+   "desc": {
+    "en": "Solo show by the Avec pas d’casque singer",
+    "fr": "Spectacle solo du chanteur d’Avec pas d’casque"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-06-16",
+   "end": "2027-06-16",
+   "recurring": null,
+   "when": {
+    "en": "Wed, Jun 16 · 7 p.m.",
+    "fr": "Mer. 16 juin · 19 h"
+   },
+   "times": [
+    "19:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/stephane-lafleur-e009588",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-proulx-cloutier",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Émile Proulx-Cloutier",
+    "fr": "Émile Proulx-Cloutier"
+   },
+   "desc": {
+    "en": "Songs from “Ma main au feu” and earlier work",
+    "fr": "Des chansons de « Ma main au feu » et d’avant"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-06-16",
+   "end": "2027-06-16",
+   "recurring": null,
+   "when": {
+    "en": "Wed, Jun 16 · 9 p.m.",
+    "fr": "Mer. 16 juin · 21 h"
+   },
+   "times": [
+    "21:00"
+   ],
+   "price": {
+    "en": "See official site",
+    "fr": "Voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/emile-proulx-cloutier-e009212",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-lafleur-jun17",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Stéphane Lafleur",
+    "fr": "Stéphane Lafleur"
+   },
+   "desc": {
+    "en": "Solo show, second night",
+    "fr": "Spectacle solo, deuxième soir"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-06-17",
+   "end": "2027-06-17",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Jun 17 · 7 p.m.",
+    "fr": "Jeu. 17 juin · 19 h"
+   },
+   "times": [
+    "19:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/stephane-lafleur-e009542",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-ptit-belliveau",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "P’tit Belliveau",
+    "fr": "P’tit Belliveau"
+   },
+   "desc": {
+    "en": "With Bombe",
+    "fr": "Avec Bombe"
+   },
+   "where": "Club Soda",
+   "start": "2027-06-17",
+   "end": "2027-06-17",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Jun 17 · 8 p.m.",
+    "fr": "Jeu. 17 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/p-tit-belliveau-e009251",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-suzane",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Suzane · Mouvement",
+    "fr": "Suzane · Mouvement"
+   },
+   "desc": {
+    "en": "Concert at the Francos",
+    "fr": "Concert aux Francos"
+   },
+   "where": "MTELUS",
+   "start": "2027-06-17",
+   "end": "2027-06-17",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Jun 17 · 8 p.m.",
+    "fr": "Jeu. 17 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "See official site",
+    "fr": "Voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/suzane-e009735",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-dumas",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Dumas · Piano voix diapos",
+    "fr": "Dumas · Piano voix diapos"
+   },
+   "desc": {
+    "en": "25 years of songs with piano and slides",
+    "fr": "25 ans de chansons avec piano et diapos"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-06-18",
+   "end": "2027-06-18",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jun 18 · 7 p.m.",
+    "fr": "Ven. 18 juin · 19 h"
+   },
+   "times": [
+    "19:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/dumas-e009543",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-meryl",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Meryl",
+    "fr": "Meryl"
+   },
+   "desc": {
+    "en": "Concert at the Francos",
+    "fr": "Concert aux Francos"
+   },
+   "where": "MTELUS",
+   "start": "2027-06-19",
+   "end": "2027-06-19",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 19 · 8 p.m.",
+    "fr": "Sam. 19 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/meryl-e009722",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-mandyspie",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Mandyspie",
+    "fr": "Mandyspie"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-18",
+   "end": "2027-02-18",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Feb 18 · 6 p.m.",
+    "fr": "Jeu. 18 févr. · 18 h"
+   },
+   "times": [
+    "18:00"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/mandyspie-e009668",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-gurafiku",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "GURAFIKU",
+    "fr": "GURAFIKU"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Place des Festivals",
+   "start": "2027-02-18",
+   "end": "2027-02-18",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Feb 18 · 7 p.m. & 9:45 p.m.",
+    "fr": "Jeu. 18 févr. · 19 h et 21 h 45"
+   },
+   "times": [
+    "19:00",
+    "21:45"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/gurafiku-e009632",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-l2b",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "L2B",
+    "fr": "L2B"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-18",
+   "end": "2027-02-18",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Feb 18 · 8:30 p.m.",
+    "fr": "Jeu. 18 févr. · 20 h 30"
+   },
+   "times": [
+    "20:30"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/l2b-e009616",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-paul-beaubrun",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Paul Beaubrun",
+    "fr": "Paul Beaubrun"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-19",
+   "end": "2027-02-19",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Feb 19 · 6 p.m.",
+    "fr": "Ven. 19 févr. · 18 h"
+   },
+   "times": [
+    "18:00"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/paul-beaubrun-e009614",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-vibe-benders",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Vibe benders",
+    "fr": "Vibe benders"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Place des Festivals",
+   "start": "2027-02-19",
+   "end": "2027-02-19",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Feb 19 · 7 p.m. & 9:45 p.m.",
+    "fr": "Ven. 19 févr. · 19 h et 21 h 45"
+   },
+   "times": [
+    "19:00",
+    "21:45"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/vibe-benders-e009621",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-kai",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "KAÏ",
+    "fr": "KAÏ"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-19",
+   "end": "2027-02-19",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Feb 19 · 8:30 p.m.",
+    "fr": "Ven. 19 févr. · 20 h 30"
+   },
+   "times": [
+    "20:30"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/kai-e009617",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-cassidy",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Lou-Adriane Cassidy · Triste Animal",
+    "fr": "Lou-Adriane Cassidy · Triste Animal"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Feb 20 · 8:30 p.m.",
+    "fr": "Sam. 20 févr. · 20 h 30"
+   },
+   "times": [
+    "20:30"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/lou-adriane-cassidy-e009622",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-aysanabee",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Aysanabee",
+    "fr": "Aysanabee"
+   },
+   "desc": {
+    "en": "Free show by a JUNO-winning Indigenous artist",
+    "fr": "Spectacle gratuit d’un artiste autochtone lauréat de prix JUNO"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Feb 21 · 5 p.m.",
+    "fr": "Dim. 21 févr. · 17 h"
+   },
+   "times": [
+    "17:00"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/aysanabee-e009623",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-niquay",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Laura Niquay",
+    "fr": "Laura Niquay"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Feb 21 · 7 p.m.",
+    "fr": "Dim. 21 févr. · 19 h"
+   },
+   "times": [
+    "19:00"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/laura-niquay-e009634",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-sarahmee",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Sarahmée",
+    "fr": "Sarahmée"
+   },
+   "desc": {
+    "en": "Free high-energy show with dancers",
+    "fr": "Spectacle gratuit, festif et dansant"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-25",
+   "end": "2027-02-25",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Feb 25 · 6 p.m.",
+    "fr": "Jeu. 25 févr. · 18 h"
+   },
+   "times": [
+    "18:00"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/sarahmee-e009635",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-bonne-famille",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Bonne Famille",
+    "fr": "Bonne Famille"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Place des Festivals",
+   "start": "2027-02-25",
+   "end": "2027-02-25",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Feb 25 · 7 p.m. & 9:45 p.m.",
+    "fr": "Jeu. 25 févr. · 19 h et 21 h 45"
+   },
+   "times": [
+    "19:00",
+    "21:45"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/bonne-famille-e009637",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-maureen",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Maureen",
+    "fr": "Maureen"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-25",
+   "end": "2027-02-25",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Feb 25 · 8:30 p.m.",
+    "fr": "Jeu. 25 févr. · 20 h 30"
+   },
+   "times": [
+    "20:30"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/maureen-e009638",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-sansregret",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Katrine Sansregret",
+    "fr": "Katrine Sansregret"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-26",
+   "end": "2027-02-26",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Feb 26 · 6 p.m.",
+    "fr": "Ven. 26 févr. · 18 h"
+   },
+   "times": [
+    "18:00"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/katrine-sansregret-e009639",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-jay-scott",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Jay Scott",
+    "fr": "Jay Scott"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-26",
+   "end": "2027-02-26",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Feb 26 · 8:30 p.m.",
+    "fr": "Ven. 26 févr. · 20 h 30"
+   },
+   "times": [
+    "20:30"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/jay-scott-e009640",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-bisaillon",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Alphonse Bisaillon",
+    "fr": "Alphonse Bisaillon"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Feb 28 · 4 p.m.",
+    "fr": "Dim. 28 févr. · 16 h"
+   },
+   "times": [
+    "16:00"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/alphonse-bisaillon-e009642",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-les-brules",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Les Brûlés",
+    "fr": "Les Brûlés"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Place des Festivals",
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Feb 28 · 5 p.m.",
+    "fr": "Dim. 28 févr. · 17 h"
+   },
+   "times": [
+    "17:00"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/les-brules-e009644",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-bottine-souriante",
+   "category": "free",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "La Bottine Souriante",
+    "fr": "La Bottine Souriante"
+   },
+   "desc": {
+    "en": "Free outdoor show",
+    "fr": "Spectacle extérieur gratuit"
+   },
+   "where": "Scène Loto-Québec, Place des Festivals",
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Feb 28 · 6:30 p.m.",
+    "fr": "Dim. 28 févr. · 18 h 30"
+   },
+   "times": [
+    "18:30"
+   ],
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/la-bottine-souriante-e009645",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-pier-luc-funk",
+   "category": "shows",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Pier-Luc Funk · Funk dans la jungle",
+    "fr": "Pier-Luc Funk · Funk dans la jungle"
+   },
+   "desc": {
+    "en": "Stage show in French; several nights already sold out",
+    "fr": "Spectacle en français; plusieurs soirs déjà complets"
+   },
+   "where": "Gesù",
+   "start": "2027-02-11",
+   "end": "2027-03-13",
+   "recurring": null,
+   "when": {
+    "en": "Feb 11 – Mar 13 · selected nights, 8 p.m.",
+    "fr": "11 févr. au 13 mars · certains soirs, 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · Feb 25–27 and Mar 4–6 sold out",
+    "fr": "Billets en vente · 25–27 févr. et 4–6 mars complets"
+   },
+   "min": null,
+   "tag": "selling",
+   "lang": "fr",
+   "url": "https://www.montrealenlumiere.com/fr/programmation/pier-luc-funk-e009567",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-lapointe",
+   "category": "music",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Pierre Lapointe · La forêt des cœurs abîmés",
+    "fr": "Pierre Lapointe · La forêt des cœurs abîmés"
+   },
+   "desc": {
+    "en": "Pierre Lapointe in the big hall of Place des Arts",
+    "fr": "Pierre Lapointe dans la grande salle de la Place des Arts"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-02-18",
+   "end": "2027-02-18",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Feb 18 · 8 p.m.",
+    "fr": "Jeu. 18 févr. · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": "fr",
+   "url": "https://www.montrealenlumiere.com/fr/programmation/pierre-lapointe-e009423",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-danza-cuba",
+   "category": "shows",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Danza Contemporánea de Cuba",
+    "fr": "Danza Contemporánea de Cuba"
+   },
+   "desc": {
+    "en": "Contemporary dance from Cuba, with Danse Danse",
+    "fr": "Danse contemporaine de Cuba, avec Danse Danse"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-02-23",
+   "end": "2027-02-27",
+   "recurring": null,
+   "when": {
+    "en": "Feb 23 – 27 · 8 p.m.",
+    "fr": "23 au 27 févr. · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/danza-contemporanea-de-cuba-e009589",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-kohlstedt",
+   "category": "music",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Martin Kohlstedt",
+    "fr": "Martin Kohlstedt"
+   },
+   "desc": {
+    "en": "Concert at Montréal en Lumière",
+    "fr": "Concert à Montréal en Lumière"
+   },
+   "where": "Le Studio TD",
+   "start": "2027-02-25",
+   "end": "2027-02-25",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Feb 25 · 8 p.m.",
+    "fr": "Jeu. 25 févr. · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/martin-kohlstedt-e009220",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-comment-debord",
+   "category": "music",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Comment debord · des fois danser",
+    "fr": "Comment debord · des fois danser"
+   },
+   "desc": {
+    "en": "Concert at Montréal en Lumière",
+    "fr": "Concert à Montréal en Lumière"
+   },
+   "where": "Le National",
+   "start": "2027-02-26",
+   "end": "2027-02-26",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Feb 26 · 8 p.m.",
+    "fr": "Ven. 26 févr. · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/comment-debord-e009183",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-kidjo",
+   "category": "music",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Angélique Kidjo",
+    "fr": "Angélique Kidjo"
+   },
+   "desc": {
+    "en": "Concert at Montréal en Lumière",
+    "fr": "Concert à Montréal en Lumière"
+   },
+   "where": "MTELUS",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Feb 27 · 7 p.m.",
+    "fr": "Sam. 27 févr. · 19 h"
+   },
+   "times": [
+    "19:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/angelique-kidjo-e009184",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-austra",
+   "category": "music",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Austra",
+    "fr": "Austra"
+   },
+   "desc": {
+    "en": "With Mother Tongues",
+    "fr": "Avec Mother Tongues"
+   },
+   "where": "Le Studio TD",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Feb 27 · 8 p.m.",
+    "fr": "Sam. 27 févr. · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/austra-e009347",
+   "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "enlumiere27-boisseau",
+   "category": "music",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Simon Boisseau",
+    "fr": "Simon Boisseau"
+   },
+   "desc": {
+    "en": "Concert at Montréal en Lumière",
+    "fr": "Concert à Montréal en Lumière"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Feb 28 · 4 p.m.",
+    "fr": "Dim. 28 févr. · 16 h"
+   },
+   "times": [
+    "16:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/simon-boisseau-e009292",
+   "added": "2026-12-12",
+   "image": null
   }
  ],
  "codes": [
@@ -1941,6 +4486,34 @@
   "Salle Wilfrid-Pelletier": [
    45.5086,
    -73.5668
+  ],
+  "Cinquième Salle": [
+   45.5079,
+   -73.5666
+  ],
+  "Club Soda": [
+   45.5106,
+   -73.5633
+  ],
+  "Gesù": [
+   45.5048,
+   -73.5672
+  ],
+  "Scène Loto-Québec": [
+   45.5083,
+   -73.5668
+  ],
+  "Place des Festivals": [
+   45.5083,
+   -73.5668
+  ],
+  "Le Studio TD": [
+   45.508,
+   -73.5673
+  ],
+  "Le National": [
+   45.5194,
+   -73.5575
   ]
  }
 }

@@ -49,7 +49,7 @@ def show_links(f):
             continue
         host = urlparse(page).netloc.replace("www.", "")
         if "--debug" in sys.argv:
-            paths = sorted({urlparse(urljoin(page, h)).path for h in HREF.findall(html) if urlparse(urljoin(page, h)).netloc.replace("www.", "") == host})
+            paths = sorted({urlparse(urljoin(page, h)).path for h in HREF.findall(html) if urlparse(urljoin(page, h)).netloc.replace("www.", "") == host and not SKIP.search(urljoin(page, h)) and not re.search(r"/(_next|_app|assets|static|images)/", urljoin(page, h))})
             print(f"DEBUG {f['key']} {page} status={status} bytes={len(html)} paths={len(paths)}: " + " ".join(paths[:70]))
         for h in HREF.findall(html):
             u = urljoin(page, h.strip()).split("#")[0].rstrip("/")

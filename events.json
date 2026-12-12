@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -79,8 +79,8 @@
     "fr": "Sam. et dim. · 13 h 30 et 15 h"
    },
    "price": {
-    "en": "Free",
-    "fr": "Gratuit"
+    "en": "Free entry, pay what you can · opening and closing concerts paid",
+    "fr": "Contribution volontaire · concerts d’ouverture et de clôture payants"
    },
    "tag": "free",
    "lang": null,
@@ -165,8 +165,8 @@
    "end": "2027-02-21",
    "recurring": null,
    "when": {
-    "en": "Until Feb 21",
-    "fr": "Jusqu’au 21 févr."
+    "en": "Until Feb 21 · closed Mon and Dec 24–25, Dec 31–Jan 1",
+    "fr": "Jusqu’au 21 févr. · fermé lun., 24–25 déc., 31 déc.–1er janv."
    },
    "price": {
     "en": "Free",
@@ -259,8 +259,8 @@
     "fr": "Jusqu’au 30 déc. · matinées moins chères"
    },
    "price": {
-    "en": "From $79",
-    "fr": "Dès 79 $"
+    "en": "From $79 · ages 18–34: 30% off",
+    "fr": "Dès 79 $ · 18–34 ans : 30 % de rabais"
    },
    "tag": "popular",
    "lang": null,
@@ -1267,16 +1267,16 @@
     "fr": "Come From Away"
    },
    "desc": {
-    "en": "Hit musical, extended until Dec 20",
-    "fr": "La comédie musicale à succès, prolongée jusqu’au 20 déc."
+    "en": "Hit musical, extended until Dec 22",
+    "fr": "La comédie musicale à succès, prolongée jusqu’au 22 déc."
    },
    "where": "Segal Centre",
    "start": "2026-11-22",
-   "end": "2026-12-20",
+   "end": "2026-12-22",
    "recurring": null,
    "when": {
-    "en": "Until Dec 20",
-    "fr": "Jusqu’au 20 déc."
+    "en": "Until Dec 22",
+    "fr": "Jusqu’au 22 déc."
    },
    "price": {
     "en": "See site",
@@ -1425,19 +1425,19 @@
    "end": "2026-12-17",
    "recurring": null,
    "when": {
-    "en": "Dec 4–17 · almost sold out",
-    "fr": "4–17 déc. · presque complet"
+    "en": "Dec 4–17 · sold out except Dec 12 matinee",
+    "fr": "4–17 déc. · complet sauf le 12 déc. en après-midi"
    },
    "price": {
-    "en": "Almost sold out · $49.75–107.75 (Dec 11: few seats left)",
-    "fr": "Presque complet · 49,75–107,75 $ (11 déc. : quelques places)"
+    "en": "Sold out · a few seats Dec 12 at 3 p.m. ($93.50)",
+    "fr": "Complet · quelques places le 12 déc. à 15 h (93,50 $)"
    },
    "tag": "soldout",
    "lang": "fr",
    "url": "https://www.placedesarts.com/en/event/janette",
    "added": "2026-12-07",
    "image": null,
-   "min": 49.75
+   "min": 93.5
   },
   {
    "id": "osm-lalo-debussy",

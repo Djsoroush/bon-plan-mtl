@@ -1,0 +1,35 @@
+name: Festival watch
+
+# Free daily check of the main festivals' pages (no AI). New shows go to festivals/pending.json,
+# which the "Bon Plan MTL festival watch" AI task reads each morning.
+on:
+  schedule:
+    - cron: "5 10 * * *"      # every day, about 5 a.m. in Montreal (before the AI task at 6:20)
+  workflow_dispatch:
+  push:
+    branches: [festivals]     # test runs on the festivals branch only print (no commit)
+    paths: ["scripts/watch_festivals.py", "festivals/watch.json", ".github/workflows/festival-watch.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check festival pages
+        run: |
+          if [ "${{ github.ref_name }}" = "main" ]; then python scripts/watch_festivals.py; else python scripts/watch_festivals.py --dry-run; fi
+      - name: Save changes
+        if: github.ref_name == 'main'
+        run: |
+          git config user.name "bonplan-bot"
+          git config user.email "bonplan-bot@users.noreply.github.com"
+          git add festivals/state.json festivals/pending.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Festival watch: $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done

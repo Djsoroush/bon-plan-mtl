@@ -1,0 +1,17 @@
+{
+  "_note": "Festivals the free daily check watches (scripts/watch_festivals.py). pages = where its shows are listed; pattern (optional) = which links count as shows. ids = this festival's ids in events.json (empty until it is added).",
+  "festivals": [
+    {"key": "jazzfest", "name": "Festival International de Jazz de Montréal", "when": "late June – early July", "site": "https://montrealjazzfest.com/en/",
+     "pages": ["https://montrealjazzfest.com/fr/programmation/artistes"], "pattern": "/programmation/[a-z0-9-]+-e\\d+", "ids": ["jazzfest-2027"]},
+    {"key": "francos", "name": "Les Francos de Montréal", "when": "June", "site": "https://francosmontreal.com/", "pages": ["https://francosmontreal.com/"], "ids": []},
+    {"key": "justforlaughs", "name": "Just for Laughs", "when": "July", "site": "https://hahaha.com/en", "pages": ["https://hahaha.com/en"], "ids": []},
+    {"key": "osheaga", "name": "Osheaga", "when": "early August", "site": "https://osheaga.com/en", "pages": ["https://osheaga.com/en"], "ids": []},
+    {"key": "igloofest", "name": "Igloofest", "when": "January – February", "site": "https://igloofest.ca/en/", "pages": ["https://igloofest.ca/en/"], "ids": ["igloofest-2027"]},
+    {"key": "enlumiere", "name": "Montréal en Lumière", "when": "February – March", "site": "https://www.montrealenlumiere.com/", "pages": ["https://www.montrealenlumiere.com/"], "ids": []},
+    {"key": "nuitsdafrique", "name": "Festival International Nuits d'Afrique", "when": "July", "site": "https://festivalnuitsdafrique.com/", "pages": ["https://festivalnuitsdafrique.com/"], "ids": []},
+    {"key": "mural", "name": "MURAL Festival", "when": "June", "site": "https://muralfestival.com/", "pages": ["https://muralfestival.com/"], "ids": []},
+    {"key": "fantasia", "name": "Fantasia International Film Festival", "when": "July – August", "site": "https://fantasiafestival.com/", "pages": ["https://fantasiafestival.com/"], "ids": []},
+    {"key": "popmontreal", "name": "POP Montréal", "when": "September", "site": "https://popmontreal.com/", "pages": ["https://popmontreal.com/"], "ids": []},
+    {"key": "fierte", "name": "Fierté Montréal", "when": "August", "site": "https://fiertemontreal.com/", "pages": ["https://fiertemontreal.com/"], "ids": []}
+  ]
+}

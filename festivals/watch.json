@@ -1,5 +1,5 @@
 {
-  "_note": "Festivals the free daily check watches (scripts/watch_festivals.py). pages = where its shows are listed; pattern (optional) = which links count as shows. ids = this festival's ids in events.json (empty until it is added).",
+  "_note": "Festivals the free daily check watches (scripts/watch_festivals.py). pages = where its shows are listed; pattern = which links count as shows; check: \"weekly\" = the page needs a browser, so the AI festival task checks it once a week instead. ids = this festival's ids in events.json (empty until it is added).",
   "festivals": [
     {
       "key": "jazzfest",
@@ -20,7 +20,7 @@
       "when": "June",
       "site": "https://francosmontreal.com/",
       "pages": [
-        "https://francosmontreal.com/en/program"
+        "https://francosmontreal.com/fr/programmation/artistes"
       ],
       "ids": [],
       "pattern": "-e\\d+$"
@@ -31,10 +31,10 @@
       "when": "July",
       "site": "https://hahaha.com/en",
       "pages": [
-        "https://hahaha.com/en",
-        "https://hahaha.com/en/shows"
+        "https://hahaha.com/en/public/shows-247/"
       ],
-      "ids": []
+      "ids": [],
+      "pattern": "/detail/shows/"
     },
     {
       "key": "osheaga",
@@ -42,10 +42,10 @@
       "when": "early August",
       "site": "https://osheaga.com/en",
       "pages": [
-        "https://osheaga.com/en/lineup",
-        "https://osheaga.com/en/line-up"
+        "https://osheaga.com/en/lineup"
       ],
-      "ids": []
+      "ids": [],
+      "check": "weekly"
     },
     {
       "key": "igloofest",
@@ -53,13 +53,12 @@
       "when": "January – February",
       "site": "https://igloofest.ca/en/",
       "pages": [
-        "https://igloofest.ca/en/",
         "https://igloofest.ca/en/festival"
       ],
       "ids": [
         "igloofest-2027"
       ],
-      "pattern": "/festival/"
+      "pattern": "/(artists|events|festival)/[^/]+"
     },
     {
       "key": "enlumiere",
@@ -67,7 +66,7 @@
       "when": "February – March",
       "site": "https://www.montrealenlumiere.com/",
       "pages": [
-        "https://www.montrealenlumiere.com/en/program"
+        "https://www.montrealenlumiere.com/fr/programmation/artistes"
       ],
       "ids": [],
       "pattern": "-e\\d+$"
@@ -92,7 +91,8 @@
       "pages": [
         "https://muralfestival.com/en"
       ],
-      "ids": []
+      "ids": [],
+      "check": "weekly"
     },
     {
       "key": "fantasia",
@@ -100,11 +100,10 @@
       "when": "July – August",
       "site": "https://fantasiafestival.com/",
       "pages": [
-        "https://fantasiafestival.com/en/agenda",
         "https://fantasiafestival.com/en"
       ],
       "ids": [],
-      "pattern": "/(film|films|program|programme|event|events|agenda)/"
+      "pattern": "/festival-20\\d\\d/"
     },
     {
       "key": "popmontreal",
@@ -112,11 +111,10 @@
       "when": "September",
       "site": "https://popmontreal.com/",
       "pages": [
-        "https://popmontreal.com/artists",
         "https://popmontreal.com/calendar"
       ],
       "ids": [],
-      "pattern": "/(artists|events)/[^/]+"
+      "pattern": "/events/[^/]+"
     },
     {
       "key": "fierte",
@@ -124,10 +122,10 @@
       "when": "August",
       "site": "https://fiertemontreal.com/",
       "pages": [
-        "https://fiertemontreal.com/en",
-        "https://fiertemontreal.com/en/program"
+        "https://fiertemontreal.com/en"
       ],
-      "ids": []
+      "ids": [],
+      "pattern": "/festival-20\\d\\d/"
     }
   ]
 }

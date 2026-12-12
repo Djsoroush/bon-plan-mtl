@@ -68,6 +68,10 @@ def main():
     pending = json.loads(PENDING.read_text(encoding="utf-8")) if PENDING.exists() else {"festivals": []}
     report = []
     for f in watch:
+        if f.get("check") == "weekly":  # needs a browser: the AI festival task checks it on Saturdays
+            state[f["key"]] = {"checked": TODAY, "readable": False, "count": 0, "links": [], "notes": ["checked by the AI task on Saturdays"], "unreadable_since": None}
+            report.append(f"{f['key']:14} (the AI task checks it on Saturdays)")
+            continue
         links, notes = show_links(f)
         old = state.get(f["key"], {})
         prev = set(old.get("links", []))

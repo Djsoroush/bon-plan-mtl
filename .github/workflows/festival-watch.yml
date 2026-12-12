@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - name: Check festival pages
         run: |
-          if [ "${{ github.ref_name }}" = "main" ]; then python scripts/watch_festivals.py; else python scripts/watch_festivals.py --dry-run; fi
+          if [ "${{ github.ref_name }}" = "main" ]; then python scripts/watch_festivals.py; else python scripts/watch_festivals.py --dry-run --debug; fi
       - name: Save changes
         if: github.ref_name == 'main'
         run: |

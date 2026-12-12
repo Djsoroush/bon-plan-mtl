@@ -433,16 +433,29 @@ footer .wrap{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bot
 }
 
 /* ---------- Festivals row, festival page, My plan, add to calendar ---------- */
-.frow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px}
-.frow::-webkit-scrollbar{display:none}
-.fcard{flex:0 0 min(420px,86%);scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
-.fcard .fart{position:relative;height:190px;background:var(--fc,var(--soft))}
+/* Festivals section: sunny band with bunting and confetti (light), navy with confetti (dark) */
+#fests.fx-band{position:relative;margin:28px 0 8px;background:var(--fxbg);background-size:var(--fxsize,auto)}
+#fests.fx-band::before{content:'';position:absolute;left:0;right:0;top:0;height:40px;background:var(--fxtop) repeat-x;background-position:center top}
+#fests.fx-band .wrap{padding-top:56px;padding-bottom:34px}
+#fests.fx-band h2{color:var(--fxh,var(--ink))}
+#fests.fx-band .fsub{display:block;color:var(--fxsub,var(--muted))}
+#fests.fx-band .fcard{border-color:transparent;box-shadow:0 8px 24px rgba(21,23,28,.16)}
+#fests.fx-sunny{--fxbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220'%3E%3Crect x='20' y='30' width='12' height='6' rx='2' fill='%232E8B8B' opacity='.55' transform='rotate(30 20 30)'/%3E%3Crect x='140' y='18' width='12' height='6' rx='2' fill='%23C2410C' opacity='.55' transform='rotate(-20 140 18)'/%3E%3Crect x='210' y='80' width='12' height='6' rx='2' fill='%231F6FB2' opacity='.55' transform='rotate(60 210 80)'/%3E%3Crect x='70' y='120' width='12' height='6' rx='2' fill='%238E2C48' opacity='.55' transform='rotate(-40 70 120)'/%3E%3Crect x='180' y='170' width='12' height='6' rx='2' fill='%23F2C14E' opacity='.55' transform='rotate(15 180 170)'/%3E%3Crect x='30' y='190' width='12' height='6' rx='2' fill='%232E8B8B' opacity='.55' transform='rotate(70 30 190)'/%3E%3Crect x='110' y='70' width='12' height='6' rx='2' fill='%23C2410C' opacity='.55' transform='rotate(10 110 70)'/%3E%3Crect x='240' y='140' width='12' height='6' rx='2' fill='%231F6FB2' opacity='.55' transform='rotate(-60 240 140)'/%3E%3C/svg%3E") repeat,#FFF3D1;--fxtop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='40'%3E%3Cpath d='M0 4Q48 18 96 4Q144 18 192 4' fill='none' stroke='%2315171C' stroke-width='2'/%3E%3Cpath d='M5 7.9 h22 l-11 24z' fill='%23F2C14E'/%3E%3Cpath d='M37 11.0 h22 l-11 24z' fill='%232E8B8B'/%3E%3Cpath d='M69 7.9 h22 l-11 24z' fill='%23C2410C'/%3E%3Cpath d='M101 7.9 h22 l-11 24z' fill='%231F6FB2'/%3E%3Cpath d='M133 11.0 h22 l-11 24z' fill='%238E2C48'/%3E%3Cpath d='M165 7.9 h22 l-11 24z' fill='%23F2C14E'/%3E%3C/svg%3E");--fxh:#15171C;--fxsub:#4A505A}
+:root[data-theme="dark"] #fests.fx-sunny{--fxbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220'%3E%3Crect x='20' y='30' width='12' height='6' rx='2' fill='%235CC2C2' opacity='.55' transform='rotate(30 20 30)'/%3E%3Crect x='140' y='18' width='12' height='6' rx='2' fill='%23F08A4B' opacity='.55' transform='rotate(-20 140 18)'/%3E%3Crect x='210' y='80' width='12' height='6' rx='2' fill='%237FB7F0' opacity='.55' transform='rotate(60 210 80)'/%3E%3Crect x='70' y='120' width='12' height='6' rx='2' fill='%23FF7AA8' opacity='.55' transform='rotate(-40 70 120)'/%3E%3Crect x='180' y='170' width='12' height='6' rx='2' fill='%23F2C14E' opacity='.55' transform='rotate(15 180 170)'/%3E%3Crect x='30' y='190' width='12' height='6' rx='2' fill='%235CC2C2' opacity='.55' transform='rotate(70 30 190)'/%3E%3Crect x='110' y='70' width='12' height='6' rx='2' fill='%23F08A4B' opacity='.55' transform='rotate(10 110 70)'/%3E%3Crect x='240' y='140' width='12' height='6' rx='2' fill='%237FB7F0' opacity='.55' transform='rotate(-60 240 140)'/%3E%3C/svg%3E") repeat,#16263A;--fxtop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='40'%3E%3Cpath d='M0 4Q48 18 96 4Q144 18 192 4' fill='none' stroke='%23C9CDD4' stroke-width='2'/%3E%3Cpath d='M5 7.9 h22 l-11 24z' fill='%23F2C14E'/%3E%3Cpath d='M37 11.0 h22 l-11 24z' fill='%235CC2C2'/%3E%3Cpath d='M69 7.9 h22 l-11 24z' fill='%23F08A4B'/%3E%3Cpath d='M101 7.9 h22 l-11 24z' fill='%237FB7F0'/%3E%3Cpath d='M133 11.0 h22 l-11 24z' fill='%23FF7AA8'/%3E%3Cpath d='M165 7.9 h22 l-11 24z' fill='%23F2C14E'/%3E%3C/svg%3E");--fxh:#F2EDE4;--fxsub:#C9CDD4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #fests.fx-sunny{--fxbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220'%3E%3Crect x='20' y='30' width='12' height='6' rx='2' fill='%235CC2C2' opacity='.55' transform='rotate(30 20 30)'/%3E%3Crect x='140' y='18' width='12' height='6' rx='2' fill='%23F08A4B' opacity='.55' transform='rotate(-20 140 18)'/%3E%3Crect x='210' y='80' width='12' height='6' rx='2' fill='%237FB7F0' opacity='.55' transform='rotate(60 210 80)'/%3E%3Crect x='70' y='120' width='12' height='6' rx='2' fill='%23FF7AA8' opacity='.55' transform='rotate(-40 70 120)'/%3E%3Crect x='180' y='170' width='12' height='6' rx='2' fill='%23F2C14E' opacity='.55' transform='rotate(15 180 170)'/%3E%3Crect x='30' y='190' width='12' height='6' rx='2' fill='%235CC2C2' opacity='.55' transform='rotate(70 30 190)'/%3E%3Crect x='110' y='70' width='12' height='6' rx='2' fill='%23F08A4B' opacity='.55' transform='rotate(10 110 70)'/%3E%3Crect x='240' y='140' width='12' height='6' rx='2' fill='%237FB7F0' opacity='.55' transform='rotate(-60 240 140)'/%3E%3C/svg%3E") repeat,#16263A;--fxtop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='40'%3E%3Cpath d='M0 4Q48 18 96 4Q144 18 192 4' fill='none' stroke='%23C9CDD4' stroke-width='2'/%3E%3Cpath d='M5 7.9 h22 l-11 24z' fill='%23F2C14E'/%3E%3Cpath d='M37 11.0 h22 l-11 24z' fill='%235CC2C2'/%3E%3Cpath d='M69 7.9 h22 l-11 24z' fill='%23F08A4B'/%3E%3Cpath d='M101 7.9 h22 l-11 24z' fill='%237FB7F0'/%3E%3Cpath d='M133 11.0 h22 l-11 24z' fill='%23FF7AA8'/%3E%3Cpath d='M165 7.9 h22 l-11 24z' fill='%23F2C14E'/%3E%3C/svg%3E");--fxh:#F2EDE4;--fxsub:#C9CDD4}}
+#fests.fx-band .fcard{box-shadow:0 8px 24px rgba(0,0,0,.22)}
+@media (max-width:700px){#fests.fx-band .wrap{padding-top:50px;padding-bottom:26px} #fests .fsub{font-size:14px}}
+
+.frow{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:2px 2px 6px}
+.fcard{min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.fcard .fart{position:relative;height:140px;background:var(--fc,var(--soft))}
 .fcard .fart .pthumb,.fcard .fart svg{display:block;width:100%;height:100%}
 .fcard .fart::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--fc)}
-.fcard .fbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px}
-.fcard b{font-family:var(--serif);font-size:22px;line-height:1.15}
-.fcard .meta{font-size:14px;color:var(--muted)}
-.fcard .cnt{font-size:14px;font-weight:700;color:var(--accent)}
+.fcard .fbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.fcard b{font-family:var(--serif);font-size:19px;line-height:1.15}
+.fcard .meta{font-size:13px;color:var(--muted)}
+.fcard .cnt{font-size:13px;font-weight:700;color:var(--accent)}
+.fcard .badges .badge.fest{display:none}
 .fcard:hover b{text-decoration:underline}
 .badge.fest{background:var(--fc,var(--accent));text-decoration:none;position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px}
 .badge.fest::before{content:'';width:7px;height:7px;border-radius:50%;background:#FFFFFF;opacity:.9}
@@ -505,8 +518,13 @@ a.badge.fest:hover{filter:brightness(1.1)}
 @media (max-width:700px){
   .card .pacts{display:flex;flex-direction:column;gap:6px;position:relative;z-index:2;flex:0 0 40px}
   .card .pacts .pshare,.card .pacts .psave{display:flex;width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);align-items:center;justify-content:center;padding:0}
-  .fcard .fart{height:150px}
-  .fcard b{font-size:19px}
+  .frow{grid-template-columns:1fr 1fr;gap:10px}
+  .fcard{border-radius:14px}
+  .fcard .fart{height:96px}
+  .fcard .fbody{padding:9px 10px 11px;gap:3px}
+  .fcard b{font-size:15px}
+  .fcard .meta,.fcard .cnt{font-size:12px}
+  .fcard .badges .badge{font-size:11px;padding:3px 7px}
   .fsrow .tm{flex-basis:62px;font-size:12px}
   .fsrow .ftag{display:none}
   .cv-day.fest::after{height:4px}
@@ -615,11 +633,12 @@ button.cv-fchip[aria-pressed="true"] .ck{background:var(--fc);border-color:var(-
     </div>
   </section>
 
-  <section class="block" id="fests" hidden>
-    <div class="wrap">
+  <section class="block fx-band fx-sunny" id="fests" hidden>
+    <div class="wrap"><div class="fbox">
       <h2 data-t="navFest"></h2>
+      <p class="fsub" id="festSub"></p>
       <div class="frow" id="festList"></div>
-    </div>
+    </div></div>
   </section>
 
   <section class="block" id="up">
@@ -1258,6 +1277,7 @@ var CORE = (function () {
     var X = t().fx, list = fests().filter(function (f) { return CORE.diff(CORE.parse(f.end), TODAY) >= 0; }).sort(function (a, b) { return a.start.localeCompare(b.start); });
     var sec = document.getElementById('fests'), nav = document.getElementById('navFest');
     sec.hidden = !list.length; if (nav) nav.hidden = !list.length;
+    var sub = document.getElementById('festSub'); if (sub) sub.textContent = X.festHint;
     document.getElementById('festList').replaceChildren.apply(document.getElementById('festList'), list.map(function (f) {
       var st = festStatus(f), all = festShows(f), np = all.filter(function (e) { return e.tag; }).length;
       var a = h('a', { class: 'fcard', id: 'fe-' + f.id, href: festLink(f), style: '--fc:' + festColor(f) }, [

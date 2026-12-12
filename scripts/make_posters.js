@@ -147,12 +147,92 @@ S.djDeck = (x, y, s = 1) => g(x, y, s, 0, `<rect x="-170" y="-70" width="340" he
   `<path d="M-160 -34H160" stroke="#FF7AA8" stroke-width="4"/>`);
 S.lasers = (x, y, cols, n = 9) => Array.from({ length: n }, (_, i) => { const a = Math.PI * (.08 + .84 * i / (n - 1)), c = cols[i % cols.length]; return `<path d="M${x} ${y}L${x - Math.cos(a) * 1200} ${y - Math.sin(a) * 1200}" stroke="${c}" stroke-width="6" opacity=".7" stroke-linecap="round"/>`; }).join('');
 
+// ---------- Dec 2026 symbols (circus tent, Spanish fan, deco city, rose window, Irish dancers, crafts, skating) ----------
+S.bigTop = (x, y, s = 1) => { const n = 10, w = 520; let roof = '', wall = '';
+  for (let i = 0; i < n; i++) { const a = -w / 2 + i * w / n, b = a + w / n; roof += `<path d="M${a} -190L0 -400L${b} -190Z" fill="${i % 2 ? C.cream : C.red}"/>`; wall += `<rect x="${a}" y="-190" width="${w / n}" height="190" fill="${i % 2 ? C.red : C.cream}"/>`; }
+  return g(x, y, s, 0, wall + roof + `<path d="M${-w / 2 - 20} -190Q${-w / 4} -150 0 -190T${w / 2 + 20} -190" fill="none" stroke="${C.yellow}" stroke-width="16" stroke-linecap="round"/>` +
+    [-w / 2, -w / 4, 0, w / 4, w / 2].map((k) => `<circle cx="${k}" cy="-176" r="10" fill="${C.yellow}"/>`).join('') +
+    `<path d="M-70 0V-110Q0 -150 70 -110V0Z" fill="${C.ink}"/><path d="M-70 -110Q-30 -60 -70 0ZM70 -110Q30 -60 70 0Z" fill="${C.red}"/><path d="M0 -400V-460" stroke="${C.cream}" stroke-width="6"/><path d="M0 -460l56 16l-56 16z" fill="${C.yellow}"/>`); };
+S.hoop = (x, y, r, top = 0) => `<path d="M${x} ${top}V${y - r}" stroke="${C.cream}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${C.yellow}" stroke-width="12"/><circle cx="${x}" cy="${y - r}" r="8" fill="${C.cream}"/>`;
+S.fan = (x, y, s = 1, rot = 0, col = C.red) => { const n = 12, r = 200;
+  let full = `<path d="M0 0L${Math.cos(Math.PI * 1.1) * r} ${Math.sin(Math.PI * 1.1) * r}A${r} ${r} 0 0 1 ${Math.cos(Math.PI * 1.9) * r} ${Math.sin(Math.PI * 1.9) * r}Z" fill="${col}"/>`;
+  for (let i = 0; i < n; i++) { const a = Math.PI * (1.1 + .8 * (i + .5) / n); full += `<path d="M0 0L${Math.cos(a) * r} ${Math.sin(a) * r}" stroke="#000" stroke-opacity=".22" stroke-width="5"/>`; }
+  for (let i = 0; i <= 24; i++) { const a = Math.PI * (1.1 + .8 * i / 24); full += `<circle cx="${Math.cos(a) * (r + 6)}" cy="${Math.sin(a) * (r + 6)}" r="9" fill="${C.cream}"/>`; }
+  full += `<path d="M${Math.cos(Math.PI * 1.25) * 120} ${Math.sin(Math.PI * 1.25) * 120}A120 120 0 0 1 ${Math.cos(Math.PI * 1.75) * 120} ${Math.sin(Math.PI * 1.75) * 120}" fill="none" stroke="${C.yellow}" stroke-width="12"/>`;
+  return g(x, y, s, rot, full + `<rect x="-10" y="-6" width="20" height="70" rx="6" fill="#6B3E26"/><circle r="14" fill="${C.yellow}"/>`); };
+S.castanets = (x, y, s = 1) => g(x, y, s, 0, `<path d="M-30 -60q30 -30 60 0" stroke="${C.red}" stroke-width="6" fill="none"/><ellipse cx="-26" cy="0" rx="44" ry="54" fill="#7A3E17" transform="rotate(-14 -26 0)"/><ellipse cx="30" cy="4" rx="44" ry="54" fill="#A0522D" transform="rotate(14 30 4)"/><ellipse cx="30" cy="4" rx="16" ry="20" fill="#000" opacity=".15"/>`);
+S.sun = (x, y, r, col = C.yellow) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>` + Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8; return `<path d="M${x + Math.cos(a) * r * 1.2} ${y + Math.sin(a) * r * 1.2}L${x + Math.cos(a) * r * (i % 2 ? 1.45 : 1.65)} ${y + Math.sin(a) * r * (i % 2 ? 1.45 : 1.65)}" stroke="${col}" stroke-width="12" stroke-linecap="round"/>`; }).join('');
+S.tiles = (y, c1, c2) => { let s = `<rect x="-400" y="${y}" width="1600" height="100" fill="${c1}"/>`; for (let i = -8; i < 24; i++) s += `<path d="M${i * 60} ${y}L${i * 60 + 30} ${y + 25}L${i * 60} ${y + 50}L${i * 60 - 30} ${y + 25}Z" fill="${c2}"/>`; return s; };
+S.decoCity = (R, y, cols) => { let s = '', x = -420; while (x < 1220) { const w = 70 + R() * 70, h = 170 + R() * 260, c = cols[Math.floor(R() * cols.length)];
+  s += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${c}"/><rect x="${x + w * .15}" y="${y - h - 40}" width="${w * .7}" height="40" fill="${c}"/><rect x="${x + w * .32}" y="${y - h - 80}" width="${w * .36}" height="40" fill="${c}"/><path d="M${x + w / 2} ${y - h - 80}V${y - h - 130}" stroke="${c}" stroke-width="6"/>`;
+  for (let yy = y - h + 20; yy < y - 30; yy += 34) for (let xx = x + 12; xx < x + w - 16; xx += 22) if (R() < .45) s += `<rect x="${xx}" y="${yy}" width="10" height="16" fill="${C.yellow}" opacity=".8"/>`;
+  x += w + 6; } return s; };
+S.filmReel = (x, y, r, col = C.cream) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><circle cx="${x}" cy="${y}" r="${r * .86}" fill="${C.ink}"/>` + Array.from({ length: 6 }, (_, i) => { const a = i * Math.PI / 3; return `<circle cx="${x + Math.cos(a) * r * .52}" cy="${y + Math.sin(a) * r * .52}" r="${r * .2}" fill="${col}"/>`; }).join('') + `<circle cx="${x}" cy="${y}" r="${r * .16}" fill="${col}"/><circle cx="${x}" cy="${y}" r="${r * .06}" fill="${C.ink}"/>`;
+S.filmStrip = (pts, col = C.ink) => { const d = 'M' + pts.map((p) => p.join(' ')).join('L'); let s = `<path d="${d}" stroke="${col}" stroke-width="70" fill="none" stroke-linejoin="round"/>`;
+  s += `<path d="${d}" stroke="${C.cream}" stroke-width="8" fill="none" stroke-dasharray="10 14" transform="translate(0 -24)"/><path d="${d}" stroke="${C.cream}" stroke-width="8" fill="none" stroke-dasharray="10 14" transform="translate(0 24)"/>`;
+  return s + `<path d="${d}" stroke="#DDE6EA" stroke-width="26" fill="none" stroke-dasharray="44 12" opacity=".55"/>`; };
+S.searchlight = (x, y, rot, col = C.cream) => `<path d="M${x} ${y}L${x - 40} ${y - 900}H${x + 40}Z" fill="${col}" opacity=".13" transform="rotate(${rot} ${x} ${y})"/>`;
+S.roseWindow = (x, y, r) => { const cols = [C.blue, C.red, C.yellow, C.teal, C.plum, C.orange]; let s = `<circle cx="${x}" cy="${y}" r="${r + 22}" fill="#C9BFAE"/><circle cx="${x}" cy="${y}" r="${r}" fill="${C.ink}"/>`;
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, px = x + Math.cos(a) * r * .7, py = y + Math.sin(a) * r * .7; s += `<circle cx="${px}" cy="${py}" r="${r * .18}" fill="${cols[i % cols.length]}"/>`; }
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6; s += `<ellipse cx="${x + Math.cos(a) * r * .3}" cy="${y + Math.sin(a) * r * .3}" rx="${r * .18}" ry="${r * .1}" fill="${cols[(i + 2) % cols.length]}" transform="rotate(${a * 180 / Math.PI} ${x + Math.cos(a) * r * .3} ${y + Math.sin(a) * r * .3})"/>`; }
+  return s + `<circle cx="${x}" cy="${y}" r="${r * .14}" fill="${C.yellow}"/>`; };
+S.gothicWall = (y, col, inner) => `<rect x="-400" y="0" width="1600" height="${y}" fill="${col}"/><path d="M130 ${y}V260Q130 80 400 20Q670 80 670 260V${y}Z" fill="${inner}"/>` +
+  [-260, 940].map((cx) => `<path d="M${cx - 70} ${y}V240Q${cx - 70} 140 ${cx} 110Q${cx + 70} 140 ${cx + 70} 240V${y}Z" fill="${inner}"/>`).join('');
+S.irishDancer = (x, y, s = 1, col = C.ink, dress = C.green, kick = 1) => g(x, y, s, 0, `<g transform="scale(${kick} 1)">` +
+  `<path d="M-8 -150L-12 -8" stroke="${col}" stroke-width="16" stroke-linecap="round"/><ellipse cx="-4" cy="-4" rx="20" ry="9" fill="${C.ink}"/>` +
+    `<path d="M-30 -320H30L58 -150H-58Z" fill="${dress}"/><path d="M-58 -150H58L54 -166H-54Z" fill="${C.yellow}"/><circle cx="0" cy="-260" r="16" fill="${C.yellow}"/><circle cx="-26" cy="-200" r="9" fill="${C.cream}"/><circle cx="26" cy="-200" r="9" fill="${C.cream}"/>` +
+  `<path d="M-30 -312L-36 -170M30 -312L36 -170" stroke="${col}" stroke-width="13" stroke-linecap="round"/>` +
+  `<path d="M14 -160L74 -214L112 -186" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="118" cy="-182" rx="20" ry="9" fill="${C.ink}" transform="rotate(30 118 -182)"/>` +
+  `<rect x="-11" y="-346" width="22" height="30" fill="${col}"/><circle cx="0" cy="-372" r="28" fill="${col}"/><path d="M-28 -380q-14 30 -6 60M28 -380q14 30 6 60" stroke="${col}" stroke-width="12" stroke-linecap="round" fill="none"/></g>`);
+S.bodhran = (x, y, s = 1, rot = -10) => g(x, y, s, rot, `<circle r="110" fill="#8A5A3B"/><circle r="96" fill="${C.cream}"/><circle r="96" fill="none" stroke="${C.ink}" stroke-width="3" opacity=".25"/><path d="M-40 -20q40 -50 80 0q-40 50 -80 0z" fill="${C.green}" opacity=".85"/><circle r="12" fill="${C.green}"/><g transform="rotate(40)"><rect x="-8" y="-200" width="16" height="170" rx="8" fill="#6B3E26"/><circle cy="-200" r="14" fill="#6B3E26"/><circle cy="-30" r="14" fill="#6B3E26"/></g>`);
+S.stageBoards = (y, c1, c2) => `<rect x="-400" y="${y}" width="1600" height="100" fill="${c1}"/>` + Array.from({ length: 30 }, (_, i) => `<path d="M${-400 + i * 60} ${y}V${y + 100}" stroke="${c2}" stroke-width="4"/>`).join('') + `<rect x="-400" y="${y}" width="1600" height="8" fill="${C.yellow}" opacity=".6"/>`;
+S.vase = (x, y, s = 1, col = C.teal, band = C.cream) => g(x, y, s, 0, `<path d="M-30 -230H30V-200Q90 -150 80 -70Q70 0 0 0Q-70 0 -80 -70Q-90 -150 -30 -200Z" fill="${col}"/><rect x="-40" y="-244" width="80" height="18" rx="8" fill="${col}"/><path d="M-82 -100H82" stroke="${band}" stroke-width="12"/><path d="M-70 -70l20 -14l20 14l20 -14l20 14l20 -14l20 14l20 -14" stroke="${band}" stroke-width="6" fill="none"/>`);
+S.jug = (x, y, s = 1, col = C.orange) => g(x, y, s, 0, `<ellipse cx="0" cy="-60" rx="70" ry="62" fill="${col}"/><rect x="-26" y="-150" width="52" height="50" fill="${col}"/><path d="M-30 -150h60l10 -12h-80z" fill="${col}"/><path d="M60 -110q50 0 40 50q-6 26 -36 30" stroke="${col}" stroke-width="16" fill="none"/><path d="M-68 -60h136" stroke="${C.cream}" stroke-width="8" stroke-dasharray="16 10"/>`);
+S.bowl = (x, y, s = 1, col = C.yellow) => g(x, y, s, 0, `<path d="M-90 -60H90Q86 0 0 0Q-86 0 -90 -60Z" fill="${col}"/><ellipse cx="0" cy="-60" rx="90" ry="14" fill="#000" opacity=".15"/><path d="M-60 -36h120" stroke="${C.cream}" stroke-width="6"/>`);
+S.yarn = (x, y, r, col = C.plum) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>` + [-.5, -.15, .2, .55].map((k) => `<path d="M${x - r * .9} ${y + k * r}Q${x} ${y + k * r - r * .5} ${x + r * .9} ${y + k * r}" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none"/>`).join('') + `<path d="M${x + r * .7} ${y + r * .7}q40 30 10 60q-20 20 20 40" stroke="${col}" stroke-width="6" fill="none"/><path d="M${x - r * .8} ${y - r * 1.1}L${x + r * .2} ${y - r * .3}M${x - r * .5} ${y - r * 1.25}L${x + r * .4} ${y - r * .2}" stroke="#C9CDD4" stroke-width="6" stroke-linecap="round"/>`;
+S.quilt = (x, y, w, h, cols) => { let s = `<path d="M${x - 20} ${y}H${x + w + 20}" stroke="#6B3E26" stroke-width="10" stroke-linecap="round"/>`; const n = 4, m = Math.round(n * h / w), cw = w / n, ch = h / m;
+  for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const cx = x + i * cw, cy = y + j * ch, a = cols[(i + j) % cols.length], b = cols[(i + j + 2) % cols.length]; s += `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="${a}"/><path d="M${cx} ${cy + ch}L${cx + cw} ${cy}V${cy + ch}Z" fill="${b}"/>`; }
+  return s + `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${C.cream}" stroke-width="6" stroke-dasharray="10 8"/>`; };
+S.craftTable = (x0, x1, y, col = '#8A5A3B') => `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="22" rx="4" fill="${col}"/><rect x="${x0}" y="${y + 22}" width="${x1 - x0}" height="70" fill="${C.cream}"/><path d="M${x0} ${y + 22}${Array.from({ length: Math.ceil((x1 - x0) / 40) }, () => 'q20 26 40 0').join('')}" fill="${C.red}"/>`;
+S.skate = (x, y, s = 1, rot = 0, col = C.cream) => g(x, y, s, rot, `<path d="M-60 -200H10Q20 -120 30 -90Q110 -80 120 -40Q124 -14 100 -10H-70Q-74 -110 -60 -200Z" fill="${col}"/><path d="M-62 -60H118" stroke="${C.ink}" stroke-width="8" opacity=".25"/>` + [-180, -155, -130, -105].map((k) => `<path d="M-30 ${k}l40 10" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>`).join('') +
+  `<rect x="-50" y="-10" width="12" height="30" fill="#9AA3AF"/><rect x="80" y="-10" width="12" height="30" fill="#9AA3AF"/><path d="M-90 20H120Q140 20 140 6" stroke="#C9CDD4" stroke-width="10" fill="none" stroke-linecap="round"/>`);
+S.skater = (x, y, s = 1, col = C.ink, scarf = C.red, flip = 1) => g(x, y, s, 0, `<g transform="scale(${flip} 1)"><path d="M0 -170L-40 -10" stroke="${col}" stroke-width="22" stroke-linecap="round"/><path d="M0 -170L70 -80L110 -110" stroke="${col}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` +
+  `<path d="M-62 -2H-10M90 -122l40 -12" stroke="#C9CDD4" stroke-width="7" stroke-linecap="round"/><path d="M10 -300Q-10 -230 0 -170" stroke="${col}" stroke-width="44" stroke-linecap="round" fill="none"/><path d="M10 -280L-80 -230M14 -280L100 -310" stroke="${col}" stroke-width="15" stroke-linecap="round"/>` +
+  `<circle cx="22" cy="-350" r="27" fill="${col}"/><path d="M-4 -362a26 26 0 0 1 52 0Z" fill="${scarf}"/><circle cx="22" cy="-392" r="10" fill="${C.cream}"/><path d="M0 -318h40M8 -318l-40 30" stroke="${scarf}" stroke-width="14" stroke-linecap="round"/></g>`);
+
 // ---------- scenes: rules from title/description -> drawing ----------
 // Each scene: k = regex tested on title (EN+FR) + description; pal = background/band pairs (variants);
 // floor = [y, colour] extended under the drawing on cards; stars/snow = decorations for card edges;
 // sides = colour that fills the card's left/right edges; mirror = can be flipped for variety.
 const P = (bg, band) => ({ bg, band });
 const SCENES = [
+  { id: 'cirquemusic', k: /cirque du soleil/i, pal: [P(C.navy, '#121429'), P('#2B2140', '#211833')], stars: C.yellow, floor: [600, C.wine],
+    draw: (R) => sky(R, C.yellow, 10, 260) + S.spot(400, 0, 640, 600, C.cream) + S.bigTop(400, 600, 1.05) + S.hoop(640, 200, 56) + S.hoop(160, 150, 40) +
+      `<ellipse cx="400" cy="630" rx="700" ry="50" fill="${C.wine}"/><rect x="-400" y="600" width="1600" height="60" fill="${C.wine}"/><ellipse cx="400" cy="606" rx="560" ry="18" fill="${C.yellow}" opacity=".5"/>` +
+      S.violin(150, 560, .72, -18) + S.trumpet(600, 520, .55, -24) + S.note(250, 300, .8, C.cream) + S.note(560, 110, .7, C.yellow) },
+  { id: 'iberian', k: /lalo|ibéri|iberian/i, pal: [P('#7A2E1E', '#5A2016'), P(C.wine, '#3E0D18')], floor: [580, '#B5652A'],
+    draw: (R) => S.sun(160, 140, 58) + S.tiles(580, '#B5652A', '#D98A4A') + S.fan(560, 330, .95, 12, C.red) + S.violin(300, 500, 1, -14, '#A0522D') + S.bow(330, 360, .6, 40) +
+      S.castanets(640, 540, .9) + S.rose(470, 470, .55, C.red, 30) + S.note(700, 160, .8, C.cream) + S.note(110, 380, .7, C.yellow) },
+  { id: 'metropolis', k: /metropolis/i, pal: [P('#1A2233', '#121827')], stars: C.cream, floor: [600, C.ink],
+    draw: (R) => sky(R, C.cream, 7, 160) + S.searchlight(200, 600, -24, C.yellow) + S.searchlight(620, 600, 20, C.cream) +
+      S.decoCity(R, 600, ['#3A4560', '#46546E', '#2C354B']) + `<rect x="-400" y="300" width="1600" height="14" fill="#5B6B86"/><rect x="-400" y="600" width="1600" height="60" fill="${C.ink}"/>` +
+      S.filmStrip([[-60, 470], [880, 430]]) + S.filmReel(580, 480, 110) + S.violin(200, 560, .75, -22) + S.note(420, 150, .8, C.yellow) },
+  { id: 'midnightmass', k: /messe de minuit|midnight mass/i, pal: [P(C.navy, '#121429')], stars: C.yellow, floor: [600, '#3B2A1A'],
+    draw: (R) => sky(R, C.yellow, 12, 300) + S.gothicWall(600, '#4A4338', '#24263F') + star(400, 70, 26, C.yellow) + S.roseWindow(400, 220, 120) +
+      `<rect x="-400" y="600" width="1600" height="60" fill="#3B2A1A"/>` + S.candles(400, 600, 5, .8) + S.violin(205, 520, .72, -16) + S.violin(595, 520, .72, 16, '#A0522D') + S.note(300, 380, .7, C.cream) + S.note(510, 400, .7, C.yellow) },
+  { id: 'riverdance', k: /riverdance/i, pal: [P('#173F33', '#102E25'), P(C.navy, '#121429')], stars: C.yellow, floor: [590, '#6B3E26'], mirror: true,
+    draw: (R) => sky(R, C.yellow, 6, 140) + S.spot(400, 0, 700, 590, C.cream) + S.stageBoards(590, '#8A5A3B', '#6B3E26') +
+      S.bodhran(110, 220, .55, -12) + [[150, C.green], [300, C.teal], [450, C.green], [600, C.teal]].map(([x, d]) => S.irishDancer(x, 590, .85, C.ink, d, 1)).join('') + S.note(700, 160, .8, C.cream) + S.note(560, 110, .6, C.yellow) },
+  { id: 'craftfair', k: /métiers d.art|craft fair/i, pal: [P(C.plum, '#6E2238'), P('#14323A', '#0E262C')], snow: true, floor: [600, C.cream], mirror: true,
+    draw: (R) => S.snow(R, 14) + S.stringLights(-50, 850, 40, 30, [C.yellow, C.cream, C.orange]) + S.waves(420, '#2F6F9C', '#25597D') +
+      S.quilt(80, 140, 200, 250, [C.yellow, C.teal, C.orange, C.cream]) + S.quilt(520, 160, 160, 200, [C.red, C.cream, C.blue, C.yellow]) +
+      S.craftTable(-60, 860, 500) + S.vase(170, 500, .85, C.teal) + S.jug(350, 500, .9, C.orange) + S.bowl(500, 500, .8, C.yellow) + S.vase(640, 500, .6, C.blue, C.yellow) + S.yarn(740, 470, 30, C.red) +
+      `<rect x="-400" y="592" width="1600" height="70" fill="${C.cream}"/>` },
+  { id: 'outdoorrink', k: /esplanade tranquille/i, pal: [P('#173A5E', '#102A45')], snow: true, floor: [600, C.glass],
+    draw: (R) => S.snow(R, 18) + S.stringLights(-50, 850, 60, 40, [C.yellow, C.red, C.teal, C.cream]) + `<g transform="translate(0 -150)">${S.skyline()}</g>` +
+      `<rect x="-400" y="520" width="1600" height="140" fill="${C.glass}"/><rect x="-400" y="508" width="1600" height="16" fill="${C.cream}"/><rect x="-400" y="520" width="1600" height="6" fill="${C.red}"/>` +
+      `<path d="M60 600q120 -30 260 -10M420 620q140 -20 300 0" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>` +
+      S.skater(270, 600, .8, C.ink, C.red) + S.skater(520, 610, .7, C.navy, C.yellow, -1) + S.skate(680, 300, .55, 10, C.cream) + `<path d="M660 196L690 102L716 196" stroke="${C.cream}" stroke-width="5" fill="none"/>` },
   { id: 'cinderella', k: /cinderella|cendrillon/i, pal: [P(C.purple, '#211833')], stars: C.yellow, floor: [590, C.teal],
     draw: (R) => sky(R, C.yellow, 10, 300) + S.clock(560, 190, 150) + `<g transform="translate(0 -350)">${S.stairs(C.teal, C.teal2)}</g>` + S.pumpkin(680, 372, .9) + S.pointeShoe(160, 530) + `<path d="M470 330C440 400 420 450 400 470" fill="none" stroke="${C.yellow}" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/>` },
   { id: 'nutcracker', k: /nutcracker|casse-noisette/i, pal: [P('#14323A', '#0E262C')], snow: true, floor: [610, C.cream],

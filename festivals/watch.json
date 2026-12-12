@@ -22,7 +22,9 @@
       "pages": [
         "https://francosmontreal.com/fr/programmation/artistes"
       ],
-      "ids": [],
+      "ids": [
+        "francos-2027"
+      ],
       "pattern": "-e\\d+$"
     },
     {
@@ -66,9 +68,12 @@
       "when": "February – March",
       "site": "https://www.montrealenlumiere.com/",
       "pages": [
-        "https://www.montrealenlumiere.com/fr/programmation/artistes"
+        "https://www.montrealenlumiere.com/fr/programmation/artistes",
+        "https://www.montrealenlumiere.com/fr/programmation/artistes?categorie=spectacles"
       ],
-      "ids": [],
+      "ids": [
+        "enlumiere-2027"
+      ],
       "pattern": "-e\\d+$"
     },
     {

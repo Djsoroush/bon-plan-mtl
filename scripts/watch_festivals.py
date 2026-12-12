@@ -3,6 +3,7 @@
 For each festival in festivals/watch.json it opens its pages, collects the links that look like shows
 (its own "pattern", or a general one), and compares them with yesterday's list in festivals/state.json.
 New show links (or a festival page that changed a lot) are added to festivals/pending.json.
+On the first check of a festival that is not on the site yet, the shows already listed are queued too.
 The "Bon Plan MTL festival watch" AI task reads pending.json every morning: if it is empty it stops
 at once (no work, almost no usage); otherwise it adds or updates only those festivals, then empties it.
 
@@ -83,6 +84,8 @@ def main():
         new = sorted(set(links) - prev) if (readable and old.get("links")) else []
         gone = len(prev - set(links)) if readable else 0
         first = readable and not old.get("links")
+        if first and not f.get("ids"):  # not on the site yet: queue what is already announced, don't count it as seen
+            new = links
         report.append(f"{f['key']:14} {'ok ' if readable else 'N/A'} {len(links):4} links  +{len(new)} -{gone}{'  (first check)' if first else ''}  {'; '.join(notes)}")
         if new or (gone >= 5 and gone >= len(prev) // 3):
             item = next((p for p in pending["festivals"] if p["key"] == f["key"]), None)

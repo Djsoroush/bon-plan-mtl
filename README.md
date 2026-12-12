@@ -56,7 +56,7 @@ and every event has its **own original poster**, drawn automatically in the site
 ## 🎪 Festivals
 
 <p align="center"><img src="docs/screenshot-festivals.png" alt="The Jazz Fest festival page with its poster, deals and every show by day on a computer; the same page on a phone; and the Festivals row in French" width="100%"></p>
-<p align="center"><img src="docs/screenshot-calendar-festival.png" alt="The calendar in June 2027 with the Jazz Fest band under its days and a Picks | All switch; a festival show's page on a phone with ♡, Share and Add to calendar" width="100%"></p>
+<p align="center"><img src="docs/screenshot-calendar-festival.png" alt="The calendar in June 2027 with the Jazz Fest band under its days and the Jazz Fest chip switched on to show all its shows; a festival show's page on a phone with ♡, Share and Add to calendar" width="100%"></p>
 
 ## ♡ My plan and Add to calendar
 

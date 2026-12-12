@@ -30,6 +30,7 @@ and every event has its **own original poster**, drawn automatically in the site
 |---|---|
 | 🎟️ **Hand-picked events** | Ballet, opera, orchestras, jazz, rock, theatre, markets and free events — only good-value or special ones. |
 | 🎪 **Festivals** | Festivals (Jazz Fest, Igloofest…) get their own **Festivals** row above “Coming up”, with a countdown (“Starts in 196 days”). Each one opens a **festival page** (`/f/<id>`, shareable) with its poster, dates, deals and **every show, grouped by day** — switch between *All*, *Our picks* and *My plan*. Only the tagged picks also appear in the main list, with a coloured festival badge, so one big festival never floods it. One hand-drawn poster per festival covers all its shows (each in its own colours). |
+| 🔭 **Festival watch** | A free check every morning (GitHub, no AI) reads the program pages of the main festivals — Jazz Fest, Francos, Igloofest, Montréal en Lumière, Nuits d'Afrique, Fantasia, POP Montréal and Fierté — and spots new shows. Only when something changed does a small AI task add or update **just those shows**, months before the festival (dates, early-bird passes, then the lineup). Just for Laughs, Osheaga and MURAL need a browser, so the AI task checks them on Saturdays. The list is `festivals/watch.json`. |
 | ♡ **My plan** | A ♡ on every event and festival show saves it to **My plan** (a chip next to the categories). It mixes regular events and festival shows in one personal list and calendar. Nothing to sign up for: it stays on the device. |
 | 📆 **Add to calendar** | Every event page has **Add to calendar**: iPhone, Mac or Outlook (an `.ics` file) or Google Calendar, with the right time, place and a link back to the event. In My plan, **Add all to my calendar** puts every saved event in one go. |
 | 💸 **The best deal for each** | Free, student, 18–34 and 35-and-under prices, promo codes, sales and a yearly list of *sale dates*. |
@@ -88,6 +89,8 @@ get the same poster. The logo line sits at exactly the same place on every one.
 flowchart LR
     A["🤖 Update assistant<br/>Mon · Wed · Fri"] -->|"checks official sites + festival lineups,<br/>adds up to 5 events (a festival = 1)"| B["events.json"]
     T["🎫 Ticketmaster script<br/>(GitHub Action, daily)"] --> B
+    W["🔭 Festival watch<br/>(GitHub Action, daily, free)"] -->|"new shows on a festival page"| FW["🎪 Festival task<br/>(AI, only when needed)"]
+    FW --> B
     B --> C["⚙️ GitHub Action<br/>(free, no AI)"]
     C --> D["🎨 Posters + card drawings<br/>+ Instagram stories"]
     C --> E["🔗 Link-preview pictures<br/>(EN · FR · WhatsApp)"]
@@ -106,6 +109,8 @@ flowchart LR
 - **Saturday review.** Once a week an AI task checks the whole site and the week's data, sends Soroush a
   short text report, and starts the poster artist (Opus) only if art is missing or for the monthly seasonal
   symbols (2–3 months ahead).
+- **Festivals are watched every day for free.** A GitHub check compares each festival's program page with
+  yesterday's; an AI task runs only when there are new shows (it stops at once otherwise).
 - **Festivals count as one.** A new festival is 1 of the 5 new events per run, and all its announced shows come
   with it. Only its tagged picks reach the main list; the rest wait on its festival page.
 - **No database, no build step.** One HTML file, one JSON file and four small Cloudflare functions.
@@ -130,6 +135,8 @@ Plain **HTML, CSS and JavaScript** (no framework) · **Cloudflare Pages** + Page
 | `manifest.webmanifest` | Lets the site open like an app after "Add to Home Screen". |
 | `robots.txt` | Asks search engines not to list the site (link-preview bots are allowed, so shared links show a preview). |
 | `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens that event's page on the site and gives WhatsApp, Facebook, X etc. a preview with the event's picture, title, date, place and price (square picture for WhatsApp). |
+| `festivals/watch.json` | The festivals the daily festival watch follows (their program pages). `festivals/state.json` = what it saw last; `festivals/pending.json` = new shows waiting for the festival task. |
+| `scripts/watch_festivals.py` | The free daily festival check (run by `.github/workflows/festival-watch.yml`). |
 | `functions/f/[id].js` | Shared festival links (`/f/<festival id>`): opens that festival's page and gives link previews the festival's poster, dates and number of shows. |
 | `functions/cal/[id].js` | “Add to calendar” files: `/cal/<event id>` for one event, `/cal/plan?ids=…` for everything in My plan (`.ics`, for iPhone, Mac and Outlook). |
 | `og.png` | The general picture shown in link previews (homepage, or events without their own picture). |

@@ -31,10 +31,10 @@
       "when": "July",
       "site": "https://hahaha.com/en",
       "pages": [
-        "https://hahaha.com/en/public/shows-247/"
+        "https://hahaha.com/en"
       ],
       "ids": [],
-      "pattern": "/detail/shows/"
+      "check": "weekly"
     },
     {
       "key": "osheaga",

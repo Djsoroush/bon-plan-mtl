@@ -93,6 +93,30 @@ Festival:
 - A new festival needs **one** poster drawing for all its shows: `check_posters.js` lists it as
   `fest-<id>` until the poster artist adds a scene with `fest: '<id>'` (see `POSTER_ARTIST.md`).
 
+## Festival watch (the "Bon Plan MTL festival watch" task)
+
+Every morning a free GitHub check (`scripts/watch_festivals.py`, list in `festivals/watch.json`) opens each
+main festival's program page and compares its show links with yesterday's (`festivals/state.json`). New
+links go to **`festivals/pending.json`**. The festival task then:
+
+1. Reads `festivals/pending.json`. If `festivals` is empty (and it is not Saturday) → stop: nothing to do.
+2. For each pending festival, open its `site` and each `new_links` page (WebFetch; WebSearch on that domain if
+   refused) and follow **Festivals** above:
+   - Festival not in `events.json` yet and its **dates are announced** → add it to `festivals` (with deals such
+     as early-bird passes), even before the lineup ("Lineup coming soon" in `desc`), then add the shows.
+   - New shows → add them (each with its own page). Tag the best ones. No 5-per-run limit for festival shows.
+   - Changed shows (price now shown, sold out, new date, extra show) → update them.
+   - Links that are not shows (news, merch, a year-round club night) → ignore.
+3. Put the festival's id in `ids` in `festivals/watch.json` when you add a new festival.
+4. Empty the list: `{"festivals": [], "updated": "<today>"}` in `festivals/pending.json`.
+5. **Saturdays only:** also check the festivals marked `"check": "weekly"` in `festivals/watch.json` (their pages
+   need a browser) and any whose `festivals/state.json` entry has `"readable": false` for 3+ days: search
+   their site / news for new dates, lineup announcements, ticket on-sales and early-bird deals.
+6. Run `python3 scripts/check_events.py`, commit `events.json` + `festivals/` ("Festival watch: Jazz Fest +4
+   shows"), push. If a new festival has no poster drawing, start the poster artist (as the daily update does).
+
+The Mon/Wed/Fri update does **not** touch `festivals/pending.json`.
+
 ## Share pictures (automatic)
 
 Every event gets its own link-preview picture in `og/` (made by `scripts/make_share_images.js`).

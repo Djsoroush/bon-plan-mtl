@@ -147,6 +147,34 @@ S.djDeck = (x, y, s = 1) => g(x, y, s, 0, `<rect x="-170" y="-70" width="340" he
   `<path d="M-160 -34H160" stroke="#FF7AA8" stroke-width="4"/>`);
 S.lasers = (x, y, cols, n = 9) => Array.from({ length: n }, (_, i) => { const a = Math.PI * (.08 + .84 * i / (n - 1)), c = cols[i % cols.length]; return `<path d="M${x} ${y}L${x - Math.cos(a) * 1200} ${y - Math.sin(a) * 1200}" stroke="${c}" stroke-width="6" opacity=".7" stroke-linecap="round"/>`; }).join('');
 
+// ---------- festival symbols (Francos, Montréal en Lumière) ----------
+S.ferrisWheel = (x, y, r, s = 1, cols = [C.red, C.yellow, C.teal, C.orange, '#FF7AA8', C.cream]) => g(x, y, s, 0,
+  `<path d="M-${r * .62} ${r * 1.18}L0 0L${r * .62} ${r * 1.18}" stroke="#C9CDD4" stroke-width="16" fill="none" stroke-linejoin="round"/><rect x="-${r * .8}" y="${r * 1.14}" width="${r * 1.6}" height="16" rx="6" fill="#9AA3AF"/>` +
+  `<circle r="${r * 1.12}" fill="${C.yellow}" opacity=".08"/><circle r="${r}" fill="none" stroke="#DDE6EA" stroke-width="10"/><circle r="${r * .86}" fill="none" stroke="#C9CDD4" stroke-width="4"/>` +
+  Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<path d="M0 0L${Math.cos(a) * r} ${Math.sin(a) * r}" stroke="#C9CDD4" stroke-width="4"/>`; }).join('') +
+  Array.from({ length: 36 }, (_, i) => { const a = i * Math.PI / 18; return `<circle cx="${Math.cos(a) * r}" cy="${Math.sin(a) * r}" r="6" fill="${cols[i % cols.length]}"/>`; }).join('') +
+  Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6 + .26, gx = Math.cos(a) * r, gy = Math.sin(a) * r, c = cols[i % cols.length]; return `<path d="M${gx} ${gy}V${gy + 18}" stroke="#9AA3AF" stroke-width="4"/><path d="M${gx - 24} ${gy + 18}H${gx + 24}V${gy + 46}Q${gx + 24} ${gy + 56} ${gx + 14} ${gy + 56}H${gx - 14}Q${gx - 24} ${gy + 56} ${gx - 24} ${gy + 46}Z" fill="${c}"/><rect x="${gx - 16}" y="${gy + 24}" width="32" height="12" rx="3" fill="${C.cream}" opacity=".85"/>`; }).join('') +
+  `<circle r="${r * .14}" fill="${C.yellow}"/><circle r="${r * .06}" fill="${C.ink}"/>`);
+S.lightArch = (x, y, w, h, col) => { const d = `M${x - w / 2} ${y}V${y - h + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w / 2} ${y - h + w / 2}V${y}`;
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="40" opacity=".18"/><path d="${d}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="4" opacity=".6" stroke-dasharray="2 16" stroke-linecap="round"/>`; };
+S.zipline = (x0, y0, x1, y1, t = .45, col = C.red) => { const x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+  return `<path d="M${x0} ${y0}L${x1} ${y1}" stroke="${C.cream}" stroke-width="4" opacity=".8"/><circle cx="${x}" cy="${y}" r="9" fill="#9AA3AF"/><path d="M${x} ${y}L${x} ${y + 34}" stroke="${C.ink}" stroke-width="4"/>` +
+    `<circle cx="${x}" cy="${y + 46}" r="14" fill="${C.ink}"/><path d="M${x - 14} ${y + 46}a14 14 0 0 1 28 0Z" fill="${col}"/><circle cx="${x}" cy="${y + 30}" r="6" fill="${C.cream}"/><path d="M${x} ${y + 58}V${y + 100}M${x} ${y + 100}l-16 34M${x} ${y + 100}l20 30M${x} ${y + 66}l-22 -28M${x} ${y + 66}l22 -28" stroke="${C.ink}" stroke-width="10" stroke-linecap="round"/><path d="M${x - 10} ${y + 62}h28" stroke="${col}" stroke-width="8" stroke-linecap="round"/>`; };
+S.bunting = (x0, x1, y, sag, cols) => { let s = `<path d="M${x0} ${y}Q${(x0 + x1) / 2} ${y + sag * 2} ${x1} ${y}" fill="none" stroke="${C.cream}" stroke-width="3"/>`; const n = 14;
+  for (let i = 1; i < n; i++) { const t = i / n, xx = x0 + (x1 - x0) * t, yy = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * (y + sag * 2) + t * t * y; s += `<path d="M${xx - 18} ${yy}H${xx + 18}L${xx} ${yy + 38}Z" fill="${cols[i % cols.length]}"/>`; } return s; };
+S.setSun = (x, y, r, col = C.yellow, bg = C.plum) => `<circle cx="${x}" cy="${y}" r="${r * 1.35}" fill="${col}" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>` +
+  [.25, .45, .62, .78].map((k, i) => `<rect x="${x - r}" y="${y + r * k - r * .3}" width="${r * 2}" height="${6 + i * 4}" fill="${bg}"/>`).join('');
+S.accordion = (x, y, s = 1, rot = 0, col = C.red) => g(x, y, s, rot, `<rect x="-110" y="-90" width="60" height="180" rx="10" fill="${col}"/><rect x="50" y="-90" width="60" height="180" rx="10" fill="${col}"/>` +
+  [-100, -80, -60].map((k) => [-60, -30, 0, 30, 60].map((j) => `<circle cx="${k + 20}" cy="${j}" r="7" fill="${C.cream}"/>`).join('')).join('') +
+  `<rect x="58" y="-80" width="24" height="160" rx="4" fill="${C.cream}"/>${[-60, -30, 0, 30, 60].map((j) => `<rect x="70" y="${j - 6}" width="12" height="12" fill="${C.ink}"/>`).join('')}` +
+  `<path d="M-50 -84${Array.from({ length: 5 }, () => 'l10 168l10 -168').join('')}V84${Array.from({ length: 5 }, () => 'l-10 -168l-10 168').join('')}Z" fill="${C.ink}"/>` +
+  Array.from({ length: 10 }, (_, i) => `<path d="M${-50 + i * 10 + 5} -80V80" stroke="${C.cream}" stroke-width="3" opacity=".55"/>`).join('') +
+  `<path d="M-50 -84H50M-50 84H50" stroke="${C.yellow}" stroke-width="8"/>`);
+S.folkGuitar = (x, y, s = 1, rot = -20, col = '#D9A43A') => g(x, y, s, rot, `<rect x="-14" y="-400" width="28" height="280" fill="#6B3E26"/>${[-370, -340, -310, -280, -250, -220, -190, -160].map((k) => `<rect x="-14" y="${k}" width="28" height="3" fill="${C.cream}" opacity=".6"/>`).join('')}` +
+  `<path d="M-24 -470H24L20 -396H-20Z" fill="#6B3E26"/>${[-455, -435, -415].map((k) => `<circle cx="-30" cy="${k}" r="7" fill="${C.cream}"/><circle cx="30" cy="${k}" r="7" fill="${C.cream}"/>`).join('')}` +
+  `<path d="M0 -150C60 -150 78 -110 70 -70C64 -40 54 -30 60 0C70 40 110 60 104 120C98 180 50 200 0 200C-50 200 -98 180 -104 120C-110 60 -70 40 -60 0C-54 -30 -64 -40 -70 -70C-78 -110 -60 -150 0 -150Z" fill="${col}"/>` +
+  `<circle cy="10" r="38" fill="${C.ink}"/><circle cy="10" r="46" fill="none" stroke="#7A3E17" stroke-width="6"/><rect x="-40" y="110" width="80" height="14" rx="4" fill="#6B3E26"/><path d="M-6 -460V116M-2 -460V116M2 -460V116M6 -460V116" stroke="${C.cream}" stroke-width="1.5"/>`);
+
 // ---------- Dec 2026 symbols (circus tent, Spanish fan, deco city, rose window, Irish dancers, crafts, skating) ----------
 S.bigTop = (x, y, s = 1) => { const n = 10, w = 520; let roof = '', wall = '';
   for (let i = 0; i < n; i++) { const a = -w / 2 + i * w / n, b = a + w / n; roof += `<path d="M${a} -190L0 -400L${b} -190Z" fill="${i % 2 ? C.cream : C.red}"/>`; wall += `<rect x="${a}" y="-190" width="${w / n}" height="190" fill="${i % 2 ? C.red : C.cream}"/>`; }
@@ -332,6 +360,17 @@ const SCENES = [
   { id: 'igloofest', fest: 'igloofest-2027', k: /$^/, pal: [P('#1F1A3D', '#16122D'), P(C.navy, '#121429')], snow: true, floor: [600, '#DCE8F0'],
     draw: (R) => S.lasers(400, 330, ['#FF7AA8', C.teal, C.yellow, '#7FD4FF'], 9) + S.snow(R, 18) + S.igloo(400, 520, 1.05) + S.djDeck(400, 560, .8) +
       `<rect x="-400" y="580" width="1600" height="80" fill="#DCE8F0"/>` + S.crowd(R, 9, 640, ['#2B2F55', '#3A2E5A', '#4A3F78'], [C.red, C.teal, C.yellow, C.orange, '#FF7AA8']) },
+  { id: 'francos', fest: 'francos-2027', k: /$^/, pal: [P(C.plum, '#6E2238'), P('#7A2E1E', '#5A2016'), P('#3A2E5A', '#2A2142')], stars: C.yellow, floor: [600, C.ink], mirror: true,
+    draw: (R) => sky(R, C.yellow, 6, 120) + S.setSun(400, 330, 170, C.yellow, 'rgba(0,0,0,.22)') + S.bunting(-40, 840, 30, 40, [C.blue, C.cream, C.yellow, C.cream]) +
+      S.bubble(24, 250, 124, 64, C.cream) + S.note(84, 302, .36, C.plum) + S.bubble(570, 120, 160, 74, C.yellow, -1) + S.note(640, 182, .42, C.ink) + S.bubble(600, 250, 110, 56, C.teal) +
+      `<rect x="40" y="510" width="720" height="90" fill="#2A2D35"/><rect x="40" y="510" width="720" height="10" fill="${C.yellow}"/>` + S.spot(400, 0, 300, 520, C.cream) +
+      S.folkGuitar(200, 400, .62, -16) + S.mic(400, 340, .95, C.yellow) + S.accordion(610, 430, .62, 8, C.blue) +
+      S.crowd(R, 9, 642, [C.ink, '#2A2D35', '#1F2330']) },
+  { id: 'enlumiere', fest: 'enlumiere-2027', k: /$^/, pal: [P(C.navy, '#121429'), P('#1F1A3D', '#16122D'), P('#14323A', '#0E262C')], snow: true, floor: [600, C.cream],
+    draw: (R) => S.snow(R, 18) + S.zipline(-20, 30, 820, 140, .85, C.orange) + S.ferrisWheel(250, 300, 190, .95) +
+      S.lightArch(560, 600, 300, 380, '#FF7AA8') + S.lightArch(560, 600, 230, 310, C.yellow) + S.lightArch(560, 600, 160, 240, '#7FD4FF') +
+      `<rect x="-400" y="590" width="1600" height="70" fill="${C.cream}"/><ellipse cx="560" cy="596" rx="190" ry="10" fill="${C.yellow}" opacity=".4"/>` +
+      S.crowd(R, 9, 650, ['#2B2F55', '#3A2E5A', '#1F2330'], [C.orange, C.teal, C.cream, C.red]) },
   // ---- general genres (used when nothing more specific matches) ----
   { id: 'ballet', k: /ballet/i, pal: [P(C.purple, '#211833'), P('#3A2E5A', '#2A2142')], stars: C.yellow, floor: [600, C.teal], mirror: true,
     draw: (R) => sky(R, C.yellow, 10, 400) + S.spot(400, 0, 460, 620, C.cream) + S.pointeShoe(260, 590, 1.4) + `<rect x="-400" y="600" width="1600" height="60" fill="${C.teal}"/>` },

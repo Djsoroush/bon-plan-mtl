@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -3360,6 +3360,37 @@
    "lang": null,
    "url": "https://francosmontreal.com/fr/programmation/meryl-e009722",
    "added": "2026-12-12",
+   "image": null
+  },
+  {
+   "id": "francos27-claude-dubois",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Claude Dubois",
+    "fr": "Claude Dubois"
+   },
+   "desc": {
+    "en": "Quebec music legend live at the Francos",
+    "fr": "Une légende de la chanson québécoise aux Francos"
+   },
+   "where": "Place des Arts",
+   "start": "2027-06-19",
+   "end": "2027-06-19",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 19",
+    "fr": "Sam. 19 juin"
+   },
+   "price": {
+    "en": "On sale Dec 18 · see official site",
+    "fr": "En vente dès le 18 déc. · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/claude-dubois-e009739",
+   "added": "2026-12-13",
    "image": null
   },
   {

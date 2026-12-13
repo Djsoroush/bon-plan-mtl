@@ -1,6 +1,6 @@
 {
  "jazzfest": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": true,
   "count": 32,
   "links": [
@@ -41,12 +41,13 @@
   "unreadable_since": null
  },
  "francos": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": true,
-  "count": 11,
+  "count": 12,
   "links": [
    "https://francosmontreal.com/fr/programmation/carbonne-e009578",
    "https://francosmontreal.com/fr/programmation/celebrer-gilles-vigneault-au-coeur-du-pays-e009185",
+   "https://francosmontreal.com/fr/programmation/claude-dubois-e009739",
    "https://francosmontreal.com/fr/programmation/dumas-e009543",
    "https://francosmontreal.com/fr/programmation/emile-proulx-cloutier-e009212",
    "https://francosmontreal.com/fr/programmation/meryl-e009722",
@@ -61,7 +62,7 @@
   "unreadable_since": null
  },
  "justforlaughs": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": false,
   "count": 0,
   "links": [],
@@ -71,7 +72,7 @@
   "unreadable_since": null
  },
  "osheaga": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": false,
   "count": 0,
   "links": [],
@@ -81,7 +82,7 @@
   "unreadable_since": null
  },
  "igloofest": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": true,
   "count": 22,
   "links": [
@@ -112,7 +113,7 @@
   "unreadable_since": null
  },
  "enlumiere": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": true,
   "count": 29,
   "links": [
@@ -150,7 +151,7 @@
   "unreadable_since": null
  },
  "nuitsdafrique": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": true,
   "count": 18,
   "links": [
@@ -177,7 +178,7 @@
   "unreadable_since": null
  },
  "mural": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": false,
   "count": 0,
   "links": [],
@@ -187,7 +188,7 @@
   "unreadable_since": null
  },
  "fantasia": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": true,
   "count": 13,
   "links": [
@@ -209,14 +210,13 @@
   "unreadable_since": null
  },
  "popmontreal": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": true,
-  "count": 9,
+  "count": 8,
   "links": [
    "https://popmontreal.com/events/dark-sky-society-as-above-so-below",
    "https://popmontreal.com/events/la-force",
    "https://popmontreal.com/events/melissa-auf-der-maur-bass-womb-room",
-   "https://popmontreal.com/events/puces-pop-hivernale-dec-11",
    "https://popmontreal.com/events/puces-pop-hivernale-dec-12",
    "https://popmontreal.com/events/puces-pop-hivernale-dec-13",
    "https://popmontreal.com/events/puces-pop-hivernale-dec-18",
@@ -227,7 +227,7 @@
   "unreadable_since": null
  },
  "fierte": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "readable": true,
   "count": 10,
   "links": [

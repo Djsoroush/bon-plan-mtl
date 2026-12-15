@@ -1,6 +1,6 @@
 {
  "jazzfest": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": true,
   "count": 32,
   "links": [
@@ -41,7 +41,7 @@
   "unreadable_since": null
  },
  "francos": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": true,
   "count": 12,
   "links": [
@@ -62,7 +62,7 @@
   "unreadable_since": null
  },
  "justforlaughs": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": false,
   "count": 0,
   "links": [],
@@ -72,7 +72,7 @@
   "unreadable_since": null
  },
  "osheaga": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": false,
   "count": 0,
   "links": [],
@@ -82,7 +82,7 @@
   "unreadable_since": null
  },
  "igloofest": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": true,
   "count": 22,
   "links": [
@@ -113,9 +113,9 @@
   "unreadable_since": null
  },
  "enlumiere": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": true,
-  "count": 29,
+  "count": 30,
   "links": [
    "https://www.montrealenlumiere.com/fr/programmation/alphonse-bisaillon-e009642",
    "https://www.montrealenlumiere.com/fr/programmation/angelique-kidjo-e009184",
@@ -126,6 +126,7 @@
    "https://www.montrealenlumiere.com/fr/programmation/chez-canton-e009658",
    "https://www.montrealenlumiere.com/fr/programmation/comment-debord-e009183",
    "https://www.montrealenlumiere.com/fr/programmation/danza-contemporanea-de-cuba-e009589",
+   "https://www.montrealenlumiere.com/fr/programmation/djely-tapa-dankoroba-e009741",
    "https://www.montrealenlumiere.com/fr/programmation/gurafiku-e009632",
    "https://www.montrealenlumiere.com/fr/programmation/jay-scott-e009640",
    "https://www.montrealenlumiere.com/fr/programmation/kai-e009617",
@@ -151,9 +152,9 @@
   "unreadable_since": null
  },
  "nuitsdafrique": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": true,
-  "count": 18,
+  "count": 14,
   "links": [
    "https://www.festivalnuitsdafrique.com/concerts/afirka-6",
    "https://www.festivalnuitsdafrique.com/concerts/bal-de-reveillon-a-la-tropicale-4",
@@ -161,24 +162,20 @@
    "https://www.festivalnuitsdafrique.com/concerts/el-ferny-de-la-salsa-4",
    "https://www.festivalnuitsdafrique.com/concerts/guynard-and-the-new-formule-4",
    "https://www.festivalnuitsdafrique.com/concerts/jab-djab-32",
-   "https://www.festivalnuitsdafrique.com/concerts/la-groovin-machine-3",
-   "https://www.festivalnuitsdafrique.com/concerts/lanas-band-2",
    "https://www.festivalnuitsdafrique.com/concerts/le-depanneur-orchestra-2",
    "https://www.festivalnuitsdafrique.com/concerts/quinteto-de-montreal",
    "https://www.festivalnuitsdafrique.com/concerts/quinteto-de-montreal-4",
-   "https://www.festivalnuitsdafrique.com/concerts/reggae-uprising-band-22",
    "https://www.festivalnuitsdafrique.com/concerts/salamate-gnawa-6",
    "https://www.festivalnuitsdafrique.com/concerts/seydina-ndiaye-3",
    "https://www.festivalnuitsdafrique.com/concerts/tarikuna-3",
    "https://www.festivalnuitsdafrique.com/concerts/team-salsa-sextet-28",
-   "https://www.festivalnuitsdafrique.com/concerts/tetraterium-5",
    "https://www.festivalnuitsdafrique.com/concerts/tonton-idriss-wassolo-acoustic"
   ],
   "notes": [],
   "unreadable_since": null
  },
  "mural": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": false,
   "count": 0,
   "links": [],
@@ -188,7 +185,7 @@
   "unreadable_since": null
  },
  "fantasia": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": true,
   "count": 13,
   "links": [
@@ -210,14 +207,13 @@
   "unreadable_since": null
  },
  "popmontreal": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": true,
-  "count": 7,
+  "count": 6,
   "links": [
    "https://popmontreal.com/events/dark-sky-society-as-above-so-below",
    "https://popmontreal.com/events/la-force",
    "https://popmontreal.com/events/melissa-auf-der-maur-bass-womb-room",
-   "https://popmontreal.com/events/puces-pop-hivernale-dec-13",
    "https://popmontreal.com/events/puces-pop-hivernale-dec-18",
    "https://popmontreal.com/events/puces-pop-hivernale-dec-19",
    "https://popmontreal.com/events/puces-pop-hivernale-dec-20"
@@ -226,7 +222,7 @@
   "unreadable_since": null
  },
  "fierte": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readable": true,
   "count": 10,
   "links": [

@@ -1,4 +1,19 @@
 {
- "festivals": [],
- "updated": "2026-12-14"
+ "festivals": [
+  {
+   "key": "enlumiere",
+   "name": "Montréal en Lumière",
+   "site": "https://www.montrealenlumiere.com/",
+   "ids": [
+    "enlumiere-2027"
+   ],
+   "since": "2026-12-15",
+   "new_links": [
+    "https://www.montrealenlumiere.com/fr/programmation/djely-tapa-dankoroba-e009741"
+   ],
+   "removed": 0,
+   "last_change": "2026-12-15"
+  }
+ ],
+ "updated": "2026-12-15"
 }

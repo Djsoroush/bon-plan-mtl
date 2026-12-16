@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -396,8 +396,8 @@
     "fr": "16 au 19 déc. · rencontre les 16 et 18"
    },
    "price": {
-    "en": "$75–89",
-    "fr": "75–89 $"
+    "en": "$75–89 · youth rate available",
+    "fr": "75–89 $ · tarif jeune offert"
    },
    "tag": "unique",
    "lang": null,
@@ -4405,6 +4405,168 @@
    "url": "https://www.dansedanse.ca/en/shows/gauthier-dance-fireworks",
    "added": "2026-12-15",
    "image": null
+  },
+  {
+   "id": "osm-renee-fleming",
+   "category": "music",
+   "title": {
+    "en": "Renée Fleming: Voice of Nature",
+    "fr": "Renée Fleming : Voice of Nature"
+   },
+   "desc": {
+    "en": "Star soprano with the OSM and Rafael Payare",
+    "fr": "La grande soprano avec l’OSM et Rafael Payare"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-12",
+   "end": "2027-01-13",
+   "recurring": null,
+   "when": {
+    "en": "Jan 12–13 · 7:30 p.m.",
+    "fr": "12 et 13 janv. · 19 h 30"
+   },
+   "times": [
+    "19:30"
+   ],
+   "price": {
+    "en": "Mystery seats $28–30 on Jan 12 (promo code MYST) · 35 & under from $30, limited seats",
+    "fr": "Places surprises 28–30 $ le 12 janv. (code promo MYST) · 35 ans et moins dès 30 $, places limitées"
+   },
+   "min": 28,
+   "tag": "promo",
+   "lang": null,
+   "url": "https://osm.ca/en/concert/renee-fleming-voice-of-nature/",
+   "added": "2026-12-16",
+   "image": null
+  },
+  {
+   "id": "yama-laurent",
+   "category": "music",
+   "title": {
+    "en": "Yama Laurent: Chrysalide",
+    "fr": "Yama Laurent : Chrysalide"
+   },
+   "desc": {
+    "en": "The singer’s Chrysalide concert in an intimate hall",
+    "fr": "Le spectacle Chrysalide de la chanteuse, en salle intime"
+   },
+   "where": "Cinquième Salle",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Dec 18 · 8 p.m.",
+    "fr": "Ven. 18 déc. · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "$60.24 · youth, student & senior rates",
+    "fr": "60,24 $ · tarifs jeune, étudiant et aîné"
+   },
+   "min": 60.24,
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/yama-laurent-chrysalide",
+   "added": "2026-12-16",
+   "image": null
+  },
+  {
+   "id": "nicolas-noel",
+   "category": "shows",
+   "title": {
+    "en": "Nicolas Noël: Entre deux mondes",
+    "fr": "Nicolas Noël : Entre deux mondes"
+   },
+   "desc": {
+    "en": "Holiday family show for ages 2–12, in French",
+    "fr": "Spectacle des Fêtes pour les 2 à 12 ans"
+   },
+   "where": "Théâtre Jean-Duceppe",
+   "start": "2026-12-27",
+   "end": "2026-12-28",
+   "recurring": null,
+   "when": {
+    "en": "Dec 27–28 · 3 p.m.",
+    "fr": "27 et 28 déc. · 15 h"
+   },
+   "times": [
+    "15:00"
+   ],
+   "price": {
+    "en": "$28.92 · discount when you buy 4 tickets",
+    "fr": "28,92 $ · rabais à l’achat de 4 billets"
+   },
+   "min": 28.92,
+   "tag": "value",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/nicolas-noel-entre-deux-mondes",
+   "added": "2026-12-16",
+   "image": null
+  },
+  {
+   "id": "gospel-brunch",
+   "category": "nights",
+   "title": {
+    "en": "Gospel Brunch with Michelle Sweeney",
+    "fr": "Brunch gospel avec Michelle Sweeney"
+   },
+   "desc": {
+    "en": "New York-style gospel brunch with live singing",
+    "fr": "Brunch gospel à la new-yorkaise, avec chant en direct"
+   },
+   "where": "Le Balcon",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Dec 27",
+    "fr": "Dim. 27 déc."
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/gospel-brunch-with-michelle-sweeney-guests-montreal",
+   "added": "2026-12-16",
+   "image": null
+  },
+  {
+   "id": "osm-hockey-sweater",
+   "category": "music",
+   "title": {
+    "en": "The Hockey Sweater with the OSM",
+    "fr": "Le chandail de hockey avec l’OSM"
+   },
+   "desc": {
+    "en": "Family symphony concert for ages 6+, in French",
+    "fr": "Concert symphonique familial, dès 6 ans"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jan 24 · 2:30 p.m.",
+    "fr": "Dim. 24 janv. · 14 h 30"
+   },
+   "times": [
+    "14:30"
+   ],
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": "fr",
+   "url": "https://osm.ca/en/concert/the-hockey-sweater/",
+   "added": "2026-12-16",
+   "image": null
   }
  ],
  "codes": [
@@ -4471,10 +4633,10 @@
     "fr": "35 ans et moins"
    },
    "note": {
-    "en": "Last season $30 · confirm this season",
-    "fr": "L’an dernier 30 $ · à confirmer"
+    "en": "$30 in most Maison symphonique sections · limited seats",
+    "fr": "30 $ dans la plupart des sections de la Maison symphonique · places limitées"
    },
-   "url": "https://www.osm.ca/en/35years",
+   "url": "https://osm.ca/en/35-and-under/",
    "code": null,
    "ends": null
   },
@@ -4705,6 +4867,10 @@
   "Le National": [
    45.5194,
    -73.5575
+  ],
+  "Le Balcon": [
+   45.5052,
+   -73.5696
   ]
  }
 }

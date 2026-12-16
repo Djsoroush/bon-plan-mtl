@@ -1,1 +1,37 @@
-[]
+[
+ {
+  "id": "gospel-brunch",
+  "title": "Gospel Brunch with Michelle Sweeney",
+  "category": "nights",
+  "scene": "nights",
+  "reason": "no matching scene"
+ },
+ {
+  "id": "nicolas-noel",
+  "title": "Nicolas Noël: Entre deux mondes",
+  "category": "shows",
+  "scene": "theatre",
+  "reason": "shares the \"theatre\" scene with janette"
+ },
+ {
+  "id": "osm-hockey-sweater",
+  "title": "The Hockey Sweater with the OSM",
+  "category": "music",
+  "scene": "orchestra",
+  "reason": "shares the \"orchestra\" scene with osm-essentials-express"
+ },
+ {
+  "id": "osm-renee-fleming",
+  "title": "Renée Fleming: Voice of Nature",
+  "category": "music",
+  "scene": "music",
+  "reason": "no matching scene"
+ },
+ {
+  "id": "yama-laurent",
+  "title": "Yama Laurent: Chrysalide",
+  "category": "music",
+  "scene": "theatre",
+  "reason": "shares the \"theatre\" scene with janette"
+ }
+]

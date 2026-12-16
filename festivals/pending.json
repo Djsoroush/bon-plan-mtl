@@ -13,7 +13,21 @@
    ],
    "removed": 0,
    "last_change": "2026-12-15"
+  },
+  {
+   "key": "francos",
+   "name": "Les Francos de Montréal",
+   "site": "https://francosmontreal.com/",
+   "ids": [
+    "francos-2027"
+   ],
+   "since": "2026-12-16",
+   "new_links": [
+    "https://francosmontreal.com/fr/programmation/keith-kouna-e009742"
+   ],
+   "removed": 0,
+   "last_change": "2026-12-16"
   }
  ],
- "updated": "2026-12-15"
+ "updated": "2026-12-16"
 }

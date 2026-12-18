@@ -27,7 +27,28 @@
    ],
    "removed": 0,
    "last_change": "2026-12-16"
+  },
+  {
+   "key": "nuitsdafrique",
+   "name": "Festival International Nuits d'Afrique",
+   "site": "https://festivalnuitsdafrique.com/",
+   "ids": [],
+   "since": "2026-12-18",
+   "new_links": [
+    "https://www.festivalnuitsdafrique.com/concerts/akashik-nomad",
+    "https://www.festivalnuitsdafrique.com/concerts/be-ahissia-2",
+    "https://www.festivalnuitsdafrique.com/concerts/chibane-8",
+    "https://www.festivalnuitsdafrique.com/concerts/ginola-lele-mawara-band-2",
+    "https://www.festivalnuitsdafrique.com/concerts/hakim-saldae-kaci",
+    "https://www.festivalnuitsdafrique.com/concerts/kallisto-6",
+    "https://www.festivalnuitsdafrique.com/concerts/less-toches-9",
+    "https://www.festivalnuitsdafrique.com/concerts/melodji-5",
+    "https://www.festivalnuitsdafrique.com/concerts/myster-jay-6",
+    "https://www.festivalnuitsdafrique.com/concerts/wess-beaudry-5"
+   ],
+   "removed": 0,
+   "last_change": "2026-12-18"
   }
  ],
- "updated": "2026-12-17"
+ "updated": "2026-12-18"
 }

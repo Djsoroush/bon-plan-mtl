@@ -1,6 +1,6 @@
 {
  "jazzfest": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": true,
   "count": 32,
   "links": [
@@ -41,7 +41,7 @@
   "unreadable_since": null
  },
  "francos": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": true,
   "count": 13,
   "links": [
@@ -63,7 +63,7 @@
   "unreadable_since": null
  },
  "justforlaughs": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": false,
   "count": 0,
   "links": [],
@@ -73,7 +73,7 @@
   "unreadable_since": null
  },
  "osheaga": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": false,
   "count": 0,
   "links": [],
@@ -83,7 +83,7 @@
   "unreadable_since": null
  },
  "igloofest": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": true,
   "count": 22,
   "links": [
@@ -114,7 +114,7 @@
   "unreadable_since": null
  },
  "enlumiere": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": true,
   "count": 30,
   "links": [
@@ -153,9 +153,9 @@
   "unreadable_since": null
  },
  "nuitsdafrique": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": true,
-  "count": 26,
+  "count": 25,
   "links": [
    "https://www.festivalnuitsdafrique.com/concerts/afirka-6",
    "https://www.festivalnuitsdafrique.com/concerts/akashik-nomad",
@@ -176,7 +176,6 @@
    "https://www.festivalnuitsdafrique.com/concerts/myster-jay-6",
    "https://www.festivalnuitsdafrique.com/concerts/omar-mbaye-3",
    "https://www.festivalnuitsdafrique.com/concerts/quinteto-de-montreal",
-   "https://www.festivalnuitsdafrique.com/concerts/quinteto-de-montreal-4",
    "https://www.festivalnuitsdafrique.com/concerts/salamate-gnawa-6",
    "https://www.festivalnuitsdafrique.com/concerts/seydina-ndiaye-3",
    "https://www.festivalnuitsdafrique.com/concerts/tarikuna-3",
@@ -188,7 +187,7 @@
   "unreadable_since": null
  },
  "mural": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": false,
   "count": 0,
   "links": [],
@@ -198,7 +197,7 @@
   "unreadable_since": null
  },
  "fantasia": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": true,
   "count": 13,
   "links": [
@@ -220,21 +219,19 @@
   "unreadable_since": null
  },
  "popmontreal": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": true,
-  "count": 5,
+  "count": 3,
   "links": [
    "https://popmontreal.com/events/dark-sky-society-as-above-so-below",
-   "https://popmontreal.com/events/la-force",
    "https://popmontreal.com/events/melissa-auf-der-maur-bass-womb-room",
-   "https://popmontreal.com/events/puces-pop-hivernale-dec-19",
    "https://popmontreal.com/events/puces-pop-hivernale-dec-20"
   ],
   "notes": [],
   "unreadable_since": null
  },
  "fierte": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "readable": true,
   "count": 10,
   "links": [

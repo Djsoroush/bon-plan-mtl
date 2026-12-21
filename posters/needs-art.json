@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "id": "bourgeois-watson",
+  "title": "Yoann Bourgeois & Patrick Watson",
+  "category": "shows",
+  "scene": "jazz57",
+  "reason": "shares the \"jazz57\" scene with concordia-57"
+ },
+ {
+  "id": "faubert-contes",
+  "title": "30 years of storytelling with Michel Faubert",
+  "category": "shows",
+  "scene": "shows",
+  "reason": "no matching scene"
+ },
+ {
+  "id": "musical-box-phil",
+  "title": "The Musical Box: And Then There Was... Phil",
+  "category": "music",
+  "scene": "theatre",
+  "reason": "shares the \"theatre\" scene with janette"
+ }
+]

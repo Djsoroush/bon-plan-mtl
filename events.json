@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-21",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -4567,6 +4567,106 @@
    "url": "https://osm.ca/en/concert/the-hockey-sweater/",
    "added": "2026-12-16",
    "image": null
+  },
+  {
+   "id": "bourgeois-watson",
+   "category": "shows",
+   "title": {
+    "en": "Yoann Bourgeois & Patrick Watson",
+    "fr": "Yoann Bourgeois & Patrick Watson"
+   },
+   "desc": {
+    "en": "Circus-dance and live pop music, presented with the Jazz Fest",
+    "fr": "Cirque-danse et musique pop en direct, présenté avec le Festival de jazz"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-01-20",
+   "end": "2027-01-23",
+   "recurring": null,
+   "when": {
+    "en": "Jan 20–23 · 8 p.m., plus 3 p.m. Sat",
+    "fr": "20 au 23 janv. · 20 h, et 15 h sam."
+   },
+   "price": {
+    "en": "$59–127.25 · 16 & under rate at Jan 23, 3 p.m. · limited seats",
+    "fr": "59–127,25 $ · tarif 16 ans et moins le 23 janv., 15 h · places limitées"
+   },
+   "min": 59,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/yoann-bourgeois-patrick-watson",
+   "added": "2026-12-21",
+   "image": null,
+   "times": [
+    "15:00",
+    "20:00"
+   ]
+  },
+  {
+   "id": "musical-box-phil",
+   "category": "music",
+   "title": {
+    "en": "The Musical Box: And Then There Was... Phil",
+    "fr": "The Musical Box : And Then There Was... Phil"
+   },
+   "desc": {
+    "en": "Tribute concert recreating Genesis' Phil Collins era",
+    "fr": "Concert hommage recréant l'ère Phil Collins de Genesis"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "recurring": null,
+   "when": {
+    "en": "Jan 15 & 16 · 8 p.m.",
+    "fr": "15 et 16 janv. · 20 h"
+   },
+   "price": {
+    "en": "$72.25–112.50",
+    "fr": "72,25–112,50 $"
+   },
+   "min": 72.25,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/the-musical-box",
+   "added": "2026-12-21",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
+  },
+  {
+   "id": "faubert-contes",
+   "category": "shows",
+   "title": {
+    "en": "30 years of storytelling with Michel Faubert",
+    "fr": "30 ans de contes avec Michel Faubert"
+   },
+   "desc": {
+    "en": "Storytelling night in French, La nuit des temps",
+    "fr": "Soirée de contes, La nuit des temps"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-01-28",
+   "end": "2027-01-29",
+   "recurring": null,
+   "when": {
+    "en": "Jan 28 & 29 · 8 p.m.",
+    "fr": "28 et 29 janv. · 20 h"
+   },
+   "price": {
+    "en": "$30 · student rate available",
+    "fr": "30 $ · tarif étudiant disponible"
+   },
+   "min": 30,
+   "tag": "value",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/michel-faubert",
+   "added": "2026-12-21",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
   }
  ],
  "codes": [

@@ -1,6 +1,6 @@
 {
  "jazzfest": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": true,
   "count": 32,
   "links": [
@@ -41,7 +41,7 @@
   "unreadable_since": null
  },
  "francos": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": true,
   "count": 13,
   "links": [
@@ -63,7 +63,7 @@
   "unreadable_since": null
  },
  "justforlaughs": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": false,
   "count": 0,
   "links": [],
@@ -73,7 +73,7 @@
   "unreadable_since": null
  },
  "osheaga": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": false,
   "count": 0,
   "links": [],
@@ -83,7 +83,7 @@
   "unreadable_since": null
  },
  "igloofest": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": true,
   "count": 22,
   "links": [
@@ -114,7 +114,7 @@
   "unreadable_since": null
  },
  "enlumiere": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": true,
   "count": 30,
   "links": [
@@ -153,9 +153,9 @@
   "unreadable_since": null
  },
  "nuitsdafrique": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": true,
-  "count": 22,
+  "count": 23,
   "links": [
    "https://www.festivalnuitsdafrique.com/concerts/akashik-nomad",
    "https://www.festivalnuitsdafrique.com/concerts/bal-de-reveillon-a-la-tropicale-4",
@@ -178,13 +178,14 @@
    "https://www.festivalnuitsdafrique.com/concerts/seydina-ndiaye-3",
    "https://www.festivalnuitsdafrique.com/concerts/tarikuna-3",
    "https://www.festivalnuitsdafrique.com/concerts/team-salsa-sextet-28",
+   "https://www.festivalnuitsdafrique.com/concerts/team-salsa-sextet-29",
    "https://www.festivalnuitsdafrique.com/concerts/wess-beaudry-5"
   ],
   "notes": [],
   "unreadable_since": null
  },
  "mural": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": false,
   "count": 0,
   "links": [],
@@ -194,7 +195,7 @@
   "unreadable_since": null
  },
  "fantasia": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": true,
   "count": 13,
   "links": [
@@ -216,7 +217,7 @@
   "unreadable_since": null
  },
  "popmontreal": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": false,
   "count": 2,
   "links": [
@@ -228,7 +229,7 @@
   "unreadable_since": "2026-12-21"
  },
  "fierte": {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "readable": true,
   "count": 10,
   "links": [

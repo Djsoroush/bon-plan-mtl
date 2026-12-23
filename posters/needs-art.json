@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "id": "dragon2-concert",
+  "title": "How to Train Your Dragon 2 in Concert",
+  "category": "shows",
+  "scene": "filmconcert",
+  "reason": "shares the \"filmconcert\" scene with lotr"
+ },
+ {
+  "id": "pineault-nouveau",
+  "title": "Guillaume Pineault: new show",
+  "category": "shows",
+  "scene": "theatre",
+  "reason": "shares the \"theatre\" scene with janette"
+ },
+ {
+  "id": "pop-piano-roses",
+  "title": "Pop Piano | Under the Roses",
+  "category": "music",
+  "scene": "orchestra",
+  "reason": "shares the \"orchestra\" scene with osm-essentials-express"
+ }
+]

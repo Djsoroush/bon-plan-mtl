@@ -4767,6 +4767,74 @@
    "times": [
     "20:00"
    ]
+  },
+  {
+   "id": "enlumiere27-djely-tapa-feb26",
+   "category": "music",
+   "festival": "enlumiere-2027",
+   "title": {
+    "en": "Djely Tapa | Dankoroba",
+    "fr": "Djely Tapa | Dankoroba"
+   },
+   "desc": {
+    "en": "Concert at Montréal en Lumière",
+    "fr": "Concert à Montréal en Lumière"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-02-26",
+   "end": "2027-02-26",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Feb 26 · 8 p.m.",
+    "fr": "Ven. 26 févr. · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": null,
+   "url": "https://www.montrealenlumiere.com/fr/programmation/djely-tapa-dankoroba-e009741",
+   "added": "2026-12-23",
+   "image": null
+  },
+  {
+   "id": "francos27-keith-kouna-jun19",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Keith Kouna",
+    "fr": "Keith Kouna"
+   },
+   "desc": {
+    "en": "Concert at the Francos",
+    "fr": "Concert aux Francos"
+   },
+   "where": "Club Soda",
+   "start": "2027-06-19",
+   "end": "2027-06-19",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 19 · 8 p.m.",
+    "fr": "Sam. 19 juin · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "Tickets on sale · see official site",
+    "fr": "Billets en vente · voir le site officiel"
+   },
+   "min": null,
+   "tag": null,
+   "lang": "fr",
+   "url": "https://francosmontreal.com/fr/programmation/keith-kouna-e009742",
+   "added": "2026-12-23",
+   "image": null
   }
  ],
  "codes": [

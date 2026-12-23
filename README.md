@@ -124,3 +124,7 @@ less AI than creating a new picture every time.
 - A weekly message with the five best deals
 - French pages with their own addresses, so French searches can find them
 - Splitting `index.html` into smaller files
+
+## License
+
+[MIT](LICENSE). The fonts in `scripts/fonts` have their own license, the [SIL Open Font License](https://openfontlicense.org).

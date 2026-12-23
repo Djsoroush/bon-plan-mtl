@@ -302,12 +302,69 @@ S.flyingCanoe = (x, y, s = 1, col = C.red, rot = -8) => g(x, y, s, rot, [-96, -3
 S.taleTeller = (x, y, s = 1, coat = C.plum) => g(x, y, s, 0, `<rect x="-54" y="-62" width="104" height="62" rx="8" fill="#6B3E26"/><ellipse cx="-2" cy="-62" rx="52" ry="12" fill="#B5814A"/><path d="M-6 -78L60 -76L66 -10H88" stroke="#3A3F70" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-46 -64Q-52 -186 0 -196Q42 -186 34 -64Z" fill="${coat}"/><path d="M-26 -166L-78 -190L-96 -244M20 -168L74 -186L112 -236" stroke="${coat}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-98" cy="-254" r="13" fill="#F0C9A8"/><circle cx="118" cy="-246" r="13" fill="#F0C9A8"/><path d="M-26 -190Q0 -168 28 -190L22 -204H-20Z" fill="${C.yellow}"/><circle cx="4" cy="-228" r="32" fill="#F0C9A8"/><path d="M-26 -222Q-8 -210 6 -218Q24 -222 36 -218Q32 -182 8 -182Q-20 -184 -26 -222Z" fill="#C9CDD4"/><ellipse cx="16" cy="-208" rx="8" ry="6" fill="${C.ink}"/><circle cx="18" cy="-234" r="4" fill="${C.ink}"/><path d="M-32 -236Q-32 -272 4 -272Q38 -272 38 -240Z" fill="${C.teal}"/><circle cx="4" cy="-274" r="9" fill="${C.cream}"/>`);
 S.listener = (x, y, s = 1, coat = C.teal, hat = C.orange) => g(x, y, s, 0, `<path d="M-52 0Q-56 -96 0 -100Q54 -96 52 0Z" fill="${coat}"/><circle cy="-122" r="30" fill="#F0C9A8"/><path d="M-32 -118Q-34 -160 0 -160Q34 -160 32 -118Z" fill="${hat}"/><rect x="-36" y="-126" width="72" height="14" rx="7" fill="${C.cream}"/><circle cy="-164" r="10" fill="${C.cream}"/>`);
 
+// Dec 23 2026: dragon film concert (dragon, longship, conductor, music stand, horn), stand-up club (brick wall, stool, laughs), rose cabaret
+S.dragon = (x, y, s = 1, col = C.orange, belly = C.yellow, wing = '#8E2C48', flip = 1, rot = 0) => g(x, y, s, rot, `<g transform="scale(${flip} 1)">` +
+  `<path d="M-20 -30L-120 -230L-60 -196L-20 -250L20 -190L70 -210L40 -30Z" fill="${wing}" opacity=".75"/>` +
+  `<path d="M-70 10Q-170 30 -230 -10Q-270 -40 -300 -20" stroke="${col}" stroke-width="22" stroke-linecap="round" fill="none"/><path d="M-300 -20L-336 -46L-326 -6Z" fill="${belly}"/>` +
+  `<path d="M60 -14Q110 -40 128 -96" stroke="${col}" stroke-width="34" stroke-linecap="round" fill="none"/>` +
+  `<ellipse cx="0" cy="0" rx="100" ry="42" fill="${col}"/><path d="M-80 18Q0 52 84 14Q0 30 -80 18Z" fill="${belly}"/>` +
+  [-60, -30, 0, 30, 60].map((k) => `<path d="M${k - 12} ${-38 + Math.abs(k) * .12}L${k} ${-62 + Math.abs(k) * .12}L${k + 12} ${-38 + Math.abs(k) * .12}Z" fill="${belly}"/>`).join('') +
+  `<path d="M-30 30L-46 66L-24 66M40 30L30 66L54 66" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` +
+  `<path d="M108 -120Q140 -138 186 -116Q196 -100 182 -94Q150 -86 116 -90Z" fill="${col}"/><path d="M114 -126L96 -160L128 -132ZM134 -132L130 -170L150 -130Z" fill="${belly}"/>` +
+  `<circle cx="146" cy="-114" r="9" fill="${C.cream}"/><circle cx="149" cy="-114" r="4.5" fill="${C.ink}"/><circle cx="178" cy="-108" r="3" fill="${C.ink}"/>` +
+  `<path d="M0 -30L-60 -260L-10 -214L30 -280L60 -206L120 -236L60 -30Z" fill="${wing}"/><path d="M0 -30L-60 -260M0 -30L30 -280M10 -30L120 -236" stroke="${col}" stroke-width="7" stroke-linecap="round"/></g>`);
+S.longship = (x, y, s = 1, sail = C.red) => g(x, y, s, 0, `<path d="M0 -180V-10" stroke="#6B3E26" stroke-width="8"/><path d="M-60 -170H60L66 -60H-66Z" fill="${C.cream}"/>` + [-44, -14, 16, 46].map((k, i) => i % 2 ? '' : `<path d="M${k - 12} -170H${k + 18}L${k + 22} -60H${k - 16}Z" fill="${sail}"/>`).join('') +
+  `<path d="M-150 -40Q-170 -90 -140 -110Q-150 -70 -120 -40ZM150 -40Q170 -90 140 -110Q150 -70 120 -40Z" fill="#8A5A3B"/><path d="M-150 -44H150Q120 10 0 10Q-120 10 -150 -44Z" fill="#8A5A3B"/>` +
+  [-96, -54, -12, 30, 72].map((k, i) => `<circle cx="${k + 12}" cy="-30" r="14" fill="${[C.yellow, C.teal, C.cream][i % 3]}"/><circle cx="${k + 12}" cy="-30" r="4" fill="${C.ink}"/>`).join(''));
+S.conductor = (x, y, s = 1, coat = C.ink, hair = '#C9CDD4') => g(x, y, s, 0, `<rect x="-90" y="-46" width="180" height="46" rx="6" fill="#6B3E26"/><rect x="-90" y="-46" width="180" height="10" fill="${C.yellow}" opacity=".7"/>` +
+  `<path d="M-22 -46V-150M22 -46V-150" stroke="${coat}" stroke-width="26" stroke-linecap="round"/><path d="M-46 -260Q0 -276 46 -260L56 -110L30 -96L20 -130H-20L-30 -96L-56 -110Z" fill="${coat}"/>` +
+  `<path d="M-40 -250L-110 -300L-130 -360M40 -250L104 -300L148 -330" stroke="${coat}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-130" cy="-366" r="12" fill="#F0C9A8"/><circle cx="150" cy="-334" r="12" fill="#F0C9A8"/>` +
+  `<path d="M158 -340L230 -400" stroke="${C.cream}" stroke-width="5" stroke-linecap="round"/><rect x="-13" y="-290" width="26" height="30" fill="#F0C9A8"/><circle cx="0" cy="-310" r="30" fill="#F0C9A8"/><path d="M-31 -306Q-34 -344 0 -344Q34 -344 31 -306Q30 -290 22 -282H-22Q-30 -290 -31 -306Z" fill="${hair}"/>`);
+S.musicStand = (x, y, s = 1, col = C.ink) => g(x, y, s, 0, `<path d="M0 0V-150M0 -20L-40 0M0 -20L40 0" stroke="${col}" stroke-width="7" stroke-linecap="round"/><path d="M-56 -210H56L50 -140H-50Z" fill="${col}"/><rect x="-46" y="-204" width="44" height="58" fill="${C.cream}"/><rect x="2" y="-204" width="44" height="58" fill="#E4DCCB"/>` +
+  [-190, -176, -162].map((k) => `<path d="M-40 ${k}H-8M8 ${k}H40" stroke="#8A8F99" stroke-width="3"/>`).join('') + `<path d="M0 -210V-230L30 -236" stroke="${col}" stroke-width="5" fill="none"/><path d="M20 -244H46L40 -230H26Z" fill="${C.yellow}"/><path d="M26 -230L-20 -150H70L40 -230Z" fill="${C.yellow}" opacity=".18"/>`);
+S.frenchHorn = (x, y, s = 1, rot = 0, col = C.yellow) => g(x, y, s, rot, `<circle r="70" fill="none" stroke="${col}" stroke-width="16"/><circle r="46" fill="none" stroke="#D9A43A" stroke-width="10"/><path d="M50 50Q90 80 110 110L170 60Q120 70 70 30Z" fill="${col}"/><ellipse cx="140" cy="86" rx="40" ry="14" fill="#D9A43A" transform="rotate(-40 140 86)"/>` +
+  `<path d="M-70 0Q-100 -40 -140 -40" stroke="${col}" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="-144" cy="-40" r="8" fill="#D9A43A"/>` + [-20, 0, 20].map((k) => `<rect x="${k - 7}" y="-90" width="14" height="30" rx="5" fill="#D9A43A"/>`).join(''));
+S.brickWall = (y0, y1, wall, c1, c2, R) => { let s = `<rect x="-400" y="${y0}" width="1600" height="${y1 - y0}" fill="${wall}"/>`; const bh = 34, bw = 80;
+  for (let r = 0, yy = y0; yy < y1; r++, yy += bh) for (let xx = -400 + (r % 2 ? -bw / 2 : 0); xx < 1200; xx += bw) s += `<rect x="${xx + 3}" y="${yy + 3}" width="${bw - 6}" height="${bh - 6}" rx="3" fill="${R() < .5 ? c1 : c2}"/>`; return s; };
+S.stool = (x, y, s = 1, col = C.orange) => g(x, y, s, 0, `<path d="M-40 -150L-62 0M40 -150L62 0M0 -150V0" stroke="${C.ink}" stroke-width="9" stroke-linecap="round"/><ellipse cx="0" cy="-60" rx="48" ry="9" fill="none" stroke="${C.ink}" stroke-width="7"/><ellipse cx="0" cy="-154" rx="62" ry="15" fill="${col}"/><rect x="-62" y="-154" width="124" height="14" fill="${col}"/><ellipse cx="0" cy="-158" rx="62" ry="13" fill="#D4561F"/>`);
+S.waterGlass = (x, y, s = 1) => g(x, y, s, 0, `<path d="M-22 -70H22L18 0H-18Z" fill="${C.glass}" opacity=".55"/><path d="M-20 -44H20L18 0H-18Z" fill="#7FD4FF" opacity=".7"/><path d="M-22 -70H22L18 0H-18Z" fill="none" stroke="${C.cream}" stroke-width="4"/>`);
+S.laughBubble = (x, y, s = 1, col = C.cream, tail = 1) => g(x, y, s, 0, `<path d="M-90 -50Q-90 -80 -60 -80H60Q90 -80 90 -50V10Q90 40 60 40H${tail > 0 ? -20 : 40}L${tail > 0 ? -60 : 70} 80L${tail > 0 ? -50 : 10} 40H-60Q-90 40 -90 10Z" fill="${col}"/>` +
+  `<path d="M-62 -40q10 -14 20 0t20 0t20 0t20 0t20 0t20 0" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/><path d="M-44 -6q22 30 44 0q22 30 44 0" stroke="${C.orange}" stroke-width="9" stroke-linecap="round" fill="none"/>` + star(66, -6, 13, C.orange));
+S.bloom = (x, y, r, col = C.red) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><path d="M${x - r * .78} ${y - r * .1}Q${x - r * .4} ${y - r * .85} ${x + r * .3} ${y - r * .72}" stroke="#000" stroke-opacity=".16" stroke-width="${Math.max(2, r * .14)}" fill="none" stroke-linecap="round"/><circle cx="${x + r * .05}" cy="${y + r * .05}" r="${r * .58}" fill="#000" opacity=".12"/><circle cx="${x + r * .1}" cy="${y}" r="${r * .3}" fill="${col}"/><circle cx="${x + r * .1}" cy="${y}" r="${r * .3}" fill="#000" opacity=".12"/>`;
+S.roseArch = (x, y, w, h, cols = [C.red, '#FF7AA8', C.cream]) => { const r = w / 2, top = y - h + r; let s = `<path d="M${x - r} ${y}V${top}A${r} ${r} 0 0 1 ${x + r} ${top}V${y}" stroke="#1F5A3A" stroke-width="22" fill="none"/>`; const pts = [];
+  for (let i = 0; i <= 6; i++) pts.push([x - r, y - 30 - i * (y - 30 - top) / 6], [x + r, y - 30 - i * (y - 30 - top) / 6]);
+  for (let i = 1; i < 12; i++) { const a = Math.PI * (1 + i / 12); pts.push([x + Math.cos(a) * r, top + Math.sin(a) * r]); }
+  pts.forEach(([px, py], i) => { s += S.leaf(px + (i % 2 ? 14 : -14), py + 10, .42, i % 2 ? 60 : -60, i % 3 ? C.green : '#2FA36B'); });
+  pts.forEach(([px, py], i) => { s += S.bloom(px + ((i * 7) % 5 - 2) * 4, py, 20 + (i % 3) * 4, cols[i % cols.length]); }); return s; };
+S.cabaretTable = (x, y, s = 1, cloth = C.cream, lamp = C.yellow) => g(x, y, s, 0, `<path d="M0 -90V0M-34 0H34" stroke="${C.ink}" stroke-width="10" stroke-linecap="round"/><path d="M-80 -100H80L90 -50H-90Z" fill="${cloth}"/><ellipse cx="0" cy="-100" rx="80" ry="14" fill="${cloth}"/><path d="M-90 -50${Array.from({ length: 6 }, () => 'q15 12 30 0').join('')}" stroke="#000" stroke-opacity=".15" stroke-width="5" fill="none"/>` +
+  `<circle cx="-20" cy="-150" r="44" fill="${lamp}" opacity=".18"/><path d="M-36 -104H-4L-10 -150H-30Z" fill="${C.red}"/><path d="M-20 -150q8 -12 0 -24q-8 12 0 24z" fill="${lamp}"/>` +
+  `<path d="M38 -104V-128M28 -104H48M24 -154H52Q50 -128 38 -128Q26 -128 24 -154Z" stroke="${C.cream}" stroke-width="4" fill="${C.wine}"/>`);
+
 // ---------- scenes: rules from title/description -> drawing ----------
 // Each scene: k = regex tested on title (EN+FR) + description; pal = background/band pairs (variants);
 // floor = [y, colour] extended under the drawing on cards; stars/snow = decorations for card edges;
 // sides = colour that fills the card's left/right edges; mirror = can be flipped for variety.
 const P = (bg, band) => ({ bg, band });
 const SCENES = [
+  { id: 'dragonconcert', k: /train your dragon|dragons 2 en concert/i, pal: [P('#1B2A44', '#121D30'), P('#2B2140', '#211833')], stars: C.yellow, floor: [604, C.ink],
+    draw: (R) => sky(R, C.yellow, 7, 40) + S.screen(110, 36, 580, 290, `<rect width="580" height="290" fill="${C.glass}"/><circle cx="470" cy="70" r="36" fill="${C.cream}"/><ellipse cx="150" cy="60" rx="70" ry="16" fill="#fff" opacity=".8"/><ellipse cx="360" cy="40" rx="50" ry="12" fill="#fff" opacity=".7"/>` +
+        `<path d="M-20 290L60 170L120 220L190 120L270 290Z" fill="#46546E"/><path d="M190 120L215 158L190 150L170 152Z" fill="${C.cream}"/>` + S.pines(R, 250, '#1E5B3A', 6, 20, 240) + S.waves(240, '#2F6F9C', '#25597D') +
+        S.longship(450, 262, .55, C.red) + S.dragon(330, 150, .42, C.orange, C.yellow, C.plum, 1, -8) + S.dragon(80, 120, .16, C.teal, C.cream, '#1F5A5A', 1, 6)) +
+      `<rect x="-400" y="600" width="1600" height="60" fill="${C.ink}"/><rect x="-400" y="596" width="1600" height="8" fill="${C.yellow}" opacity=".5"/>` +
+      S.musicStand(150, 604, .9) + S.musicStand(650, 604, .9) + S.frenchHorn(160, 470, .7, -10) + S.violin(640, 470, .5, 22, '#A0522D') + S.bow(650, 420, .3, -40) +
+      S.conductor(400, 604, .82) + S.note(60, 380, .7, C.cream) + S.note(740, 360, .7, C.yellow) },
+  { id: 'standupclub', k: /pineault/i, pal: [P('#4A1C12', '#2E110B')], floor: [590, '#6B3E26'],
+    draw: (R) => S.brickWall(-60, 590, '#3A1A12', '#7A3A24', '#8A4630', R) + `<ellipse cx="400" cy="320" rx="250" ry="250" fill="${C.cream}" opacity=".16"/><ellipse cx="400" cy="330" rx="170" ry="190" fill="${C.yellow}" opacity=".16"/>` +
+      S.spot(400, -40, 520, 640, C.cream) + S.stageBoards(590, '#8A5A3B', '#6B3E26') +
+      S.stool(560, 596, .95) + S.waterGlass(560, 446, .9) + S.mic(400, 400, 1.05, '#C9CDD4') +
+      S.laughBubble(140, 150, .9, C.yellow) + S.laughBubble(660, 120, .8, C.cream, -1) + S.laughBubble(230, 330, .55, C.teal) + star(610, 300, 18, C.yellow) + star(110, 300, 14, C.cream) +
+      S.crowd(R, 9, 670, ['#1F1210', '#2A1814', '#24140F']) },
+  { id: 'rosecabaret', k: /under the roses/i, pal: [P('#3A0F1C', '#280A13'), P(C.plum, '#6E2238')], floor: [600, '#5A1424'], mirror: true,
+    draw: (R) => S.stringLights(-50, 850, 26, 26, [C.yellow, C.cream, '#FF7AA8']) + Array.from({ length: 14 }, () => `<ellipse cx="${30 + R() * 740}" cy="${80 + R() * 380}" rx="10" ry="6" fill="${R() < .5 ? '#FF7AA8' : C.red}" transform="rotate(${R() * 180})" opacity=".9"/>`).join('') +
+      S.spot(400, 0, 520, 600, C.cream) + S.roseArch(400, 600, 520, 520) +
+      `<rect x="-400" y="600" width="1600" height="60" fill="#5A1424"/>` + Array.from({ length: 14 }, (_, i) => `<path d="M${-370 + i * 120} 630l60 -18l60 18l-60 18z" fill="#6E2238"/>`).join('') +
+      S.grandPiano(430, 604, 1.3) + S.pianist(250, 604, 1.15, C.yellow, '#E0B08C', C.ink) + S.cabaretTable(85, 640, .9) + S.cabaretTable(715, 640, .9, C.cream, C.yellow) +
+      S.note(400, 150, .7, C.cream) + S.note(530, 210, .55, C.yellow) },
   { id: 'stairfall', k: /yoann bourgeois/i, pal: [P('#1F1A3D', '#16122D')], stars: C.yellow, floor: [546, '#4A3F78'],
     draw: (R) => sky(R, C.yellow, 9, 260) + S.spot(545, 0, 570, 552, C.cream) + '<rect x="-400" y="546" width="1600" height="120" fill="#4A3F78"/>' + g(32, 0, .92, 0, S.openStairs(300, 600, 8, 34, 45) + S.trampoline(690, 612, .78) +
       '<path d="M556 214Q640 90 690 330T690 530" stroke="' + C.yellow + '" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/>' +

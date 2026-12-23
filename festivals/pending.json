@@ -12,7 +12,32 @@
     "https://www.montrealenlumiere.com/fr/programmation/djely-tapa-dankoroba-e009741"
    ],
    "removed": 0,
-   "last_change": "2026-12-15"
+   "last_change": "2026-12-15",
+   "facts": {
+    "https://www.montrealenlumiere.com/fr/programmation/djely-tapa-dankoroba-e009741": {
+     "title": "Djely Tapa | Dankoroba - 26 février 2027 - Place des Arts - Cinquième Salle",
+     "lines": [
+      "Djely Tapa | Dankoroba - 26 février 2027 - Place des Arts - Cinquième Salle",
+      "Vendredi 26 février 2027",
+      "| 20h00",
+      "Place des Arts - Cinquième Salle 175, rue Sainte-Catherine Ouest",
+      "Admission",
+      "À partir du Jeudi 11 février 2027",
+      "Le Gesù - Amphithéâtre",
+      "À partir du Jeudi 18 février 2027",
+      "Jeudi 18 février 2027"
+     ],
+     "checked": "2026-12-23",
+     "events": [
+      {
+       "name": "Djely Tapa | Dankoroba",
+       "start": "2027-02-26 20:00",
+       "where": "Place des Arts - Cinquième Salle",
+       "availability": "https://schema.org/InStock"
+      }
+     ]
+    }
+   }
   },
   {
    "key": "francos",
@@ -26,33 +51,40 @@
     "https://francosmontreal.com/fr/programmation/keith-kouna-e009742"
    ],
    "removed": 0,
-   "last_change": "2026-12-16"
-  },
-  {
-   "key": "nuitsdafrique",
-   "name": "Festival International Nuits d'Afrique",
-   "site": "https://festivalnuitsdafrique.com/",
-   "ids": [],
-   "since": "2026-12-18",
-   "new_links": [
-    "https://www.festivalnuitsdafrique.com/concerts/akashik-nomad",
-    "https://www.festivalnuitsdafrique.com/concerts/be-ahissia-2",
-    "https://www.festivalnuitsdafrique.com/concerts/chibane-8",
-    "https://www.festivalnuitsdafrique.com/concerts/dos-guitarras-3",
-    "https://www.festivalnuitsdafrique.com/concerts/ginola-lele-mawara-band-2",
-    "https://www.festivalnuitsdafrique.com/concerts/hakim-saldae-kaci",
-    "https://www.festivalnuitsdafrique.com/concerts/kallisto-6",
-    "https://www.festivalnuitsdafrique.com/concerts/le-depanneur-orchestra",
-    "https://www.festivalnuitsdafrique.com/concerts/less-toches-9",
-    "https://www.festivalnuitsdafrique.com/concerts/melodji-5",
-    "https://www.festivalnuitsdafrique.com/concerts/myster-jay-6",
-    "https://www.festivalnuitsdafrique.com/concerts/omar-mbaye-3",
-    "https://www.festivalnuitsdafrique.com/concerts/team-salsa-sextet-29",
-    "https://www.festivalnuitsdafrique.com/concerts/wess-beaudry-5"
-   ],
-   "removed": 4,
-   "last_change": "2026-12-22"
+   "last_change": "2026-12-16",
+   "facts": {
+    "https://francosmontreal.com/fr/programmation/keith-kouna-e009742": {
+     "title": "Keith Kouna - 19 juin 2027 - Club Soda",
+     "lines": [
+      "Keith Kouna - 19 juin 2027 - Club Soda",
+      "Admission",
+      "Samedi 12 juin 2027",
+      "20h00",
+      "MTELUS",
+      "Club Soda",
+      "Salle Wilfrid-Pelletier — Place des Arts",
+      "Dimanche 13 juin 2027",
+      "Mercredi 16 juin 2027",
+      "19h00",
+      "Cinquième Salle — Place des Arts",
+      "21h00",
+      "Théâtre Maisonneuve — Place des Arts",
+      "Jeudi 17 juin 2027",
+      "Vendredi 18 juin 2027",
+      "Samedi 19 juin 2027"
+     ],
+     "checked": "2026-12-23",
+     "events": [
+      {
+       "name": "Keith Kouna",
+       "start": "2027-06-19 20:00",
+       "where": "Club Soda",
+       "availability": "https://schema.org/InStock"
+      }
+     ]
+    }
+   }
   }
  ],
- "updated": "2026-12-22"
+ "updated": "2026-12-23"
 }

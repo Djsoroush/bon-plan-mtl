@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-23",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -4663,6 +4663,106 @@
    "lang": "fr",
    "url": "https://www.placedesarts.com/en/event/michel-faubert",
    "added": "2026-12-21",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
+  },
+  {
+   "id": "dragon2-concert",
+   "category": "shows",
+   "title": {
+    "en": "How to Train Your Dragon 2 in Concert",
+    "fr": "Dragons 2 en concert"
+   },
+   "desc": {
+    "en": "The animated film shown on screen with a live orchestra playing the score",
+    "fr": "Le film d’animation projeté sur écran avec orchestre en direct"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-01-29",
+   "end": "2027-01-30",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jan 29 · 7:30 p.m. / Sat, Jan 30 · 2 p.m.",
+    "fr": "Ven. 29 janv. · 19 h 30 / sam. 30 janv. · 14 h"
+   },
+   "price": {
+    "en": "$54.98–119.99 · family-friendly · may be limited",
+    "fr": "54,98–119,99 $ · pour toute la famille · places possiblement limitées"
+   },
+   "min": 54.98,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/how-train-your-dragon-2-in-concert",
+   "added": "2026-12-23",
+   "image": null,
+   "times": [
+    "14:00",
+    "19:30"
+   ]
+  },
+  {
+   "id": "pop-piano-roses",
+   "category": "music",
+   "title": {
+    "en": "Pop Piano | Under the Roses",
+    "fr": "Pop Piano | Under the Roses"
+   },
+   "desc": {
+    "en": "A cabaret-style night of pop songs at the piano",
+    "fr": "Une soirée cabaret de chansons pop au piano"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jan 24 · 6:30 p.m.",
+    "fr": "Dim. 24 janv. · 18 h 30"
+   },
+   "price": {
+    "en": "$30–50 · cheapest seats from $30",
+    "fr": "30–50 $ · meilleurs prix dès 30 $"
+   },
+   "min": 30,
+   "tag": "value",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/pop-piano-under-the-roses",
+   "added": "2026-12-23",
+   "image": null,
+   "times": [
+    "18:30"
+   ]
+  },
+  {
+   "id": "pineault-nouveau",
+   "category": "shows",
+   "title": {
+    "en": "Guillaume Pineault: new show",
+    "fr": "Guillaume Pineault : nouveau spectacle"
+   },
+   "desc": {
+    "en": "Stand-up comedy in French, 1h30 with no intermission",
+    "fr": "Humour en français, 1 h 30 sans entracte"
+   },
+   "where": "Monument-National",
+   "start": "2027-01-26",
+   "end": "2027-01-26",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Jan 26 · 8 p.m.",
+    "fr": "Mar. 26 janv. · 20 h"
+   },
+   "price": {
+    "en": "$44.50 (taxes and fees included)",
+    "fr": "44,50 $ (taxes et frais inclus)"
+   },
+   "min": 44.5,
+   "tag": "onenight",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/guillaume-pineault-nouveau-spectacle",
+   "added": "2026-12-23",
    "image": null,
    "times": [
     "20:00"

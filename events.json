@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-23",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -396,8 +396,8 @@
     "fr": "16 au 19 déc. · rencontre les 16 et 18"
    },
    "price": {
-    "en": "$75–89",
-    "fr": "75–89 $"
+    "en": "$75–89 · youth rate available",
+    "fr": "75–89 $ · tarif jeune offert"
    },
    "tag": "unique",
    "lang": null,
@@ -3363,6 +3363,37 @@
    "image": null
   },
   {
+   "id": "francos27-claude-dubois",
+   "category": "music",
+   "festival": "francos-2027",
+   "title": {
+    "en": "Claude Dubois",
+    "fr": "Claude Dubois"
+   },
+   "desc": {
+    "en": "Quebec music legend live at the Francos",
+    "fr": "Une légende de la chanson québécoise aux Francos"
+   },
+   "where": "Place des Arts",
+   "start": "2027-06-19",
+   "end": "2027-06-19",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jun 19",
+    "fr": "Sam. 19 juin"
+   },
+   "price": {
+    "en": "On sale Dec 18 · see official site",
+    "fr": "En vente dès le 18 déc. · voir le site officiel"
+   },
+   "min": null,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://francosmontreal.com/fr/programmation/claude-dubois-e009739",
+   "added": "2026-12-13",
+   "image": null
+  },
+  {
    "id": "enlumiere27-mandyspie",
    "category": "free",
    "festival": "enlumiere-2027",
@@ -4214,6 +4245,528 @@
    "url": "https://www.montrealenlumiere.com/fr/programmation/simon-boisseau-e009292",
    "added": "2026-12-12",
    "image": null
+  },
+  {
+   "id": "alvin-ailey",
+   "category": "shows",
+   "title": {
+    "en": "Alvin Ailey American Dance Theater",
+    "fr": "Alvin Ailey American Dance Theater"
+   },
+   "desc": {
+    "en": "Famed American modern dance company on tour",
+    "fr": "Célèbre compagnie américaine de danse moderne en tournée"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-03-09",
+   "end": "2027-03-10",
+   "recurring": null,
+   "when": {
+    "en": "Tue–Wed, Mar 9–10 · 8 p.m.",
+    "fr": "Mar–mer 9–10 mars · 20 h"
+   },
+   "price": {
+    "en": "$77.50–167 · 17 & under $31.50",
+    "fr": "77,50–167 $ · 17 ans et moins 31,50 $"
+   },
+   "min": 31.5,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/alvin-ailey-american-dance-theater",
+   "added": "2026-12-15",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
+  },
+  {
+   "id": "book-of-mormon",
+   "category": "shows",
+   "title": {
+    "en": "The Book of Mormon",
+    "fr": "The Book of Mormon"
+   },
+   "desc": {
+    "en": "Broadway's hit musical comedy (in English, explicit language)",
+    "fr": "La comédie musicale à succès de Broadway (en anglais, langage cru)"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-03-02",
+   "end": "2027-03-07",
+   "recurring": null,
+   "when": {
+    "en": "Mar 2–7 · 7:30 p.m., Sat & Sun 1 p.m.",
+    "fr": "2–7 mars · 19 h 30, sam. et dim. 13 h"
+   },
+   "price": {
+    "en": "$64–206.50 · cheapest Tue–Thu",
+    "fr": "64–206,50 $ · moins cher du mar. au jeu."
+   },
+   "min": 64,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/the-book-of-mormon",
+   "added": "2026-12-15",
+   "image": null,
+   "times": [
+    "19:30",
+    "13:00"
+   ]
+  },
+  {
+   "id": "vienna-nye",
+   "category": "music",
+   "title": {
+    "en": "Salute to Vienna New Year’s Concert",
+    "fr": "Hommage à Vienne : concert du Nouvel An"
+   },
+   "desc": {
+    "en": "Waltzes and polkas to start 2027",
+    "fr": "Valses et polkas pour bien commencer 2027"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jan 1 · 2:30 p.m.",
+    "fr": "Ven. 1er janv. · 14 h 30"
+   },
+   "price": {
+    "en": "$69.99–124.99",
+    "fr": "69,99–124,99 $"
+   },
+   "min": 69.99,
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/salute-vienna-new-years-concert-0",
+   "added": "2026-12-15",
+   "image": null,
+   "times": [
+    "14:30"
+   ]
+  },
+  {
+   "id": "mcgregor-deepstaria",
+   "category": "shows",
+   "title": {
+    "en": "Wayne McGregor: Deepstaria",
+    "fr": "Wayne McGregor : Deepstaria"
+   },
+   "desc": {
+    "en": "Acclaimed UK choreographer’s new dance work, 75 min",
+    "fr": "Nouvelle œuvre du chorégraphe britannique Wayne McGregor, 75 min"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-03-30",
+   "end": "2027-04-03",
+   "recurring": null,
+   "when": {
+    "en": "Mar 30–Apr 3 · 5 shows",
+    "fr": "30 mars–3 avr. · 5 représentations"
+   },
+   "price": {
+    "en": "From $49",
+    "fr": "À partir de 49 $"
+   },
+   "min": 49,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.dansedanse.ca/en/shows/wayne-mcgregor-deepstaria",
+   "added": "2026-12-15",
+   "image": null
+  },
+  {
+   "id": "gauthier-fireworks",
+   "category": "shows",
+   "title": {
+    "en": "Gauthier Dance: FireWorks",
+    "fr": "Gauthier Dance : FireWorks"
+   },
+   "desc": {
+    "en": "Stuttgart’s Gauthier Dance in a 130-min show (smoke effects, partial nudity)",
+    "fr": "Gauthier Dance de Stuttgart, 130 min (effets de fumée, nudité partielle)"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-04-28",
+   "end": "2027-05-01",
+   "recurring": null,
+   "when": {
+    "en": "Apr 28–May 1 · 5 shows",
+    "fr": "28 avr.–1er mai · 5 représentations"
+   },
+   "price": {
+    "en": "From $49",
+    "fr": "À partir de 49 $"
+   },
+   "min": 49,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.dansedanse.ca/en/shows/gauthier-dance-fireworks",
+   "added": "2026-12-15",
+   "image": null
+  },
+  {
+   "id": "osm-renee-fleming",
+   "category": "music",
+   "title": {
+    "en": "Renée Fleming: Voice of Nature",
+    "fr": "Renée Fleming : Voice of Nature"
+   },
+   "desc": {
+    "en": "Star soprano with the OSM and Rafael Payare",
+    "fr": "La grande soprano avec l’OSM et Rafael Payare"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-12",
+   "end": "2027-01-13",
+   "recurring": null,
+   "when": {
+    "en": "Jan 12–13 · 7:30 p.m.",
+    "fr": "12 et 13 janv. · 19 h 30"
+   },
+   "times": [
+    "19:30"
+   ],
+   "price": {
+    "en": "Mystery seats $28–30 on Jan 12 (promo code MYST) · 35 & under from $30, limited seats",
+    "fr": "Places surprises 28–30 $ le 12 janv. (code promo MYST) · 35 ans et moins dès 30 $, places limitées"
+   },
+   "min": 28,
+   "tag": "promo",
+   "lang": null,
+   "url": "https://osm.ca/en/concert/renee-fleming-voice-of-nature/",
+   "added": "2026-12-16",
+   "image": null
+  },
+  {
+   "id": "yama-laurent",
+   "category": "music",
+   "title": {
+    "en": "Yama Laurent: Chrysalide",
+    "fr": "Yama Laurent : Chrysalide"
+   },
+   "desc": {
+    "en": "The singer’s Chrysalide concert in an intimate hall",
+    "fr": "Le spectacle Chrysalide de la chanteuse, en salle intime"
+   },
+   "where": "Cinquième Salle",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Dec 18 · 8 p.m.",
+    "fr": "Ven. 18 déc. · 20 h"
+   },
+   "times": [
+    "20:00"
+   ],
+   "price": {
+    "en": "$60.24 · youth, student & senior rates",
+    "fr": "60,24 $ · tarifs jeune, étudiant et aîné"
+   },
+   "min": 60.24,
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/yama-laurent-chrysalide",
+   "added": "2026-12-16",
+   "image": null
+  },
+  {
+   "id": "nicolas-noel",
+   "category": "shows",
+   "title": {
+    "en": "Nicolas Noël: Entre deux mondes",
+    "fr": "Nicolas Noël : Entre deux mondes"
+   },
+   "desc": {
+    "en": "Holiday family show for ages 2–12, in French",
+    "fr": "Spectacle des Fêtes pour les 2 à 12 ans"
+   },
+   "where": "Théâtre Jean-Duceppe",
+   "start": "2026-12-27",
+   "end": "2026-12-28",
+   "recurring": null,
+   "when": {
+    "en": "Dec 27–28 · 3 p.m.",
+    "fr": "27 et 28 déc. · 15 h"
+   },
+   "times": [
+    "15:00"
+   ],
+   "price": {
+    "en": "$28.92 · discount when you buy 4 tickets",
+    "fr": "28,92 $ · rabais à l’achat de 4 billets"
+   },
+   "min": 28.92,
+   "tag": "value",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/nicolas-noel-entre-deux-mondes",
+   "added": "2026-12-16",
+   "image": null
+  },
+  {
+   "id": "gospel-brunch",
+   "category": "nights",
+   "title": {
+    "en": "Gospel Brunch with Michelle Sweeney",
+    "fr": "Brunch gospel avec Michelle Sweeney"
+   },
+   "desc": {
+    "en": "New York-style gospel brunch with live singing",
+    "fr": "Brunch gospel à la new-yorkaise, avec chant en direct"
+   },
+   "where": "Le Balcon",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Dec 27",
+    "fr": "Dim. 27 déc."
+   },
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/gospel-brunch-with-michelle-sweeney-guests-montreal",
+   "added": "2026-12-16",
+   "image": null
+  },
+  {
+   "id": "osm-hockey-sweater",
+   "category": "music",
+   "title": {
+    "en": "The Hockey Sweater with the OSM",
+    "fr": "Le chandail de hockey avec l’OSM"
+   },
+   "desc": {
+    "en": "Family symphony concert for ages 6+, in French",
+    "fr": "Concert symphonique familial, dès 6 ans"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jan 24 · 2:30 p.m.",
+    "fr": "Dim. 24 janv. · 14 h 30"
+   },
+   "times": [
+    "14:30"
+   ],
+   "price": {
+    "en": "See site",
+    "fr": "Voir le site"
+   },
+   "min": null,
+   "tag": "unique",
+   "lang": "fr",
+   "url": "https://osm.ca/en/concert/the-hockey-sweater/",
+   "added": "2026-12-16",
+   "image": null
+  },
+  {
+   "id": "bourgeois-watson",
+   "category": "shows",
+   "title": {
+    "en": "Yoann Bourgeois & Patrick Watson",
+    "fr": "Yoann Bourgeois & Patrick Watson"
+   },
+   "desc": {
+    "en": "Circus-dance and live pop music, presented with the Jazz Fest",
+    "fr": "Cirque-danse et musique pop en direct, présenté avec le Festival de jazz"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-01-20",
+   "end": "2027-01-23",
+   "recurring": null,
+   "when": {
+    "en": "Jan 20–23 · 8 p.m., plus 3 p.m. Sat",
+    "fr": "20 au 23 janv. · 20 h, et 15 h sam."
+   },
+   "price": {
+    "en": "$59–127.25 · 16 & under rate at Jan 23, 3 p.m. · limited seats",
+    "fr": "59–127,25 $ · tarif 16 ans et moins le 23 janv., 15 h · places limitées"
+   },
+   "min": 59,
+   "tag": "unique",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/yoann-bourgeois-patrick-watson",
+   "added": "2026-12-21",
+   "image": null,
+   "times": [
+    "15:00",
+    "20:00"
+   ]
+  },
+  {
+   "id": "musical-box-phil",
+   "category": "music",
+   "title": {
+    "en": "The Musical Box: And Then There Was... Phil",
+    "fr": "The Musical Box : And Then There Was... Phil"
+   },
+   "desc": {
+    "en": "Tribute concert recreating Genesis' Phil Collins era",
+    "fr": "Concert hommage recréant l'ère Phil Collins de Genesis"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "recurring": null,
+   "when": {
+    "en": "Jan 15 & 16 · 8 p.m.",
+    "fr": "15 et 16 janv. · 20 h"
+   },
+   "price": {
+    "en": "$72.25–112.50",
+    "fr": "72,25–112,50 $"
+   },
+   "min": 72.25,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/the-musical-box",
+   "added": "2026-12-21",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
+  },
+  {
+   "id": "faubert-contes",
+   "category": "shows",
+   "title": {
+    "en": "30 years of storytelling with Michel Faubert",
+    "fr": "30 ans de contes avec Michel Faubert"
+   },
+   "desc": {
+    "en": "Storytelling night in French, La nuit des temps",
+    "fr": "Soirée de contes, La nuit des temps"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-01-28",
+   "end": "2027-01-29",
+   "recurring": null,
+   "when": {
+    "en": "Jan 28 & 29 · 8 p.m.",
+    "fr": "28 et 29 janv. · 20 h"
+   },
+   "price": {
+    "en": "$30 · student rate available",
+    "fr": "30 $ · tarif étudiant disponible"
+   },
+   "min": 30,
+   "tag": "value",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/michel-faubert",
+   "added": "2026-12-21",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
+  },
+  {
+   "id": "dragon2-concert",
+   "category": "shows",
+   "title": {
+    "en": "How to Train Your Dragon 2 in Concert",
+    "fr": "Dragons 2 en concert"
+   },
+   "desc": {
+    "en": "The animated film shown on screen with a live orchestra playing the score",
+    "fr": "Le film d’animation projeté sur écran avec orchestre en direct"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-01-29",
+   "end": "2027-01-30",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jan 29 · 7:30 p.m. / Sat, Jan 30 · 2 p.m.",
+    "fr": "Ven. 29 janv. · 19 h 30 / sam. 30 janv. · 14 h"
+   },
+   "price": {
+    "en": "$54.98–119.99 · family-friendly · may be limited",
+    "fr": "54,98–119,99 $ · pour toute la famille · places possiblement limitées"
+   },
+   "min": 54.98,
+   "tag": "popular",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/how-train-your-dragon-2-in-concert",
+   "added": "2026-12-23",
+   "image": null,
+   "times": [
+    "14:00",
+    "19:30"
+   ]
+  },
+  {
+   "id": "pop-piano-roses",
+   "category": "music",
+   "title": {
+    "en": "Pop Piano | Under the Roses",
+    "fr": "Pop Piano | Under the Roses"
+   },
+   "desc": {
+    "en": "A cabaret-style night of pop songs at the piano",
+    "fr": "Une soirée cabaret de chansons pop au piano"
+   },
+   "where": "Cinquième Salle",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "recurring": null,
+   "when": {
+    "en": "Sun, Jan 24 · 6:30 p.m.",
+    "fr": "Dim. 24 janv. · 18 h 30"
+   },
+   "price": {
+    "en": "$30–50 · cheapest seats from $30",
+    "fr": "30–50 $ · meilleurs prix dès 30 $"
+   },
+   "min": 30,
+   "tag": "value",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/pop-piano-under-the-roses",
+   "added": "2026-12-23",
+   "image": null,
+   "times": [
+    "18:30"
+   ]
+  },
+  {
+   "id": "pineault-nouveau",
+   "category": "shows",
+   "title": {
+    "en": "Guillaume Pineault: new show",
+    "fr": "Guillaume Pineault : nouveau spectacle"
+   },
+   "desc": {
+    "en": "Stand-up comedy in French, 1h30 with no intermission",
+    "fr": "Humour en français, 1 h 30 sans entracte"
+   },
+   "where": "Monument-National",
+   "start": "2027-01-26",
+   "end": "2027-01-26",
+   "recurring": null,
+   "when": {
+    "en": "Tue, Jan 26 · 8 p.m.",
+    "fr": "Mar. 26 janv. · 20 h"
+   },
+   "price": {
+    "en": "$44.50 (taxes and fees included)",
+    "fr": "44,50 $ (taxes et frais inclus)"
+   },
+   "min": 44.5,
+   "tag": "onenight",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/guillaume-pineault-nouveau-spectacle",
+   "added": "2026-12-23",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
   }
  ],
  "codes": [
@@ -4280,10 +4833,10 @@
     "fr": "35 ans et moins"
    },
    "note": {
-    "en": "Last season $30 · confirm this season",
-    "fr": "L’an dernier 30 $ · à confirmer"
+    "en": "$30 in most Maison symphonique sections · limited seats",
+    "fr": "30 $ dans la plupart des sections de la Maison symphonique · places limitées"
    },
-   "url": "https://www.osm.ca/en/35years",
+   "url": "https://osm.ca/en/35-and-under/",
    "code": null,
    "ends": null
   },
@@ -4514,6 +5067,10 @@
   "Le National": [
    45.5194,
    -73.5575
+  ],
+  "Le Balcon": [
+   45.5052,
+   -73.5696
   ]
  }
 }

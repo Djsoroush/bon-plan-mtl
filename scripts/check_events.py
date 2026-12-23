@@ -95,7 +95,7 @@ for i, e in enumerate(data.get("events", [])):
     url = e.get("url", "")
     if not isinstance(url, str) or not url.startswith("https://"):
         err(w, "url must start with https://")
-    elif e.get("source") != "ticketmaster" and url.rstrip("/").endswith(tuple(x.rstrip("/") for x in BAD_URL_ENDINGS)):
+    elif url.rstrip("/").endswith(tuple(x.rstrip("/") for x in BAD_URL_ENDINGS)):
         err(w, f"url looks like a general listing page, not the event's own page: {url}")
 
 # Festivals: {"id", "name", "short", "desc", "start", "end", "where", "url", "deals": [{en, fr}], "added"}.
@@ -143,8 +143,6 @@ for name, ll in venues.items():
         err(f"venue {name}", "needs [latitude, longitude] in the Montreal area, e.g. [45.5084, -73.5664]")
 missing = set()
 for e in data.get("events", []):
-    if e.get("source") == "ticketmaster":
-        continue
     v = _re.split(r",| · | – ", _re.sub(r"\s*\([^)]*\)\s*", " ", e.get("where", "")))[0].strip()
     if v and v not in venues:
         missing.add(v)

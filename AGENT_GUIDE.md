@@ -51,9 +51,8 @@ Deals
 6. **Do not delete events.** Past events stay (the site greys them out automatically).
    Correct a hand-picked event only if the official page shows a change (date, price, venue,
    cancellation — for a cancellation, add " (cancelled)" / " (annulé)" to the title).
-7. **Do not touch** events with `"source": "ticketmaster"`; another script manages them.
-8. Skip sports, private events, parking/VIP packages and anything not in Montreal.
-9. At most 5 new events per run; pick the best ones and leave the rest for the next run.
+7. Skip sports, private events, parking/VIP packages and anything not in Montreal.
+8. At most 5 new events per run; pick the best ones and leave the rest for the next run.
 
 ## Festivals
 

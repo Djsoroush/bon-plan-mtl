@@ -113,7 +113,9 @@ flowchart LR
   opening any website; if there is nothing new it stops at once.
 - **Festivals count as one.** A new festival is 1 of the 5 new events per run, and all its announced shows come
   with it. Only its tagged picks reach the main list; the rest wait on its festival page.
-- **No database, no build step.** One HTML file, one JSON file and four small Cloudflare functions.
+- **No database, no build step.** One HTML file, one JSON file and five small Cloudflare functions.
+- **Search engines read it like people do.** The server puts each event's text, date, place and price straight into its
+  page (with Google's event format), and `/sitemap.xml` is made from `events.json`, so new events are listed there by themselves.
 - **This README is kept up to date** with every new feature.
 
 ## 🧰 Built with
@@ -133,15 +135,18 @@ Plain **HTML, CSS and JavaScript** (no framework) · **Cloudflare Pages** + Page
 | `events.json` | The list of festivals, events, codes and sales. **This is the only file you edit to add events.** |
 | `icon.svg`, `icon-*.png` | The ticket-pin logo: browser tab and phone home-screen icons. |
 | `manifest.webmanifest` | Lets the site open like an app after "Add to Home Screen". |
-| `robots.txt` | Asks search engines not to list the site (link-preview bots are allowed, so shared links show a preview). |
-| `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens that event's page on the site and gives WhatsApp, Facebook, X etc. a preview with the event's picture, title, date, place and price (square picture for WhatsApp). |
+| `robots.txt` | Lets search engines and link-preview bots read the site, and tells them where the sitemap is. |
+| `functions/sitemap.xml.js` | `/sitemap.xml`: the list of coming events and festivals for search engines, made from `events.json`. |
+| `functions/_shared.js` | Code the page functions share: the event's text in the page, its details in Google's event format, and the “not found” answer. |
+| `404.html` | The “Page not found” page (English and French) for wrong addresses. |
+| `functions/e/[id].js` | Shared event links (`/e/<event id>`): opens that event's page on the site puts the event's text in the page for search engines, and gives WhatsApp, Facebook, X etc. a preview with the event's picture, title, date, place and price (square picture for WhatsApp). |
 | `festivals/watch.json` | The festivals the daily festival watch follows (their program pages). `festivals/state.json` = what it saw last; `festivals/pending.json` = new shows waiting for the festival task. |
 | `scripts/watch_festivals.py` | The free daily festival check (run by `.github/workflows/festival-watch.yml`). |
 | `functions/f/[id].js` | Shared festival links (`/f/<festival id>`): opens that festival's page and gives link previews the festival's poster, dates and number of shows. |
 | `functions/cal/[id].js` | “Add to calendar” files: `/cal/<event id>` for one event, `/cal/plan?ids=…` for everything in My plan (`.ics`, for iPhone, Mac and Outlook). |
 | `og.png` | The general picture shown in link previews (homepage, or events without their own picture). |
 | `posters/` | Each event's own poster (event page), card drawing (list) and Instagram story picture, made automatically by `scripts/make_posters.js` (no AI: a symbol library + rules that read each event's title). `needs-art.json` lists events that still need their own art (no matching scene, or a scene another event already uses). |
-| `functions/index.js` | Gives WhatsApp a square link picture for the homepage. |
+| `functions/index.js` | The homepage: puts the list of coming events in the page for search engines, and gives WhatsApp a square link picture. |
 | `og-square.png` | The homepage's square link picture for WhatsApp. |
 | `og/` | One preview picture per event (English and French), made automatically by `scripts/make_share_images.js` and the "Posters and share images" GitHub Action whenever `events.json` changes. |
 | `scripts/` | `check_events.py` (checks `events.json`), `make_posters.js` (posters), `check_posters.js` (free check: which events need new art), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |

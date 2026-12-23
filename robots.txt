@@ -1,15 +1,5 @@
-# Search engines: please don't list the site.
+# Everyone may read the site: search engines and link-preview bots.
 User-agent: *
-Disallow: /
-
-# Link-preview bots may read pages, so shared links show a proper preview.
-User-agent: Twitterbot
-User-agent: facebookexternalhit
-User-agent: Facebot
-User-agent: LinkedInBot
-User-agent: WhatsApp
-User-agent: TelegramBot
-User-agent: Slackbot-LinkExpanding
-User-agent: Discordbot
-User-agent: Applebot
 Allow: /
+
+Sitemap: https://bonplanmtl.pages.dev/sitemap.xml

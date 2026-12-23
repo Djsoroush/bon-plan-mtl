@@ -1,0 +1,27 @@
+name: Check event data
+
+# Checks events.json on every change. Cloudflare runs the same check before it publishes (see README).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50      # to compare with the version before this change
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test the checker
+        run: python scripts/test_check_events.py
+      - name: Check events.json
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha || 'HEAD~1' }}
+        run: python scripts/check_events.py --against "$BEFORE"

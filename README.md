@@ -11,6 +11,7 @@
 <p align="center">
   <img alt="Hosted on Cloudflare Pages" src="https://img.shields.io/badge/hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflare&logoColor=white">
   <img alt="Updated Mon / Wed / Fri" src="https://img.shields.io/badge/updated-Mon%20·%20Wed%20·%20Fri-1E7B4F">
+  <a href="https://github.com/Djsoroush/bon-plan-mtl/actions/workflows/check.yml"><img alt="Event data check" src="https://github.com/Djsoroush/bon-plan-mtl/actions/workflows/check.yml/badge.svg?branch=main"></a>
   <img alt="Bilingual EN / FR" src="https://img.shields.io/badge/bilingual-EN%20%2F%20FR-1F49A6">
   <img alt="No framework" src="https://img.shields.io/badge/stack-HTML%20·%20JS%20·%20JSON-15171C">
   <img alt="Posters" src="https://img.shields.io/badge/posters-drawn%20by%20code-C2410C">
@@ -90,6 +91,7 @@ flowchart LR
     A["🤖 Update assistant<br/>Mon · Wed · Fri"] -->|"checks official sites + festival lineups,<br/>adds up to 5 events (a festival = 1)"| B["events.json"]
     W["🔭 Festival watch<br/>(GitHub Action, daily, free)"] -->|"new shows, with their date,<br/>time, place and price"| FW["🎪 Festival task<br/>(AI, only when needed)"]
     FW --> B
+    B --> K["✅ Data check<br/>(a mistake stops here)"]
     B --> C["⚙️ GitHub Action<br/>(free, no AI)"]
     C --> D["🎨 Posters + card drawings<br/>+ Instagram stories"]
     C --> E["🔗 Link-preview pictures<br/>(EN · FR · WhatsApp)"]
@@ -98,7 +100,7 @@ flowchart LR
     S["📋 Saturday review<br/>whole site + text report"] -.->|"art missing /<br/>monthly seasonal"| P
     D --> G["☁️ Cloudflare Pages<br/>bonplanmtl.pages.dev"]
     E --> G
-    B --> G
+    K --> G
 ```
 
 - **Facts only from official pages.** Every event links to its own page on the venue or organiser’s site.
@@ -114,6 +116,9 @@ flowchart LR
 - **Festivals count as one.** A new festival is 1 of the 5 new events per run, and all its announced shows come
   with it. Only its tagged picks reach the main list; the rest wait on its festival page.
 - **No database, no build step.** One HTML file, one JSON file and five small Cloudflare functions.
+- **Every change is checked before it goes live.** `scripts/check_events.py` looks for wrong dates, times, prices, links,
+  missing French, copies and deleted events. It runs on GitHub for every change, and again on Cloudflare before
+  publishing: if it finds a problem, the new version is not published and the site stays as it was.
 - **Search engines read it like people do.** The server puts each event's text, date, place and price straight into its
   page (with Google's event format), and `/sitemap.xml` is made from `events.json`, so new events are listed there by themselves.
 - **This README is kept up to date** with every new feature.
@@ -149,7 +154,7 @@ Plain **HTML, CSS and JavaScript** (no framework) · **Cloudflare Pages** + Page
 | `functions/index.js` | The homepage: puts the list of coming events in the page for search engines, and gives WhatsApp a square link picture. |
 | `og-square.png` | The homepage's square link picture for WhatsApp. |
 | `og/` | One preview picture per event (English and French), made automatically by `scripts/make_share_images.js` and the "Posters and share images" GitHub Action whenever `events.json` changes. |
-| `scripts/` | `check_events.py` (checks `events.json`), `make_posters.js` (posters), `check_posters.js` (free check: which events need new art), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |
+| `scripts/` | `check_events.py` (checks `events.json`; Cloudflare runs it as the build command, `python3 scripts/check_events.py --live`), `test_check_events.py` (its tests), `make_posters.js` (posters), `check_posters.js` (free check: which events need new art), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |
 | `POSTER_ARTIST.md` | How the poster artist and the Saturday review draw new art in the site's style. |
 | `AGENT_GUIDE.md` | The rules the update assistant follows (sources, facts only from official pages, EN + FR, never delete events). |
 | `docs/` | The pictures in this README. |

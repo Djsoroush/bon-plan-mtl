@@ -205,7 +205,9 @@ Sale calendar item: `{"when": {en, fr}, "name": {en, fr}, "note": {en, fr}}`.
 1. Read `events.json`.
 2. Check the sources. Collect new events, new deals, and changes to existing ones.
 3. Edit `events.json`; set `updated` to today.
-4. Run `python3 scripts/check_events.py`. Fix every error it reports.
+4. Run `python3 scripts/check_events.py` before you commit. Fix every problem it reports, and look at every
+   "Please check" note (correct the event if the note is right). The same check runs on Cloudflare: if a problem is
+   pushed anyway, the site is not updated until it is fixed. It also refuses deleted events and changed ids.
 5. If anything changed, commit to `main` with a message like
    `Daily update: +3 events, 1 new code` and push. If nothing changed, do not commit.
 6. Write a short summary of what you added or changed (titles + why each is a good deal).

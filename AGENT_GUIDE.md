@@ -145,6 +145,8 @@ Until new art is drawn they get a temporary colour variant, so nothing on the si
 event that is **new in this run**, the daily agent starts the "Bon Plan MTL poster artist" scheduled task
 (see its own prompt); the daily agent itself never draws posters or edits `posters/` or `scripts/`.
 The Saturday review starts the poster artist for anything still on the list, and once a month for seasonal symbols.
+Start the poster artist **without any added text** (the start call refuses text): it draws whatever `scripts/check_posters.js`
+lists, and it does the monthly seasonal symbols by itself on the first Saturday of the month.
 
 ## events.json format
 

@@ -1,8 +1,10 @@
 # Notes for AI agents (Bon Plan MTL)
 
-- **Always update `README.md` (and its pictures in `docs/`) whenever the site gets a new or changed feature**,
-  in the same change that adds the feature (Soroush's standing request). Keep the Highlights table, the
-  screenshots and "How it runs by itself" accurate.
+- **Always update the documentation whenever the site gets a new or changed feature**, in the same change
+  (Soroush's standing request): the feature table in `docs/FEATURES.md`, "how it runs" and the file list in
+  `docs/MAINTAINING.md`, and the pictures in `docs/`. Keep `README.md` short: it is the page employers read, so
+  change it only when a main feature, a picture or a fact in it changes. "Why I built it", "My part" and
+  "What I learned" are Soroush's own story: never add facts there that they did not say.
 - Test site changes on the `preview` branch (preview.bonplanmtl.pages.dev) and show Soroush before
   merging to `main`, unless he says to publish directly.
 - The scheduled update assistant follows `AGENT_GUIDE.md` and edits only `events.json`.

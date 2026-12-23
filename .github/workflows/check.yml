@@ -1,6 +1,6 @@
 name: Check event data
 
-# Checks events.json on every change. Cloudflare runs the same check before it publishes (see README).
+# Checks events.json on every change. Cloudflare runs the same check before it publishes (see docs/MAINTAINING.md).
 on:
   push:
   pull_request:

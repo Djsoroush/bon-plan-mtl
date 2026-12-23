@@ -1,5 +1,5 @@
 {
-  "_note": "Festivals the free daily check watches (scripts/watch_festivals.py). pages = where its shows are listed; pattern = which links count as shows; check: \"weekly\" = the page needs a browser, so the AI festival task checks it once a week instead. ids = this festival's ids in events.json (empty until it is added).",
+  "_note": "Festivals the free daily check watches (scripts/watch_festivals.py). pages = where its shows are listed; pattern = which links count as shows; check: \"weekly\" = the page needs a browser, so the AI festival task checks it once a week instead. ids = this festival's ids in events.json (empty until it is added). skip_text = pages with this text are not festival shows and are dropped (Nuits d'Afrique: club nights outside July).",
   "festivals": [
     {
       "key": "jazzfest",
@@ -86,7 +86,8 @@
         "https://festivalnuitsdafrique.com/concerts/"
       ],
       "ids": [],
-      "pattern": "/concerts/[^/]+"
+      "pattern": "/concerts/[^/]+",
+      "skip_text": "Chaque semaine|Date: \\d\\d/(0[1-6]|09|1[0-2])/"
     },
     {
       "key": "mural",

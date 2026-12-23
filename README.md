@@ -39,8 +39,8 @@ and every event has its **own original poster**, drawn automatically in the site
 | 🔗 **Share to any app** | Each event has its own link. Previews show the event’s poster (wide for Telegram/Facebook/X, square for WhatsApp). |
 | 📸 **Instagram story in one tap** | A ready-made 1080×1920 story picture with the event’s link. |
 | 🇬🇧🇫🇷 **Fully bilingual** | Every title, date, price and button in English and French; follows the phone’s language. |
-| 🗓️ **Always up to date by itself** | “Happening now”, “This week”, “Last chance”, “New” and “Sold out” labels change with the date; past events turn grey. |
-| 🔍 **Search & filters** | Category chips with live counts, then **one small button per filter**: **📍 Near me** (orange outline), Price, Date, Deal type, Time of day, Venue and Sort. Each opens its own little panel (a bottom sheet on phones) with a two-handle **price slider** that shows the lowest and highest price above its handles, your own dates, deal types, and a **scrollable venue list** (busiest venues first, with a search box), all with live counts. A chosen filter turns **light orange** and shows its value (“Under $50”), and a **Clear all** link appears as soon as any filter is on; the site remembers your choices. Every option is built from the event list, so **new venues, prices and deals appear by themselves**. |
+| 🗓️ **Always up to date by itself** | “Happening now”, “This week”, “Last chance”, “New” and “Sold out” labels change with the date, and shows that are not on every day only say “Happening now” on the days they are; past events turn grey. |
+| 🔍 **Search & filters** | Search works with or without accents (*noel* finds *Noël*). Category chips with live counts, then **one small button per filter**: **📍 Near me** (orange outline), Price, Date, Deal type, Time of day, Venue and Sort. Each opens its own little panel (a bottom sheet on phones) with a two-handle **price slider** that shows the lowest and highest price above its handles, your own dates, deal types, and a **scrollable venue list** (busiest venues first, with a search box), all with live counts. A chosen filter turns **light orange** and shows its value (“Under $50”), and a **Clear all** link appears as soon as any filter is on; the site remembers your choices. Every option is built from the event list, so **new venues, prices and deals appear by themselves**. |
 | 📅 **Calendar view** | A **List \| Calendar** switch next to “Coming up” (and a *Calendar* link in the menu, or `/#calendar`). The month view is a wall of posters: each day square splits to show every one-time event’s poster (1 full, 2 halves, 3 = one big + two small, 4 quarters, “+N” after that) with an orange count; click a day to see its events, times and prices on the right. **Show** switches (Free, Shows, Music, Nights out, Festivals, with counts and their colours) turn each kind on or off. Shows that run for a week or more sit behind one **“16 shows running all month”** button that opens a **scrollable list** like the Venue filter (a bottom sheet on phones, with a search box), soonest-ending first; the side panel shows 4 of them with *Show all*. Switch to **Week** for a planner of poster cards; change month and year, jump to Today, and **search** inside the calendar. **Festivals** show as a coloured band under their days, with a **festival chip you tap to switch between our picks and all its shows** (✓ and a coloured border when all are shown; › opens the festival page), and the chosen day says which festival is on. |
 | 📍 **Near me** | Tap it and the browser asks straight away to share your location (if location is blocked for the site, a short note says how to allow it); then every event shows its distance, you can pick 1, 3, 5 or 10 km, and the list sorts nearest first. The location stays on the device: it is never sent or saved. Each venue’s map position is kept in `events.json`, and the update assistant adds new venues. |
 | 🌙 **Day & night mode** | Follows the phone or computer’s dark-mode setting, with a ☀️/🌙 button that remembers your choice. The Montreal skyline lights up at night. |
@@ -88,15 +88,14 @@ get the same poster. The logo line sits at exactly the same place on every one.
 ```mermaid
 flowchart LR
     A["🤖 Update assistant<br/>Mon · Wed · Fri"] -->|"checks official sites + festival lineups,<br/>adds up to 5 events (a festival = 1)"| B["events.json"]
-    T["🎫 Ticketmaster script<br/>(GitHub Action, daily)"] --> B
-    W["🔭 Festival watch<br/>(GitHub Action, daily, free)"] -->|"new shows on a festival page"| FW["🎪 Festival task<br/>(AI, only when needed)"]
+    W["🔭 Festival watch<br/>(GitHub Action, daily, free)"] -->|"new shows, with their date,<br/>time, place and price"| FW["🎪 Festival task<br/>(AI, only when needed)"]
     FW --> B
     B --> C["⚙️ GitHub Action<br/>(free, no AI)"]
     C --> D["🎨 Posters + card drawings<br/>+ Instagram stories"]
     C --> E["🔗 Link-preview pictures<br/>(EN · FR · WhatsApp)"]
     A -.->|"new kind of event?<br/>free poster check"| P["🎨 Poster artist<br/>(draws new art the same day)"]
     P --> C
-    W["📋 Saturday review<br/>whole site + text report"] -.->|"art missing /<br/>monthly seasonal"| P
+    S["📋 Saturday review<br/>whole site + text report"] -.->|"art missing /<br/>monthly seasonal"| P
     D --> G["☁️ Cloudflare Pages<br/>bonplanmtl.pages.dev"]
     E --> G
     B --> G
@@ -110,7 +109,8 @@ flowchart LR
   short text report, and starts the poster artist (Opus) only if art is missing or for the monthly seasonal
   symbols (2–3 months ahead).
 - **Festivals are watched every day for free.** A GitHub check compares each festival's program page with
-  yesterday's; an AI task runs only when there are new shows (it stops at once otherwise).
+  yesterday's and saves the date, time, place and price of each new show. An AI task then adds them, without
+  opening any website; if there is nothing new it stops at once.
 - **Festivals count as one.** A new festival is 1 of the 5 new events per run, and all its announced shows come
   with it. Only its tagged picks reach the main list; the rest wait on its festival page.
 - **No database, no build step.** One HTML file, one JSON file and four small Cloudflare functions.
@@ -119,7 +119,7 @@ flowchart LR
 ## 🧰 Built with
 
 Plain **HTML, CSS and JavaScript** (no framework) · **Cloudflare Pages** + Pages Functions ·
-**GitHub Actions** · **Playwright** (to draw posters) · fonts **Lora** and **Inter** (SIL Open Font License).
+**GitHub Actions** · **Playwright** (to draw posters) · fonts **Fraunces** and **Inter** (site), **Lora** and **Inter** (posters) (SIL Open Font License).
 
 ---
 
@@ -177,6 +177,8 @@ Copy one block in `events.json` and change it:
 - `tag`: `free`, `best`, `promo`, `value`, `popular`, `unique`, `selling`, `onenight` or `soldout`
 - `lang`: `"fr"` for shows in French (shows the "In French" tag), otherwise `null`
 - `recurring`: `null`, `"any"` (most nights) or `"weekly:1"` (every Monday; 0 = Sunday … 6 = Saturday)
+- `dates` or `closed` (optional): for a run that is not open every day, the only days it is on
+  (`["2027-02-11", "2027-02-12"]`) or the days it is closed (`["mon", "2026-12-25"]`)
 - `added`: the day you add it (for the "New" badge)
 - `festival` (optional): the festival's id, for a show that is part of a festival
 - `image`: always `null` (posters are drawn automatically; real posters are never copied)

@@ -4,12 +4,15 @@ Run: python3 scripts/check_events.py   (prints problems; exit code 1 if any)
 """
 import datetime as dt
 import json
+import re
 import sys
 
 CATS = {"free", "shows", "music", "nights"}
 TAGS = {"free", "best", "promo", "value", "popular", "unique", "selling", "onenight", "soldout", None}
 BAD_URL_ENDINGS = ("/programming", "/programmation", "/free-activities", "/activites-gratuites", "/en", "/fr", "/en/", "/fr/")
+WEEKDAYS = ("sun", "mon", "tue", "wed", "thu", "fri", "sat")
 errors = []
+not_daily = []
 
 
 def err(where, msg):
@@ -65,6 +68,25 @@ for i, e in enumerate(data.get("events", [])):
     r = e.get("recurring")
     if r not in (None, "any") and not (isinstance(r, str) and r.startswith("weekly:") and r[7:].isdigit() and 0 <= int(r[7:]) <= 6):
         err(w, "recurring must be null, 'any' or 'weekly:0'…'weekly:6'")
+    # Runs that are not open every day: "dates" (the only days it is on) or "closed" (weekdays or dates it is not).
+    for fld in ("dates", "closed"):
+        v = e.get(fld)
+        if v is None:
+            continue
+        if not isinstance(v, list) or not v:
+            err(w, f"{fld} must be a non-empty list")
+            continue
+        for x in v:
+            if fld == "closed" and x in WEEKDAYS:
+                continue
+            day = date(w, x, fld)
+            if day and s and en and not s <= day <= en:
+                err(w, f"{fld}: {x} is outside start–end")
+    if e.get("dates") and e.get("closed"):
+        err(w, "use dates or closed, not both")
+    if not r and not e.get("dates") and not e.get("closed") and s and en and (en - s).days >= 6 \
+            and re.search(r"weekend|select|some |closed|sat & sun|\d+ shows|mostly", str((e.get("when") or {}).get("en")), re.I):
+        not_daily.append(e.get("id"))
     if e.get("lang") not in (None, "fr"):
         err(w, "lang must be null or 'fr'")
     m = e.get("min")
@@ -141,6 +163,9 @@ for i, c in enumerate(data.get("codes", [])):
 for i, s in enumerate(data.get("sales", [])):
     for f in ("when", "name", "note"):
         pair(f"sale {i}", s, f)
+
+if not_daily:
+    print("Note: not open every day? Add \"dates\" or \"closed\" to: " + ", ".join(not_daily))
 
 if errors:
     print("Problems found:")

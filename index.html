@@ -681,6 +681,14 @@ var CORE = (function () {
   function diff(a, b) { return Math.round((a - b) / DAY); }
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
 
+  // Is a run open on this day of it? "dates" = the only days it is on; "closed" = weekdays ("mon") or dates it is not.
+  var WD = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  function openOn(e, d) {
+    if (Array.isArray(e.dates)) return e.dates.indexOf(iso(d)) >= 0;
+    if (Array.isArray(e.closed)) return e.closed.indexOf(WD[d.getDay()]) < 0 && e.closed.indexOf(iso(d)) < 0;
+    return true;
+  }
+
   // Work out where an event stands on a given day.
   function status(e, today) {
     var start = parse(e.start), end = parse(e.end || e.start);
@@ -692,8 +700,13 @@ var CORE = (function () {
       var next = addDays(from, (wd - from.getDay() + 7) % 7);
       return { kind: 'upcoming', date: next, days: diff(next, today), weekly: true };
     }
-    if (diff(start, today) <= 0) return { kind: 'now', date: today, days: 0, left: diff(end, today) };
-    return { kind: 'upcoming', date: start, days: diff(start, today) };
+    // A run that is not open every day: its next open day, and its last one.
+    var next1 = diff(start, today) > 0 ? start : today, last = end;
+    while (diff(end, next1) >= 0 && !openOn(e, next1)) next1 = addDays(next1, 1);
+    if (diff(end, next1) < 0) return { kind: 'past', date: end, days: Math.min(-1, diff(end, today)) };
+    while (diff(last, next1) > 0 && !openOn(e, last)) last = addDays(last, -1);
+    if (diff(next1, today) === 0) return { kind: 'now', date: today, days: 0, left: diff(last, today) };
+    return { kind: 'upcoming', date: next1, days: diff(next1, today) };
   }
   function bucket(st) {
     if (st.kind === 'past') return 'past';
@@ -724,7 +737,7 @@ var CORE = (function () {
     if (diff(d, start) < 0 || diff(end, d) < 0) return false;
     if (e.recurring === 'any') return true;
     if (e.recurring && e.recurring.indexOf('weekly:') === 0) return d.getDay() === +e.recurring.split(':')[1];
-    return true;
+    return openOn(e, d);
   }
   // Pick of the weekend: something on this Sat/Sun, favouring free events, deals and shows ending soon.
   function pick(events, today) {
@@ -873,6 +886,8 @@ var CORE = (function () {
   var DATA = null, POSTERS = {}, SLIDE = { timer: null, paused: false };
 
   function t() { return T[state.lang]; }
+  // Text for searching: small letters without accents, so "noel" finds "Noël" and "l'opera" finds "l’opéra".
+  function plain(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[’‘]/g, "'"); }
   function L(o) { return (o && (o[state.lang] || o.en)) || ''; }
 
   function view(e) {
@@ -977,9 +992,9 @@ var CORE = (function () {
     if (skip !== 'deals' && state.deals.length) { var d0 = dealsOf(e); if (!state.deals.some(function (k) { return d0.indexOf(k) >= 0; })) return false; }
     if (skip !== 'venues' && state.venues.length && state.venues.indexOf(venueOf(e)) < 0) return false;
     if (skip !== 'near' && nearOn() && state.radius) { var dk = distOf(e); if (dk === null || dk > state.radius) return false; }
-    var q = state.q.trim().toLowerCase();
+    var q = plain(state.q.trim());
     if (!q) return true;
-    var hay = [e.title.en, e.title.fr, e.desc.en, e.desc.fr, e.where, e.price.en, e.price.fr, T.en.cats[e.category], T.fr.cats[e.category], T.en.tags[e.tag], T.fr.tags[e.tag], festOf(e) ? festOf(e).name.en + ' ' + festOf(e).name.fr + ' ' + festOf(e).short.en + ' ' + festOf(e).short.fr : ''].join(' ').toLowerCase();
+    var hay = plain([e.title.en, e.title.fr, e.desc.en, e.desc.fr, e.where, e.price.en, e.price.fr, T.en.cats[e.category], T.fr.cats[e.category], T.en.tags[e.tag], T.fr.tags[e.tag], festOf(e) ? festOf(e).name.en + ' ' + festOf(e).name.fr + ' ' + festOf(e).short.en + ' ' + festOf(e).short.fr : ''].join(' '));
     return hay.indexOf(q) >= 0;
   }
 
@@ -1534,7 +1549,7 @@ var CORE = (function () {
         .sort(function (a, b) { return b.n - a.n || a.w.localeCompare(b.w); });
       var rows = list.map(function (x) {
         var on = state.venues.indexOf(x.w) >= 0;
-        var r = h('button', { type: 'button', class: 'vrow', 'data-fid': 'v-' + x.w, 'aria-pressed': String(on), 'data-name': x.w.toLowerCase() }, [h('span', { class: 'bx', 'aria-hidden': 'true', text: on ? '✓' : '' }), h('span', { text: x.w }), h('span', { class: 'c', text: String(x.n) })]);
+        var r = h('button', { type: 'button', class: 'vrow', 'data-fid': 'v-' + x.w, 'aria-pressed': String(on), 'data-name': plain(x.w) }, [h('span', { class: 'bx', 'aria-hidden': 'true', text: on ? '✓' : '' }), h('span', { text: x.w }), h('span', { class: 'c', text: String(x.n) })]);
         r.addEventListener('click', function () { var box = document.querySelector('.vlist'), y = box ? box.scrollTop : 0; toggleIn('venues', x.w); render(); var nb = document.querySelector('.vlist'); if (nb) nb.scrollTop = y; });
         return r;
       });
@@ -1542,7 +1557,7 @@ var CORE = (function () {
       var box = h('div', { class: 'vlist', role: 'group', 'aria-label': F.venue }, rows.concat([none]));
       var find = h('input', { type: 'search', class: 'vfind', placeholder: F.vfind, 'aria-label': F.vfind, value: state.vq || '' });
       function filt() {
-        var q = (find.value || '').trim().toLowerCase(), any = false; state.vq = find.value;
+        var q = plain((find.value || '').trim()), any = false; state.vq = find.value;
         rows.forEach(function (r) { var ok = !q || r.getAttribute('data-name').indexOf(q) >= 0; r.hidden = !ok; any = any || ok; });
         none.hidden = any;
       }
@@ -1773,14 +1788,14 @@ var CORE = (function () {
         var lx = h('button', { type: 'button', class: 'x', 'aria-label': tt.close, text: '×' });
         lx.addEventListener('click', function () { setPop(null); });
         var rows = longNow.map(function (v) {
-          var r = h('a', { class: 'vrow lrow', href: evLink(v.e), 'data-name': (L(v.e.title) + ' ' + v.e.where).toLowerCase() }, [pic(v.e), h('span', { class: 'tx' }, [h('b', { text: L(v.e.title) }), h('small', { text: venueOf(v.e) })]), h('span', { class: 'c', text: untilTxt(v.e) })]);
+          var r = h('a', { class: 'vrow lrow', href: evLink(v.e), 'data-name': plain(L(v.e.title) + ' ' + v.e.where) }, [pic(v.e), h('span', { class: 'tx' }, [h('b', { text: L(v.e.title) }), h('small', { text: venueOf(v.e) })]), h('span', { class: 'c', text: untilTxt(v.e) })]);
           r.addEventListener('click', function (ev) { if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); setPop(null); openEvent(v.e, true); });
           return r;
         });
         var lnone = h('div', { class: 'vnone', text: tt.empty, hidden: '' });
         var lbox = h('div', { class: 'vlist', role: 'list', 'aria-label': lbl }, rows.concat([lnone]));
         var lfind = h('input', { type: 'search', class: 'vfind', placeholder: C.findShow, 'aria-label': C.findShow });
-        lfind.addEventListener('input', function () { var q = lfind.value.trim().toLowerCase(), any = false; rows.forEach(function (r) { var ok = !q || r.getAttribute('data-name').indexOf(q) >= 0; r.hidden = !ok; any = any || ok; }); lnone.hidden = any; });
+        lfind.addEventListener('input', function () { var q = plain(lfind.value.trim()), any = false; rows.forEach(function (r) { var ok = !q || r.getAttribute('data-name').indexOf(q) >= 0; r.hidden = !ok; any = any || ok; }); lnone.hidden = any; });
         var lpop = h('div', { class: 'pop lpop', role: 'dialog', 'aria-label': lbl }, [h('div', { class: 'ph' }, [h('strong', { text: lbl }), lx])].concat(n0 > 8 ? [lfind, lbox] : [lbox]));
         lpop.addEventListener('click', function (ev) { ev.stopPropagation(); });
         lkids.push(lpop);

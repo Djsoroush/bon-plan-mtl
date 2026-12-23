@@ -60,7 +60,8 @@ export async function onRequest({ request, params, env }) {
   // Open-ended "any night" places (a jazz club, a bar) have no date to add, so they are left out.
   const events = ids.map((x) => (data.events || []).find((e) => e.id === x)).filter((e) => e && e.recurring !== 'any');
   if (!events.length) return new Response('Not found', { status: 404 });
-  const now = new Date(), today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  // Today in Montreal (in UTC it is already tomorrow every evening, which made weekly events start a week late).
+  const today = parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()));
   const name = id === 'plan' ? (lang === 'fr' ? 'Mon plan · Bon Plan MTL' : 'My plan · Bon Plan MTL') : 'Bon Plan MTL';
   const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bon Plan MTL//Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', fold(`X-WR-CALNAME:${text(name)}`)]
     .concat(TZ, events.map((e) => vevent(e, url.origin, lang, today)), ['END:VCALENDAR']).join('\r\n') + '\r\n';

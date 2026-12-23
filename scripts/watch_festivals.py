@@ -16,6 +16,7 @@ at once (no work, almost no usage); otherwise it adds or updates only those fest
 import html as htmllib
 import json, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -60,6 +61,15 @@ def clean(s):
     return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
+def montreal(v):
+    """2027-02-27T01:00:00Z → 2027-02-26 20:00 (event data often gives UTC, which can be the next day)."""
+    try:
+        d = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except ValueError:
+        return v
+    return d.astimezone(ZoneInfo("America/Toronto")).strftime("%Y-%m-%d %H:%M") if d.tzinfo else v
+
+
 def page_title(html):
     for tag in META.findall(html):
         if re.search(r"""property\s*=\s*["']og:title["']""", tag, re.I):
@@ -84,7 +94,7 @@ def page_events(html):
                 loc = loc[0] if isinstance(loc, list) and loc else loc
                 offers = x.get("offers")
                 offers = offers[0] if isinstance(offers, list) and offers else offers
-                e = {"name": x.get("name"), "start": x.get("startDate"), "end": x.get("endDate"),
+                e = {"name": x.get("name"), "start": montreal(x.get("startDate")), "end": montreal(x.get("endDate")),
                      "where": loc.get("name") if isinstance(loc, dict) else loc}
                 if isinstance(offers, dict):
                     e["price"] = offers.get("price") or offers.get("lowPrice")
@@ -139,7 +149,7 @@ def add_facts(pending, watch):
                 del facts[url]
         for url in [u for u in facts if u not in item["new_links"]]:
             del facts[url]
-    pending["festivals"] = [p for p in pending["festivals"] if p["new_links"] or p.get("removed")]
+    pending["festivals"] = [p for p in pending["festivals"] if p["new_links"] or p.get("removed", 0) >= 5]
 
 
 def show_links(f):

@@ -100,18 +100,24 @@ main festival's program page and compares its show links with yesterday's (`fest
 links go to **`festivals/pending.json`**. The festival task then:
 
 1. Reads `festivals/pending.json`. If `festivals` is empty (and it is not Saturday) → stop: nothing to do.
-2. For each pending festival, open its `site` and each `new_links` page (WebFetch; WebSearch on that domain if
-   refused) and follow **Festivals** above:
+2. For each pending festival, read its `facts` in the same file: for each new link, the show page's own title,
+   `lines` (its date, time, place and price lines) and sometimes `events` (Montreal time). **Do not open the
+   websites**: the morning run has nobody to allow it, and the facts were already copied from the official page.
+   Some `lines` belong to other shows listed on the same page: trust the title and `events` first. If something is
+   not in the facts, use the "see official site" wording; if a link has only an `error`, leave that link in
+   `pending.json` (the script tries it again the next day). Then follow **Festivals** above:
    - Festival not in `events.json` yet and its **dates are announced** → add it to `festivals` (with deals such
      as early-bird passes), even before the lineup ("Lineup coming soon" in `desc`), then add the shows.
    - New shows → add them (each with its own page). Tag the best ones. No 5-per-run limit for festival shows.
    - Changed shows (price now shown, sold out, new date, extra show) → update them.
    - Links that are not shows (news, merch, a year-round club night) → ignore.
 3. Put the festival's id in `ids` in `festivals/watch.json` when you add a new festival.
-4. Empty the list: `{"festivals": [], "updated": "<today>"}` in `festivals/pending.json`.
+4. Empty the list: `{"festivals": [], "updated": "<today>"}` in `festivals/pending.json` (keep only links that
+   have an `error`).
 5. **Saturdays only:** also check the festivals marked `"check": "weekly"` in `festivals/watch.json` (their pages
    need a browser) and any whose `festivals/state.json` entry has `"readable": false` for 3+ days: search
-   their site / news for new dates, lineup announcements, ticket on-sales and early-bird deals.
+   their site / news for new dates, lineup announcements, ticket on-sales and early-bird deals. Use WebSearch
+   first and open only pages it returned (a page that was not in a search result needs a permission).
 6. Run `python3 scripts/check_events.py`, commit `events.json` + `festivals/` ("Festival watch: Jazz Fest +4
    shows"), push. If a new festival has no poster drawing, start the poster artist (as the daily update does).
 
@@ -180,6 +186,9 @@ Event:
   ("7:30 p.m."), so always write times there as `7:30 p.m.` / `11 a.m.`.
 - Write deals in `price.en` with clear words, because the Deal type filter reads them: `student`, `youth`,
   `18–34`, `promo code`, `% off`, `sale`, `regular $X`.
+- **Runs that are not open every day** (a week or longer): say which days, or the site shows "Happening now" on a
+  closed day. `"dates": ["2027-02-11", "2027-02-12"]` = the only days it is on (best for shows), or
+  `"closed": ["mon", "2026-12-25"]` = weekdays and dates it is closed (best for exhibitions and markets). Never both.
 - `lang` = `"fr"` when the show is in French only; otherwise `null`.
 - `festival` (optional) = the id of the festival this show is part of (see "Festivals").
 - `recurring` = `null`, `"any"` (any night) or `"weekly:N"` (N = 0 Sun … 6 Sat).

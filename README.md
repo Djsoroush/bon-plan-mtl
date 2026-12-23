@@ -98,7 +98,7 @@ flowchart LR
 | Choice | Why |
 |---|---|
 | **One JSON file, no database** | The list is small, every change is visible in Git, and hosting is free. |
-| **Plain HTML, CSS and JavaScript** | Nothing to install or compile. The price: `index.html` has grown to about 2,000 lines, and I would split it next time. |
+| **Plain HTML, CSS and JavaScript** | Nothing to install or compile. The downside: `index.html` has grown to about 2,000 lines, so splitting it is on the list below. |
 | **Facts only from official pages** | Each event links to its own page. If a price is not confirmed, the site says so instead of guessing. |
 | **Text added by the server** | Each event page arrives with its text and event details, so search engines and link previews can read it. |
 | **Saved events stay on the device** | No account, and your location is never sent anywhere. |

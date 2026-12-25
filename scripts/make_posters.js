@@ -692,6 +692,8 @@ const CSS = `@font-face{font-family:Lora;src:url("${font('Lora-Variable.ttf')}")
 .band{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:var(--top) var(--pad) var(--foot)}
 .t{font-family:Lora,serif;font-weight:700;line-height:1.04;display:flex;align-items:flex-end}
 .t span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* room under the last line, so letters like g and p are not cut off (the negative margin keeps the layout the same) */
+.t span{padding-bottom:.18em;margin-bottom:-.18em}
 .fr,.info{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fr{font-family:Lora,serif;font-style:italic;font-weight:500;color:${C.yellow}}
 .info{font-weight:500;opacity:.9}

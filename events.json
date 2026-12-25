@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -493,19 +493,19 @@
    "end": "2026-12-28",
    "recurring": null,
    "when": {
-    "en": "Dec 27–28",
-    "fr": "27 et 28 déc."
+    "en": "Dec 27 & 28 · 11 a.m. & 3 p.m.",
+    "fr": "27 et 28 déc. · 11 h et 15 h"
    },
    "price": {
-    "en": "See site",
-    "fr": "Voir le site"
+    "en": "$89.83 (taxes and fees included)",
+    "fr": "89,83 $ (taxes et frais inclus)"
    },
    "tag": "unique",
    "lang": "fr",
    "url": "https://www.placedesarts.com/en/event/le-petit-prince-antoine-de-saint-exupery",
    "added": "2026-12-01",
    "image": null,
-   "min": null
+   "min": 89.83
   },
   {
    "id": "lotr",
@@ -523,19 +523,19 @@
    "end": "2027-01-10",
    "recurring": null,
    "when": {
-    "en": "Jan 8–10",
-    "fr": "8 au 10 janv."
+    "en": "Jan 8 & 9 · 7:30 p.m. · Jan 10 · 2 p.m.",
+    "fr": "8 et 9 janv. · 19 h 30 · 10 janv. · 14 h"
    },
    "price": {
-    "en": "Limited seats",
-    "fr": "Places limitées"
+    "en": "$99.99–187.46 · limited seats",
+    "fr": "99,99–187,46 $ · places limitées"
    },
    "tag": "selling",
    "lang": null,
    "url": "https://www.placedesarts.com/en/event/lord-rings-return-king-concert",
    "added": "2026-12-01",
    "image": null,
-   "min": null
+   "min": 99.99
   },
   {
    "id": "lumino",
@@ -823,16 +823,16 @@
     "fr": "Grand Minuit de Montréal (Nouvel An)"
    },
    "desc": {
-    "en": "Free outdoor New Year’s Eve party with a midnight countdown at the Old Port",
-    "fr": "Fête gratuite du Nouvel An en plein air avec décompte de minuit au Vieux-Port"
+    "en": "Free outdoor New Year’s Eve party at the Old Port: Ariane Roy, Dumas, Poirier, DJs and a midnight countdown",
+    "fr": "Fête gratuite du Nouvel An au Vieux-Port : Ariane Roy, Dumas, Poirier, DJ et décompte de minuit"
    },
    "where": "Quai Jacques-Cartier, Old Port",
    "start": "2026-12-31",
    "end": "2027-01-01",
    "recurring": null,
    "when": {
-    "en": "Thu, Dec 31 · evening to after midnight (see site)",
-    "fr": "Jeu. 31 déc. · en soirée jusqu’après minuit (voir site)"
+    "en": "Thu, Dec 31 · from 7:30 p.m. to after midnight",
+    "fr": "Jeu. 31 déc. · dès 19 h 30 jusqu’après minuit"
    },
    "price": {
     "en": "Free",
@@ -1278,11 +1278,11 @@
    },
    "where": "Théâtre Jean-Duceppe",
    "start": "2026-12-29",
-   "end": "2026-12-30",
+   "end": "2026-12-31",
    "recurring": null,
    "when": {
-    "en": "Dec 29 & 30 · 3 p.m. & 7:30 p.m.",
-    "fr": "29 et 30 déc. · 15 h et 19 h 30"
+    "en": "Dec 29 & 30 · 3 p.m. & 7:30 p.m. · Dec 31 · 11 a.m. (new date)",
+    "fr": "29 et 30 déc. · 15 h et 19 h 30 · 31 déc. · 11 h (nouvelle date)"
    },
    "price": {
     "en": "$54.49–84.66 · youth & student rates",
@@ -4164,10 +4164,10 @@
     "20:00"
    ],
    "price": {
-    "en": "Tickets on sale · see official site",
-    "fr": "Billets en vente · voir le site officiel"
+    "en": "$49–89 · youth rate available",
+    "fr": "49–89 $ · tarif jeunesse offert"
    },
-   "min": null,
+   "min": 49,
    "tag": "unique",
    "lang": null,
    "url": "https://www.montrealenlumiere.com/fr/programmation/danza-contemporanea-de-cuba-e009589",
@@ -4933,6 +4933,182 @@
    "url": "https://francosmontreal.com/fr/programmation/keith-kouna-e009742",
    "added": "2026-12-23",
    "image": null
+  },
+  {
+   "id": "patins-platines",
+   "category": "free",
+   "title": {
+    "en": "Patins Platines: DJ skating nights",
+    "fr": "Patins Platines : patin et DJ"
+   },
+   "desc": {
+    "en": "Free outdoor skating to live DJ sets, from disco to hip-hop · check that the rink is open (weather)",
+    "fr": "Patin extérieur gratuit au son de DJ, du disco au hip-hop · vérifiez que la patinoire est ouverte (météo)"
+   },
+   "where": "Esplanade Tranquille",
+   "start": "2026-12-04",
+   "end": "2027-03-12",
+   "recurring": null,
+   "when": {
+    "en": "Fridays · 7:30 p.m. – 11 p.m. · New Year’s Eve special Dec 31, 9:30 p.m. (no Jan 1)",
+    "fr": "Les vendredis · 19 h 30 à 23 h · spécial Nouvel An le 31 déc., 21 h 30 (pas le 1er janv.)"
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.quartierdesspectacles.com/en/activities-and-events/patins-platines",
+   "added": "2026-12-25",
+   "image": null,
+   "times": [
+    "19:30"
+   ],
+   "dates": [
+    "2026-12-25",
+    "2026-12-31",
+    "2027-01-08",
+    "2027-01-15",
+    "2027-01-22",
+    "2027-01-29",
+    "2027-02-05",
+    "2027-02-12",
+    "2027-02-19",
+    "2027-02-26",
+    "2027-03-05",
+    "2027-03-12"
+   ]
+  },
+  {
+   "id": "matieres-premieres",
+   "category": "free",
+   "title": {
+    "en": "Matières premières: video projections",
+    "fr": "Matières premières : projections vidéo"
+   },
+   "desc": {
+    "en": "Five giant video artworks projected on downtown building facades",
+    "fr": "Cinq œuvres vidéo géantes projetées sur des façades du centre-ville"
+   },
+   "where": "Quartier des Spectacles",
+   "start": "2026-12-01",
+   "end": "2027-01-20",
+   "recurring": null,
+   "when": {
+    "en": "Dec 1 – Jan 20",
+    "fr": "1er déc. au 20 janv."
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.quartierdesspectacles.com/en/activities-and-events/matieres-premieres",
+   "added": "2026-12-25",
+   "image": null
+  },
+  {
+   "id": "avatar-concert",
+   "category": "music",
+   "title": {
+    "en": "Avatar: The Last Airbender in Concert",
+    "fr": "Avatar : The Last Airbender en concert"
+   },
+   "desc": {
+    "en": "20th-anniversary concert: a live orchestra plays the score with scenes on a big screen (in English)",
+    "fr": "Concert du 20e anniversaire : un orchestre joue la musique devant les scènes sur grand écran (en anglais)"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-01-07",
+   "end": "2027-01-07",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Jan 7 · 7:30 p.m.",
+    "fr": "Jeu. 7 janv. · 19 h 30"
+   },
+   "price": {
+    "en": "$84.99–144.99",
+    "fr": "84,99–144,99 $"
+   },
+   "min": 84.99,
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/avatar-last-airbender-en-concert",
+   "added": "2026-12-25",
+   "image": null,
+   "times": [
+    "19:30"
+   ]
+  },
+  {
+   "id": "hallelujah-artchoral",
+   "category": "music",
+   "title": {
+    "en": "Hallelujah: Timeless Melodies for the Soul",
+    "fr": "Hallelujah : mélodies intemporelles pour l’âme"
+   },
+   "desc": {
+    "en": "Ensemble ArtChoral choir sings Leonard Cohen, Bernstein, Kurt Weill and more",
+    "fr": "Le chœur Ensemble ArtChoral chante Leonard Cohen, Bernstein, Kurt Weill et d’autres"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jan 15 · 7:30 p.m.",
+    "fr": "Ven. 15 janv. · 19 h 30"
+   },
+   "price": {
+    "en": "$35.95–65 (taxes and fees included)",
+    "fr": "35,95–65 $ (taxes et frais inclus)"
+   },
+   "min": 35.95,
+   "tag": "value",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/hallelujah-timeless-melodies-soul",
+   "added": "2026-12-25",
+   "image": null,
+   "times": [
+    "19:30"
+   ]
+  },
+  {
+   "id": "vision-diversite-57",
+   "category": "free",
+   "title": {
+    "en": "5 à 7 with Vision Diversité",
+    "fr": "5 à 7 avec Vision Diversité"
+   },
+   "desc": {
+    "en": "Free after-work concerts mixing world music traditions",
+    "fr": "Concerts gratuits après le travail, au croisement des musiques du monde"
+   },
+   "where": "Place des Arts, Salon urbain",
+   "start": "2027-01-28",
+   "end": "2027-01-30",
+   "recurring": null,
+   "when": {
+    "en": "Jan 28–30 · 5:30 p.m. – 7:30 p.m.",
+    "fr": "28 au 30 janv. · 17 h 30 à 19 h 30"
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/5-7-musicaux-vision-diversite",
+   "added": "2026-12-25",
+   "image": null,
+   "times": [
+    "17:30"
+   ]
   }
  ],
  "codes": [
@@ -5027,12 +5203,26 @@
     "fr": "Places mystère 28–30 $"
    },
    "note": {
-    "en": "Surprise seats, promo code MYST, on selected January 2027 concerts",
-    "fr": "Places surprise, code promo MYST, à certains concerts de janvier 2027"
+    "en": "Surprise seats, promo code MYST, on most 2026–2027 concerts · while supplies last",
+    "fr": "Places surprise, code promo MYST, à la plupart des concerts 2026–2027 · quantité limitée"
    },
-   "url": "https://osm.ca/en/concert/lalo-and-debussy-iberian-brilliance/",
+   "url": "https://osm.ca/en/mystery-ticket/",
    "code": "MYST",
-   "ends": "2027-01-21"
+   "ends": null
+  },
+  {
+   "org": "Place des Arts",
+   "offer": {
+    "en": "Boxing Day",
+    "fr": "Après-Noël"
+   },
+   "note": {
+    "en": "Up to 50% off over 40 shows · starts Dec 26 at noon, until Dec 31",
+    "fr": "Jusqu’à 50 % de rabais sur plus de 40 spectacles · dès le 26 déc. à midi, jusqu’au 31 déc."
+   },
+   "url": "https://www.placedesarts.com/en/promotion/boxing-day",
+   "code": null,
+   "ends": "2026-12-31"
   }
  ],
  "sales": [
@@ -5090,6 +5280,20 @@
    "note": {
     "en": "Presales for newsletter subscribers",
     "fr": "Préventes pour les abonnés"
+   }
+  },
+  {
+   "when": {
+    "en": "Dec 26 – 31",
+    "fr": "26 au 31 déc."
+   },
+   "name": {
+    "en": "Boxing Day",
+    "fr": "Après-Noël"
+   },
+   "note": {
+    "en": "Up to 50% off at Place des Arts",
+    "fr": "Jusqu’à 50 % de rabais à la Place des Arts"
    }
   }
  ],

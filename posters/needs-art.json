@@ -1,1 +1,37 @@
-[]
+[
+ {
+  "id": "avatar-concert",
+  "title": "Avatar: The Last Airbender in Concert",
+  "category": "music",
+  "scene": "filmconcert",
+  "reason": "shares the \"filmconcert\" scene with lotr"
+ },
+ {
+  "id": "hallelujah-artchoral",
+  "title": "Hallelujah: Timeless Melodies for the Soul",
+  "category": "music",
+  "scene": "chapel",
+  "reason": "shares the \"chapel\" scene with choralies"
+ },
+ {
+  "id": "matieres-premieres",
+  "title": "Matières premières: video projections",
+  "category": "free",
+  "scene": "free",
+  "reason": "no matching scene"
+ },
+ {
+  "id": "patins-platines",
+  "title": "Patins Platines: DJ skating nights",
+  "category": "free",
+  "scene": "dance",
+  "reason": "shares the \"dance\" scene with alvin-ailey"
+ },
+ {
+  "id": "vision-diversite-57",
+  "title": "5 à 7 with Vision Diversité",
+  "category": "free",
+  "scene": "jazz57",
+  "reason": "shares the \"jazz57\" scene with concordia-57"
+ }
+]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -330,7 +330,7 @@
     "en": "Les Grands Ballets’ holiday classic with a live orchestra",
     "fr": "Le classique des Fêtes des Grands Ballets, avec orchestre"
    },
-   "where": "Place des Arts",
+   "where": "Salle Wilfrid-Pelletier",
    "start": "2026-12-05",
    "end": "2026-12-30",
    "dates": [
@@ -343,12 +343,12 @@
    ],
    "recurring": null,
    "when": {
-    "en": "Until Dec 30 · matinees cost less",
-    "fr": "Jusqu’au 30 déc. · matinées moins chères"
+    "en": "Until Dec 30 · daily 2 p.m. · Dec 26 also 7:30 p.m.",
+    "fr": "Jusqu’au 30 déc. · tous les jours 14 h · 26 déc. aussi 19 h 30"
    },
    "price": {
-    "en": "From $79 · ages 18–34: 30% off",
-    "fr": "Dès 79 $ · 18–34 ans : 30 % de rabais"
+    "en": "$79–194 · ages 18–34: 30% off · limited seats Dec 26–28",
+    "fr": "79–194 $ · 18–34 ans : 30 % de rabais · places limitées 26–28 déc."
    },
    "tag": "popular",
    "lang": null,
@@ -518,7 +518,7 @@
     "en": "The Return of the King with a live orchestra",
     "fr": "Le Retour du roi avec orchestre sur scène"
    },
-   "where": "Place des Arts",
+   "where": "Salle Wilfrid-Pelletier",
    "start": "2027-01-08",
    "end": "2027-01-10",
    "recurring": null,
@@ -1255,10 +1255,10 @@
     "fr": "Sam. 26 déc. · 15 h · dim. 27 déc. · 14 h"
    },
    "price": {
-    "en": "$96.50–142.50 · student rates",
-    "fr": "96,50–142,50 $ · tarifs étudiants"
+    "en": "$96.50–142.50 · 17 & under $31.50 · student rates · limited seats",
+    "fr": "96,50–142,50 $ · 17 ans et moins 31,50 $ · tarifs étudiants · places limitées"
    },
-   "min": 96.5,
+   "min": 31.5,
    "tag": null,
    "lang": null,
    "url": "https://www.placedesarts.com/en/event/parapapam",
@@ -1285,8 +1285,8 @@
     "fr": "29 et 30 déc. · 15 h et 19 h 30 · 31 déc. · 11 h (nouvelle date)"
    },
    "price": {
-    "en": "$54.49–84.66 · youth & student rates",
-    "fr": "54,49–84,66 $ · tarifs jeunes et étudiants"
+    "en": "$54.49–84.66 · youth & student rates · limited seats Dec 29–30",
+    "fr": "54,49–84,66 $ · tarifs jeunes et étudiants · places limitées 29–30 déc."
    },
    "min": 54.49,
    "tag": "selling",
@@ -1453,19 +1453,26 @@
    "end": "2026-12-29",
    "recurring": null,
    "when": {
-    "en": "Dec 11 – 29",
-    "fr": "11 au 29 déc."
+    "en": "Dec 27 · 7 p.m. (2 p.m. sold out) · Dec 28 & 29 · 2 p.m.",
+    "fr": "27 déc. · 19 h (14 h complet) · 28 et 29 déc. · 14 h"
    },
    "price": {
-    "en": "See site",
-    "fr": "Voir le site"
+    "en": "See site · last tickets Dec 27–28",
+    "fr": "Voir le site · derniers billets 27–28 déc."
    },
    "min": null,
-   "tag": "popular",
+   "tag": "selling",
    "lang": null,
-   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/decembre-signe-quebec-issime",
+   "url": "https://quebecissime.com/decembre/",
    "added": "2026-12-06",
-   "image": null
+   "image": null,
+   "dates": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ]
   },
   {
    "id": "santa-kingdom",
@@ -1676,8 +1683,8 @@
     "fr": "Mer. 6 et jeu. 7 janv. · 20 h"
    },
    "price": {
-    "en": "See site (35 & under: $30, limited seats)",
-    "fr": "Voir le site (35 ans et moins : 30 $, places limitées)"
+    "en": "See site · 35 & under: $30 · limited seats",
+    "fr": "Voir le site · 35 ans et moins : 30 $ · places limitées"
    },
    "min": null,
    "tag": "popular",
@@ -4431,10 +4438,10 @@
     "fr": "Ven. 1er janv. · 14 h 30"
    },
    "price": {
-    "en": "$69.99–124.99",
-    "fr": "69,99–124,99 $"
+    "en": "$101.99–124.99 · limited seats",
+    "fr": "101,99–124,99 $ · places limitées"
    },
-   "min": 69.99,
+   "min": 101.99,
    "tag": "onenight",
    "lang": null,
    "url": "https://www.placedesarts.com/en/event/salute-vienna-new-years-concert-0",
@@ -4619,17 +4626,17 @@
    "end": "2026-12-27",
    "recurring": null,
    "when": {
-    "en": "Sun, Dec 27",
-    "fr": "Dim. 27 déc."
+    "en": "Sun, Dec 27 · 12:30 p.m.",
+    "fr": "Dim. 27 déc. · 12 h 30"
    },
    "price": {
-    "en": "See site",
-    "fr": "Voir le site"
+    "en": "From $45",
+    "fr": "À partir de 45 $"
    },
-   "min": null,
+   "min": 45,
    "tag": "unique",
    "lang": null,
-   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/gospel-brunch-with-michelle-sweeney-guests-montreal",
+   "url": "https://en.lebalcon.ca/brunch-gospel",
    "added": "2026-12-16",
    "image": null
   },

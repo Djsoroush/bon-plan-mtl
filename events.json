@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-28",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -45,6 +45,10 @@
    "end": "2027-02-06",
    "where": "Old Port of Montreal",
    "deals": [
+    {
+     "en": "Igloofête: free Saturday afternoons, 1 p.m. – 5 p.m.",
+     "fr": "Igloofête : samedis après-midi gratuits, 13 h à 17 h"
+    },
     {
      "en": "General admission from $49 (+ tax) per night",
      "fr": "Admission générale à partir de 49 $ (+ taxes) par soir"
@@ -347,8 +351,8 @@
     "fr": "Jusqu’au 30 déc. · tous les jours 14 h · 26 déc. aussi 19 h 30"
    },
    "price": {
-    "en": "$79–194 · ages 18–34: 30% off · limited seats Dec 26–28",
-    "fr": "79–194 $ · 18–34 ans : 30 % de rabais · places limitées 26–28 déc."
+    "en": "$79–194 · ages 18–34: 30% off · limited seats Dec 28",
+    "fr": "79–194 $ · 18–34 ans : 30 % de rabais · places limitées 28 déc."
    },
    "tag": "popular",
    "lang": null,
@@ -438,7 +442,7 @@
    },
    "price": {
     "en": "$75–89 · youth rate available",
-    "fr": "75–89 $ · tarif jeune offert"
+    "fr": "75–89 $ · tarif jeune disponible"
    },
    "tag": "unique",
    "lang": null,
@@ -562,7 +566,7 @@
    },
    "tag": "free",
    "lang": null,
-   "url": "https://www.bonjourquebec.com/en-us/listing/events/lumino/0s4d",
+   "url": "https://www.placedesarts.com/en/event/luminotherapie",
    "added": "2026-12-01",
    "image": null,
    "min": 0
@@ -676,13 +680,13 @@
     "en": "Free after-work jazz with Concordia musicians",
     "fr": "Jazz gratuit après le travail avec des musiciens de Concordia"
    },
-   "where": "Place des Arts",
+   "where": "Place des Arts, Salon urbain",
    "start": "2027-04-01",
    "end": "2027-04-03",
    "recurring": null,
    "when": {
-    "en": "Apr 1–3",
-    "fr": "1er au 3 avr."
+    "en": "Apr 1–3 · 5:30 p.m. – 7:30 p.m.",
+    "fr": "1er au 3 avr. · 17 h 30 à 19 h 30"
    },
    "price": {
     "en": "Free",
@@ -690,10 +694,13 @@
    },
    "tag": "free",
    "lang": null,
-   "url": "https://www.mtl.org/en/what-to-do/festivals-and-events/cinq-sept-musicaux-place-des-arts",
+   "url": "https://www.placedesarts.com/en/event/5-7-musicaux-concordia",
    "added": "2026-12-01",
    "image": null,
-   "min": 0
+   "min": 0,
+   "times": [
+    "17:30"
+   ]
   },
   {
    "id": "chatterley",
@@ -1281,8 +1288,8 @@
    "end": "2026-12-31",
    "recurring": null,
    "when": {
-    "en": "Dec 29 & 30 · 3 p.m. & 7:30 p.m. · Dec 31 · 11 a.m. (new date)",
-    "fr": "29 et 30 déc. · 15 h et 19 h 30 · 31 déc. · 11 h (nouvelle date)"
+    "en": "Dec 29 · 3 p.m. & 7:30 p.m. · Dec 30 · 7:30 p.m. (3 p.m. sold out) · Dec 31 · 11 a.m. (new date)",
+    "fr": "29 déc. · 15 h et 19 h 30 · 30 déc. · 19 h 30 (15 h complet) · 31 déc. · 11 h (nouvelle date)"
    },
    "price": {
     "en": "$54.49–84.66 · youth & student rates · limited seats Dec 29–30",
@@ -1453,12 +1460,12 @@
    "end": "2026-12-29",
    "recurring": null,
    "when": {
-    "en": "Dec 27 · 7 p.m. (2 p.m. sold out) · Dec 28 & 29 · 2 p.m.",
-    "fr": "27 déc. · 19 h (14 h complet) · 28 et 29 déc. · 14 h"
+    "en": "Dec 28 & 29 · 2 p.m.",
+    "fr": "28 et 29 déc. · 14 h"
    },
    "price": {
-    "en": "See site · last tickets Dec 27–28",
-    "fr": "Voir le site · derniers billets 27–28 déc."
+    "en": "See site · last tickets Dec 28 · new tickets added Dec 29",
+    "fr": "Voir le site · derniers billets 28 déc. · nouveaux billets 29 déc."
    },
    "min": null,
    "tag": "selling",
@@ -1617,8 +1624,8 @@
     "fr": "Mar. 19 janv. · 19 h 30"
    },
    "price": {
-    "en": "Mystery seats $28–30 (promo code MYST)",
-    "fr": "Places mystère 28–30 $ (code promo MYST)"
+    "en": "Sold out at placedesarts.com · check osm.ca for remaining seats · mystery seats $28–30 if available (promo code MYST)",
+    "fr": "Complet sur placedesarts.com · vérifiez les places restantes sur osm.ca · places mystère 28–30 $ si disponibles (code promo MYST)"
    },
    "min": 28,
    "tag": "unique",
@@ -1683,8 +1690,8 @@
     "fr": "Mer. 6 et jeu. 7 janv. · 20 h"
    },
    "price": {
-    "en": "See site · 35 & under: $30 · limited seats · up to 40% off at placedesarts.com with promo code SOLDESPDA2026 (selected seats, until Dec 31)",
-    "fr": "Voir le site · 35 ans et moins : 30 $ · places limitées · jusqu’à 40 % de rabais sur placedesarts.com avec le code promo SOLDESPDA2026 (places sélectionnées, jusqu’au 31 déc.)"
+    "en": "Sold out at placedesarts.com · check osm.ca for remaining seats · 35 & under: $30 if available",
+    "fr": "Complet sur placedesarts.com · vérifiez les places restantes sur osm.ca · 35 ans et moins : 30 $ si disponibles"
    },
    "min": null,
    "tag": "popular",
@@ -5116,6 +5123,223 @@
    "times": [
     "17:30"
    ]
+  },
+  {
+   "id": "balattou-nye",
+   "category": "nights",
+   "title": {
+    "en": "Tropical New Year’s Ball at Club Balattou",
+    "fr": "Bal de réveillon à la Tropicale au Club Balattou"
+   },
+   "desc": {
+    "en": "West African griot rhythms with Lasso, a hot meal, then a tropical dance party · bubbly and party favours included · 18+",
+    "fr": "Rythmes griots avec Lasso, repas chaud ouest-africain, puis soirée dansante tropicale · bulles et cotillons inclus · 18 ans et plus"
+   },
+   "where": "Club Balattou",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Dec 31 · 9 p.m.",
+    "fr": "Jeu. 31 déc. · 21 h"
+   },
+   "price": {
+    "en": "$35 · hot meal and bubbly included",
+    "fr": "35 $ · repas chaud et bulles inclus"
+   },
+   "min": 35,
+   "tag": "value",
+   "lang": null,
+   "url": "https://www.festivalnuitsdafrique.com/en/concerts/bal-de-reveillon-a-la-tropicale-4/",
+   "added": "2026-12-28",
+   "image": null,
+   "times": [
+    "21:00"
+   ]
+  },
+  {
+   "id": "sat-nye-2026",
+   "category": "nights",
+   "title": {
+    "en": "SAT New Year’s Eve: all-night electronic party",
+    "fr": "Nouvel An à la SAT : nuit électronique"
+   },
+   "desc": {
+    "en": "DJs on two floors until 6 a.m., with Ben UFO, Objekt, Jump Source and Frankie Teardrop, plus a party under the dome",
+    "fr": "DJ sur deux étages jusqu’à 6 h, avec Ben UFO, Objekt, Jump Source et Frankie Teardrop, et une fête sous le dôme"
+   },
+   "where": "Société des arts technologiques (SAT)",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Dec 31 · 10 p.m. – 6 a.m.",
+    "fr": "Jeu. 31 déc. · 22 h à 6 h"
+   },
+   "price": {
+    "en": "From $28.71 (entry before 11 p.m.) · regular $49.92 · 4 tickets for the price of 3 (+ taxes and fees)",
+    "fr": "À partir de 28,71 $ (entrée avant 23 h) · régulier 49,92 $ · 4 billets pour le prix de 3 (+ taxes et frais)"
+   },
+   "min": 28.71,
+   "tag": "onenight",
+   "lang": null,
+   "url": "https://sat.qc.ca/fr/evenements/sat-nye-2026/",
+   "added": "2026-12-28",
+   "image": null,
+   "times": [
+    "22:00"
+   ]
+  },
+  {
+   "id": "clara-nutcracker-sat",
+   "category": "shows",
+   "title": {
+    "en": "Clara & The Nutcracker: 360° ballet film",
+    "fr": "Clara & Casse-Noisette : film de ballet à 360°"
+   },
+   "desc": {
+    "en": "35-minute immersive ballet film under the SAT dome, to Tchaikovsky’s music (in French with English subtitles)",
+    "fr": "Film de ballet immersif de 35 minutes sous le dôme de la SAT, sur la musique de Tchaïkovski (en français, sous-titres anglais)"
+   },
+   "where": "Société des arts technologiques (SAT)",
+   "start": "2026-12-26",
+   "end": "2027-01-10",
+   "recurring": null,
+   "when": {
+    "en": "Dec 28–30, Jan 2, 3, 9 & 10 · 11 a.m. & 1 p.m.",
+    "fr": "28 au 30 déc., 2, 3, 9 et 10 janv. · 11 h et 13 h"
+   },
+   "price": {
+    "en": "$18.40 students, ages 12 & under, 65+ and groups of 4+ · regular $23 (+ taxes and fees)",
+    "fr": "18,40 $ étudiants, 12 ans et moins, 65 ans et plus et groupes de 4 et plus · régulier 23 $ (+ taxes et frais)"
+   },
+   "min": 18.4,
+   "tag": "value",
+   "lang": null,
+   "url": "https://sat.qc.ca/en/events/clara-nutcracker-2026-2027/",
+   "added": "2026-12-28",
+   "image": null,
+   "times": [
+    "11:00",
+    "13:00"
+   ],
+   "dates": [
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-09",
+    "2027-01-10"
+   ]
+  },
+  {
+   "id": "charlebois-scope2",
+   "category": "music",
+   "title": {
+    "en": "Robert Charlebois: Robert en CharleboisScope 2",
+    "fr": "Robert Charlebois : Robert en CharleboisScope 2"
+   },
+   "desc": {
+    "en": "The Québec rock legend’s greatest hits with 12 musicians and giant-screen visuals",
+    "fr": "Les grands succès de la légende du rock québécois, avec 12 musiciens et un écran géant"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Jan 2 & Sun, Jan 3 · 8 p.m.",
+    "fr": "Sam. 2 et dim. 3 janv. · 20 h"
+   },
+   "price": {
+    "en": "$80.50–209.85 · up to 20% off with promo code SOLDESPDA2026 (selected seats, until Dec 31)",
+    "fr": "80,50–209,85 $ · jusqu’à 20 % de rabais avec le code promo SOLDESPDA2026 (places sélectionnées, jusqu’au 31 déc.)"
+   },
+   "min": 80.5,
+   "tag": "promo",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/robert-en-charleboisscope2",
+   "added": "2026-12-28",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
+  },
+  {
+   "id": "step-afrika",
+   "category": "shows",
+   "title": {
+    "en": "Step Afrika!: The Evolution Tour",
+    "fr": "Step Afrika! : The Evolution Tour"
+   },
+   "desc": {
+    "en": "18 performers in a high-energy percussive dance show mixing stepping, song and stories",
+    "fr": "18 artistes dans un spectacle de danse percussive plein d’énergie : stepping, chant et récits"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "recurring": null,
+   "when": {
+    "en": "Sat, Feb 20 · 8 p.m.",
+    "fr": "Sam. 20 févr. · 20 h"
+   },
+   "price": {
+    "en": "$52.19–79.49 · youth rate available · up to 30% off with promo code SOLDESPDA2026 (selected seats, until Dec 31)",
+    "fr": "52,19–79,49 $ · tarif jeune disponible · jusqu’à 30 % de rabais avec le code promo SOLDESPDA2026 (places sélectionnées, jusqu’au 31 déc.)"
+   },
+   "min": 52.19,
+   "tag": "promo",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/step-afrika-evolution",
+   "added": "2026-12-28",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
+  },
+  {
+   "id": "igloofest27-igloofete",
+   "category": "free",
+   "title": {
+    "en": "Igloofête: free Saturday afternoons at Igloofest",
+    "fr": "Igloofête : samedis après-midi gratuits à Igloofest"
+   },
+   "desc": {
+    "en": "Free outdoor DJs, giant games and bagels at the Old Port · no ticket needed",
+    "fr": "DJ en plein air, jeux géants et bagels au Vieux-Port, gratuit · sans billet"
+   },
+   "where": "Old Port of Montreal",
+   "start": "2027-01-16",
+   "end": "2027-02-06",
+   "recurring": null,
+   "when": {
+    "en": "Saturdays, Jan 16, 23, 30 & Feb 6 · 1 p.m. – 5 p.m.",
+    "fr": "Les samedis 16, 23, 30 janv. et 6 févr. · 13 h à 17 h"
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://igloofest.ca/en/igloofete",
+   "added": "2026-12-28",
+   "image": null,
+   "festival": "igloofest-2027",
+   "times": [
+    "13:00"
+   ],
+   "dates": [
+    "2027-01-16",
+    "2027-01-23",
+    "2027-01-30",
+    "2027-02-06"
+   ]
   }
  ],
  "codes": [
@@ -5448,6 +5672,14 @@
   "Le Balcon": [
    45.5052,
    -73.5696
+  ],
+  "Club Balattou": [
+   45.5191,
+   -73.5846
+  ],
+  "Société des arts technologiques": [
+   45.5095,
+   -73.5628
   ]
  }
 }

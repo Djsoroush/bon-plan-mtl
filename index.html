@@ -783,7 +783,7 @@ var CORE = (function () {
     scored.forEach(function (x) { if (out.length < n && (per[x.e.category] || 0) < 2) { out.push(x.e); per[x.e.category] = (per[x.e.category] || 0) + 1; } });
     return out;
   }
-  return { parse: parse, iso: iso, diff: diff, status: status, bucket: bucket, soonKey: soonKey, isNew: isNew, lastChance: lastChance, pick: pick, picks: picks, weekend: weekend, activeOn: activeOn };
+  return { parse: parse, iso: iso, diff: diff, status: status, bucket: bucket, soonKey: soonKey, isNew: isNew, lastChance: lastChance, pick: pick, picks: picks, weekend: weekend, activeOn: activeOn, addDays: addDays };
 })();
 /*CORE-END*/
 

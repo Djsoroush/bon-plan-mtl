@@ -94,14 +94,14 @@ Festival:
 
 ## Festival watch (the "Bon Plan MTL festival watch" task)
 
-Every morning a free GitHub check (`scripts/watch_festivals.py`, list in `festivals/watch.json`) opens each
+Every day a free GitHub check (`scripts/watch_festivals.py`, list in `festivals/watch.json`) opens each
 main festival's program page and compares its show links with yesterday's (`festivals/state.json`). New
 links go to **`festivals/pending.json`**. The festival task then:
 
 1. Reads `festivals/pending.json`. If `festivals` is empty (and it is not Saturday) → stop: nothing to do.
 2. For each pending festival, read its `facts` in the same file: for each new link, the show page's own title,
    `lines` (its date, time, place and price lines) and sometimes `events` (Montreal time). **Do not open the
-   websites**: the morning run has nobody to allow it, and the facts were already copied from the official page.
+   websites**: the run has nobody to allow it, and the facts were already copied from the official page.
    Some `lines` belong to other shows listed on the same page: trust the title and `events` first. If something is
    not in the facts, use the "see official site" wording; if a link has only an `error`, leave that link in
    `pending.json` (the script tries it again the next day). Then follow **Festivals** above:

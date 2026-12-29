@@ -1,10 +1,10 @@
 name: Festival watch
 
 # Free daily check of the main festivals' pages (no AI). New shows go to festivals/pending.json,
-# which the "Bon Plan MTL festival watch" AI task reads each evening.
+# which the "Bon Plan MTL festival watch" AI task reads each morning.
 on:
   schedule:
-    - cron: "5 10 * * *"      # every day; GitHub often starts it hours late, so the AI task reads the result about 9 p.m. in Montreal
+    - cron: "35 21 * * *"     # every day, late afternoon in Montreal: GitHub often starts it 6 to 11 hours late, and the AI task reads the result at 6:20 a.m.
   workflow_dispatch:
 
 permissions:

@@ -7,7 +7,7 @@ On the first check of a festival that is not on the site yet, the shows already 
 It also opens each new show's page and saves its title and its date / time / place / price lines in
 pending.json ("facts"), so the AI task never has to open a website (that needs a permission, and nobody
 is there to give it at 6 a.m.).
-The "Bon Plan MTL festival watch" AI task reads pending.json every evening: if it is empty it stops
+The "Bon Plan MTL festival watch" AI task reads pending.json every morning: if it is empty it stops
 at once (no work, almost no usage); otherwise it adds or updates only those festivals, then empties it.
 
     python scripts/watch_festivals.py            # check and update state.json / pending.json

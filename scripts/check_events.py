@@ -24,10 +24,11 @@ TAGS = {"free", "best", "promo", "value", "popular", "unique", "selling", "oneni
 BAD_URL_ENDINGS = ("/programming", "/programmation", "/free-activities", "/activites-gratuites", "/en", "/fr", "/en/", "/fr/")
 WEEKDAYS = ("sun", "mon", "tue", "wed", "thu", "fri", "sat")
 EVENT_FIELDS = {"id", "category", "title", "desc", "where", "start", "end", "dates", "closed", "recurring", "when", "price", "min",
-                "tag", "lang", "url", "added", "image", "times", "festival"}
+                "tag", "lang", "url", "added", "image", "times", "festival", "rates"}
 FEST_FIELDS = {"id", "name", "short", "desc", "where", "start", "end", "deals", "url", "added"}
 TOP_FIELDS = {"updated", "festivals", "events", "codes", "sales", "venues"}
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+DAY = re.compile(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
 TIME = re.compile(r"([01]?\d|2[0-3]):[0-5]\d")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.\w+")
 FREE = re.compile(r"free|pay what|no cover|\$0\b", re.I)
@@ -164,6 +165,14 @@ def check(data, today, before=None):
             err(w, "min must be a number (0 or more) or null")
         if ok["price"] and "$" in e["price"]["en"] and not FREE.search(e["price"]["en"]) and (e.get("tag") == "free" or m == 0):
             err(w, f"marked as free, but the price is {e['price']['en']!r}")
+        # "My price": what young people (18–34) and students pay.
+        rates = e.get("rates")
+        if rates is not None:
+            if not isinstance(rates, dict) or not rates or set(rates) - {"young", "student"}:
+                err(w, "rates may only have 'young' (18–34) and 'student'")
+            else:
+                for k in rates:
+                    pair(f"{w} rates", rates, k)
         url = e.get("url")
         if isinstance(url, str) and url.rstrip("/").endswith(tuple(x.rstrip("/") for x in BAD_URL_ENDINGS)):
             err(w, f"url looks like a general listing page, not the event's own page: {url}")
@@ -221,6 +230,13 @@ def check(data, today, before=None):
     for i, s in enumerate(data.get("sales", [])):
         for f in ("when", "name", "note"):
             pair(f"sale {i}", s, f)
+        # Sale reminders: "id", "remind" (the day of the reminder, MM-DD) and, if known, "last" (last day of the sale).
+        if s.get("remind") is not None or s.get("last") is not None:
+            if not isinstance(s.get("id"), str) or not ID.fullmatch(s["id"]):
+                err(f"sale {i}", "needs an id with small letters, numbers and dashes")
+            for f in ("remind", "last"):
+                if (f == "remind" or s.get(f) is not None) and not (isinstance(s.get(f), str) and DAY.fullmatch(s[f])):
+                    err(f"sale {i}", f"{f} must be MM-DD, like 09-20")
     if not_daily:
         notes.append("Not open every day? Add \"dates\" or \"closed\" to: " + ", ".join(not_daily))
 

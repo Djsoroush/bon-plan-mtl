@@ -67,6 +67,16 @@ class CheckEvents(unittest.TestCase):
         self.event("marked as free", min=0)
         self.event("marked as free", tag="free")
 
+    def test_my_price(self):
+        self.assertEqual(self.run_with(lambda d: d["events"][0].update(rates={"young": both("$34", "34 $")}))[0], [])
+        self.event("rates may only have", rates={"senior": both("$20")})
+        self.event("young needs non-empty", rates={"young": {"en": "$34"}})
+
+    def test_sale_reminders(self):
+        self.assertEqual(self.run_with(lambda d: d["sales"][0].update(id="harvest", remind="09-20"))[0], [])
+        self.stops("remind must be MM-DD", lambda d: d["sales"][0].update(id="harvest", remind="late Sept"))
+        self.stops("needs an id", lambda d: d["sales"][0].update(remind="09-20"))
+
     def test_text(self):
         self.event("title needs non-empty", title={"en": "Ballet"})
         self.event("HTML", title=both("<b>Ballet</b>"))

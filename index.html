@@ -503,6 +503,24 @@ a.badge.fest:hover{filter:brightness(1.1)}
 .chips button[aria-pressed="true"] .heartdot svg{fill:currentColor;stroke:currentColor}
 #planbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--soft);border-radius:14px;padding:12px 14px}
 #planbar[hidden]{display:none}
+/* my price */
+#myprice{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--on-bg);border-radius:14px;padding:12px 14px}
+#myprice:empty{display:none}
+.mptx{flex:1 1 260px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink)} .mptx b{font-size:16px}
+.mpbt{display:flex;flex-wrap:wrap;gap:8px}
+.mpbt button{height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--on-line);background:var(--surface);color:var(--ink);font-weight:600;font-size:15px}
+.mpbt button[aria-pressed="true"]{background:#C2410C;border-color:#C2410C;color:#FFFFFF}
+.mybox{display:flex;flex-direction:column;gap:2px} .price.mine{color:var(--good)} .price.mine b{font-size:20px;font-weight:700} .price.mine span{font-size:13px}
+.preg{font-size:13px;color:var(--muted)}
+@media (max-width:700px){.mpbt{flex:1 1 100%} .mpbt button{flex:1}}
+/* a shared plan */
+.psheet .pshead{background:#1B1F4B;color:#FFFFFF;padding:24px 64px 22px 22px} .psheet .pshead p{margin:6px 0 0;font-size:15px}
+.psrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;padding-right:10px} .psrow.past{opacity:.55}
+.psrow a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.psart{flex:0 0 84px;height:92px;overflow:hidden;align-self:stretch;min-height:92px} .psart img,.psart svg{display:block;width:100%;height:100%}
+.pstx{min-width:0;padding:8px 0;display:flex;flex-direction:column;gap:2px;font-size:13px} .pstx b{font-family:var(--serif);font-size:17px;line-height:1.2} .pswh{font-weight:600;color:var(--accent)} .pstx .vn{color:var(--muted)}
+.psall{height:50px;border:0;border-radius:12px;background:var(--btn);color:var(--btn-fg);font-weight:600;font-size:16px;margin-top:6px} .psall:disabled{background:var(--good);color:#FFFFFF;cursor:default}
+.cal .item .calb{height:44px;margin-top:auto;font-size:14px}
 #planbar p{margin:0;font-size:14px;color:var(--muted);flex:1 1 260px}
 #planbar .calb{width:auto;padding:0 16px;height:42px;font-size:14px}
 .cv-fest{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
@@ -652,6 +670,7 @@ button.cv-fchip[aria-pressed="true"] .ck{background:var(--fc);border-color:var(-
       </div>
       <div class="chips" role="group" id="chips"></div>
       <div class="fwrap" id="filters"></div>
+      <div id="myprice"></div>
       <div id="planbar" hidden></div>
       <div id="groups"></div>
       <div id="calv" hidden></div>
@@ -789,7 +808,7 @@ var CORE = (function () {
 
 (function () {
   var T = {
-    en: { navFest: 'Festivals', fx: { festLabel: 'Festival', shows: '{n} shows', show1: '1 show', picks: '{n} picks', pick1: '1 pick', startsIn: 'Starts in {n} days', startsTomorrow: 'Starts tomorrow', onNow: 'On now', lastDay: 'Last day', ended: 'Ended', partOf: 'Part of {f}', seeAll: 'See all {n} shows', showsTitle: 'Shows', allShows: 'All', picksOnly: 'Our picks', deals: 'Deals', festShows: 'Festival shows', fsPicks: 'Our picks', fsAll: 'All', festAllOn: 'Showing all its shows. Tap to show only our picks.', festAllOff: 'Showing our picks. Tap to show all {n} shows.', festHint: 'Tap a festival to see all its shows', festsOn: 'Festivals', festOn: 'Festival on', showsDay: '{n} shows this day', show1Day: '1 show this day', save: 'Save to My plan', saved: 'In My plan', unsave: 'Remove from My plan', savedToast: 'Saved to My plan', removedToast: 'Removed from My plan', plan: 'My plan', planIntro: 'Your saved events. They stay on this device.', planEmpty: 'Nothing saved yet. Tap ♡ on any event, or on a festival show, to save it here.', planAdd: 'Add all to my calendar', addCal: 'Add to calendar', apple: 'iPhone, Mac or Outlook (.ics)', google: 'Google Calendar', calHint: 'On iPhone, tap “Add All” or “Add to Calendar”.', calHintMany: 'One file with all your saved events.' }, navUp: 'Coming up', navCodes: 'Codes & sales', navCal: 'Sale dates', navEv: 'Calendar', vList: 'List', vCal: 'Calendar', cv: { month: 'Month', week: 'Week', today: 'Today', prev: 'Previous', next: 'Next', monthL: 'Month', yearL: 'Year', onMonth: 'On all month', onWeek: 'On all week', also: 'Also on this day', until: 'Until {d}', nothing: 'No one-time events this day.', nothingW: 'Nothing new', find: 'Search the calendar', clear: 'Clear search', res: '{n} results for “{q}”', res1: '1 result for “{q}”', res0: 'No results for “{q}”', ev: '{n} events', ev1: '1 event', ev0: 'No events', lr: '{n} long-running shows', lr1: '1 long-running show', allDay: 'All day', more: '+{n} more', findShow: 'Find a show', showAll: 'Show all {n}', showLess: 'Show less', legend: 'Show', runAll: '{n} shows running all month', runAll1: '1 show running all month', runWeek: '{n} shows running all week', runWeek1: '1 show running all week', fest: 'Festivals', wd: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], wd3: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], mo: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] }, kicker: 'Montreal · this season', h1: 'Free, cheap and unforgettable.',
+    en: { navFest: 'Festivals', fx: { festLabel: 'Festival', shows: '{n} shows', show1: '1 show', picks: '{n} picks', pick1: '1 pick', startsIn: 'Starts in {n} days', startsTomorrow: 'Starts tomorrow', onNow: 'On now', lastDay: 'Last day', ended: 'Ended', partOf: 'Part of {f}', seeAll: 'See all {n} shows', showsTitle: 'Shows', allShows: 'All', picksOnly: 'Our picks', deals: 'Deals', festShows: 'Festival shows', fsPicks: 'Our picks', fsAll: 'All', festAllOn: 'Showing all its shows. Tap to show only our picks.', festAllOff: 'Showing our picks. Tap to show all {n} shows.', festHint: 'Tap a festival to see all its shows', festsOn: 'Festivals', festOn: 'Festival on', showsDay: '{n} shows this day', show1Day: '1 show this day', save: 'Save to My plan', saved: 'In My plan', unsave: 'Remove from My plan', savedToast: 'Saved to My plan', removedToast: 'Removed from My plan', plan: 'My plan', planIntro: 'Your saved events. They stay on this device.', planEmpty: 'Nothing saved yet. Tap ♡ on any event, or on a festival show, to save it here.', planAdd: 'Add all to my calendar', addCal: 'Add to calendar', apple: 'iPhone, Mac or Outlook (.ics)', google: 'Google Calendar', calHint: 'On iPhone, tap “Add All” or “Add to Calendar”.', calHintMany: 'One file with all your saved events.', mpTitle: 'See your price', mpYoung: 'I’m 18–34', mpStudent: 'I’m a student', mpOff: 'Some shows cost less for you. Your choice stays on this device.', mpOn: '{n} coming events have a special price for you.', mpOn1: '1 coming event has a special price for you.', yourYoung: 'your 18–34 price', yourStudent: 'your student price', planShare: 'Share my plan', planTitle: 'My plan in Montreal', planGot: 'A plan shared with you', planGotSub: 'Tap ♡ to save the events you like, or save them all.', planSaveAll: 'Save all to My plan', planAllSaved: 'All saved in My plan', planCount: '{n} events', planCount1: '1 event', remind: 'Remind me', remindLast: 'Last-day reminder', remindName: '{s}: sales in Montreal', remindLastName: '{s}: last day of the sale', remindText: 'Check the deals on Bon Plan MTL. The date is approximate: sales usually start around now.', remindLastText: 'Check the deals on Bon Plan MTL before the sale ends.', remindHint: 'Sale dates are approximate, based on the usual time of year.' }, navUp: 'Coming up', navCodes: 'Codes & sales', navCal: 'Sale dates', navEv: 'Calendar', vList: 'List', vCal: 'Calendar', cv: { month: 'Month', week: 'Week', today: 'Today', prev: 'Previous', next: 'Next', monthL: 'Month', yearL: 'Year', onMonth: 'On all month', onWeek: 'On all week', also: 'Also on this day', until: 'Until {d}', nothing: 'No one-time events this day.', nothingW: 'Nothing new', find: 'Search the calendar', clear: 'Clear search', res: '{n} results for “{q}”', res1: '1 result for “{q}”', res0: 'No results for “{q}”', ev: '{n} events', ev1: '1 event', ev0: 'No events', lr: '{n} long-running shows', lr1: '1 long-running show', allDay: 'All day', more: '+{n} more', findShow: 'Find a show', showAll: 'Show all {n}', showLess: 'Show less', legend: 'Show', runAll: '{n} shows running all month', runAll1: '1 show running all month', runWeek: '{n} shows running all week', runWeek1: '1 show running all week', fest: 'Festivals', wd: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], wd3: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], mo: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] }, kicker: 'Montreal · this season', h1: 'Free, cheap and unforgettable.',
       intro: 'Hand-picked shows, music and nights out, with the best deal for each. Every card links to the official site.',
       searchLabel: 'Search events', search: 'Search: jazz, opera, free…', codes: 'Codes & sales', pick: 'Pick of the weekend', picks: 'Top picks', prev: 'Previous', next: 'Next', official: 'Official site', share: 'Share', copy: 'Copy link', copied: 'Link copied', igHint: 'Link copied. Paste it in your Instagram story or message.', via: 'via Bon Plan MTL', email: 'Email', story: 'Save for Instagram story', storyHint: 'Then choose Instagram › Story. Or tap “Save Image” and add it from your photos in Instagram.', storyOk: 'Story picture saved. Open Instagram and add it to your story.', close: 'Close', seeAll: 'See all events on Bon Plan MTL', more: 'Details', src: 'Dates and prices from the official site. Always confirm before buying.',
       wait: 'If a show isn’t urgent, wait for these sales.', foot1: 'Bon Plan MTL · a free guide to Montreal culture', updated: 'Updated', confirm: 'Always confirm on the official site before you buy.',
@@ -807,7 +826,7 @@ var CORE = (function () {
         venue: 'Venue', more: 'All {n} venues', fewer: 'Fewer venues', vfind: 'Find a venue', vnone: 'No venue found', vsel: '{n} selected',
         sorts: { soon: 'Soonest', near: 'Nearest', low: 'Price: low to high', high: 'Price: high to low', deal: 'Biggest discount', added: 'Newly added', ending: 'Ending soon' } },
       tags: { free: 'Free', best: 'Best deal', promo: 'Promotion', value: 'Great value', popular: 'Popular', unique: 'Unique', selling: 'Selling fast', onenight: 'One night only', soldout: 'Sold out' } },
-    fr: { navFest: 'Festivals', fx: { festLabel: 'Festival', shows: '{n} spectacles', show1: '1 spectacle', picks: '{n} coups de cœur', pick1: '1 coup de cœur', startsIn: 'Dans {n} jours', startsTomorrow: 'Commence demain', onNow: 'En cours', lastDay: 'Dernier jour', ended: 'Terminé', partOf: 'Fait partie de {f}', seeAll: 'Voir les {n} spectacles', showsTitle: 'Spectacles', allShows: 'Tous', picksOnly: 'Nos coups de cœur', deals: 'Rabais', festShows: 'Spectacles des festivals', fsPicks: 'Nos coups de cœur', fsAll: 'Tous', festAllOn: 'Tous ses spectacles sont affichés. Touchez pour ne voir que nos coups de cœur.', festAllOff: 'Nos coups de cœur sont affichés. Touchez pour voir les {n} spectacles.', festHint: 'Touchez un festival pour voir tous ses spectacles', festsOn: 'Festivals', festOn: 'Festival en cours', showsDay: '{n} spectacles ce jour-là', show1Day: '1 spectacle ce jour-là', save: 'Ajouter à Mon plan', saved: 'Dans Mon plan', unsave: 'Retirer de Mon plan', savedToast: 'Ajouté à Mon plan', removedToast: 'Retiré de Mon plan', plan: 'Mon plan', planIntro: 'Vos événements enregistrés. Ils restent sur cet appareil.', planEmpty: 'Rien d’enregistré pour l’instant. Touchez ♡ sur un événement ou un spectacle de festival pour l’ajouter ici.', planAdd: 'Tout ajouter à mon calendrier', addCal: 'Ajouter au calendrier', apple: 'iPhone, Mac ou Outlook (.ics)', google: 'Google Agenda', calHint: 'Sur iPhone, touchez « Tout ajouter » ou « Ajouter au calendrier ».', calHintMany: 'Un seul fichier avec tous vos événements enregistrés.' }, navUp: 'À venir', navCodes: 'Codes et soldes', navCal: 'Dates de soldes', navEv: 'Calendrier', vList: 'Liste', vCal: 'Calendrier', cv: { month: 'Mois', week: 'Semaine', today: 'Aujourd’hui', prev: 'Précédent', next: 'Suivant', monthL: 'Mois', yearL: 'Année', onMonth: 'Tout le mois', onWeek: 'Toute la semaine', also: 'Aussi ce jour-là', until: 'Jusqu’au {d}', nothing: 'Aucun événement ponctuel ce jour-là.', nothingW: 'Rien de nouveau', find: 'Chercher dans le calendrier', clear: 'Effacer la recherche', res: '{n} résultats pour « {q} »', res1: '1 résultat pour « {q} »', res0: 'Aucun résultat pour « {q} »', ev: '{n} événements', ev1: '1 événement', ev0: 'Aucun événement', lr: '{n} spectacles à l’affiche', lr1: '1 spectacle à l’affiche', allDay: 'Toute la journée', more: '+{n} autres', findShow: 'Chercher un spectacle', showAll: 'Tout voir ({n})', showLess: 'Voir moins', legend: 'Afficher', runAll: '{n} spectacles à l’affiche tout le mois', runAll1: '1 spectacle à l’affiche tout le mois', runWeek: '{n} spectacles à l’affiche toute la semaine', runWeek1: '1 spectacle à l’affiche toute la semaine', fest: 'Festivals', wd: ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'], wd3: ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], mo: ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'] }, kicker: 'Montréal · cette saison', h1: 'Gratuit, abordable et inoubliable.',
+    fr: { navFest: 'Festivals', fx: { festLabel: 'Festival', shows: '{n} spectacles', show1: '1 spectacle', picks: '{n} coups de cœur', pick1: '1 coup de cœur', startsIn: 'Dans {n} jours', startsTomorrow: 'Commence demain', onNow: 'En cours', lastDay: 'Dernier jour', ended: 'Terminé', partOf: 'Fait partie de {f}', seeAll: 'Voir les {n} spectacles', showsTitle: 'Spectacles', allShows: 'Tous', picksOnly: 'Nos coups de cœur', deals: 'Rabais', festShows: 'Spectacles des festivals', fsPicks: 'Nos coups de cœur', fsAll: 'Tous', festAllOn: 'Tous ses spectacles sont affichés. Touchez pour ne voir que nos coups de cœur.', festAllOff: 'Nos coups de cœur sont affichés. Touchez pour voir les {n} spectacles.', festHint: 'Touchez un festival pour voir tous ses spectacles', festsOn: 'Festivals', festOn: 'Festival en cours', showsDay: '{n} spectacles ce jour-là', show1Day: '1 spectacle ce jour-là', save: 'Ajouter à Mon plan', saved: 'Dans Mon plan', unsave: 'Retirer de Mon plan', savedToast: 'Ajouté à Mon plan', removedToast: 'Retiré de Mon plan', plan: 'Mon plan', planIntro: 'Vos événements enregistrés. Ils restent sur cet appareil.', planEmpty: 'Rien d’enregistré pour l’instant. Touchez ♡ sur un événement ou un spectacle de festival pour l’ajouter ici.', planAdd: 'Tout ajouter à mon calendrier', addCal: 'Ajouter au calendrier', apple: 'iPhone, Mac ou Outlook (.ics)', google: 'Google Agenda', calHint: 'Sur iPhone, touchez « Tout ajouter » ou « Ajouter au calendrier ».', calHintMany: 'Un seul fichier avec tous vos événements enregistrés.', mpTitle: 'Voir votre prix', mpYoung: 'J’ai 18–34 ans', mpStudent: 'Aux études', mpOff: 'Certains spectacles coûtent moins cher pour vous. Votre choix reste sur cet appareil.', mpOn: '{n} événements à venir ont un prix spécial pour vous.', mpOn1: '1 événement à venir a un prix spécial pour vous.', yourYoung: 'votre prix 18–34 ans', yourStudent: 'votre prix étudiant', planShare: 'Partager mon plan', planTitle: 'Mon plan à Montréal', planGot: 'Un plan partagé avec vous', planGotSub: 'Touchez ♡ pour garder les événements qui vous plaisent, ou gardez-les tous.', planSaveAll: 'Tout ajouter à Mon plan', planAllSaved: 'Tout est dans Mon plan', planCount: '{n} événements', planCount1: '1 événement', remind: 'Me le rappeler', remindLast: 'Rappel du dernier jour', remindName: '{s} : soldes à Montréal', remindLastName: '{s} : dernier jour des soldes', remindText: 'Consultez les rabais sur Bon Plan MTL. La date est approximative : les soldes commencent habituellement vers ce moment.', remindLastText: 'Consultez les rabais sur Bon Plan MTL avant la fin des soldes.', remindHint: 'Les dates des soldes sont approximatives, selon la période habituelle.' }, navUp: 'À venir', navCodes: 'Codes et soldes', navCal: 'Dates de soldes', navEv: 'Calendrier', vList: 'Liste', vCal: 'Calendrier', cv: { month: 'Mois', week: 'Semaine', today: 'Aujourd’hui', prev: 'Précédent', next: 'Suivant', monthL: 'Mois', yearL: 'Année', onMonth: 'Tout le mois', onWeek: 'Toute la semaine', also: 'Aussi ce jour-là', until: 'Jusqu’au {d}', nothing: 'Aucun événement ponctuel ce jour-là.', nothingW: 'Rien de nouveau', find: 'Chercher dans le calendrier', clear: 'Effacer la recherche', res: '{n} résultats pour « {q} »', res1: '1 résultat pour « {q} »', res0: 'Aucun résultat pour « {q} »', ev: '{n} événements', ev1: '1 événement', ev0: 'Aucun événement', lr: '{n} spectacles à l’affiche', lr1: '1 spectacle à l’affiche', allDay: 'Toute la journée', more: '+{n} autres', findShow: 'Chercher un spectacle', showAll: 'Tout voir ({n})', showLess: 'Voir moins', legend: 'Afficher', runAll: '{n} spectacles à l’affiche tout le mois', runAll1: '1 spectacle à l’affiche tout le mois', runWeek: '{n} spectacles à l’affiche toute la semaine', runWeek1: '1 spectacle à l’affiche toute la semaine', fest: 'Festivals', wd: ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'], wd3: ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], mo: ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'] }, kicker: 'Montréal · cette saison', h1: 'Gratuit, abordable et inoubliable.',
       intro: 'Spectacles, musique et sorties choisis à la main, avec le meilleur rabais pour chacun. Chaque carte mène au site officiel.',
       searchLabel: 'Rechercher des événements', search: 'Rechercher : jazz, opéra, gratuit…', codes: 'Codes et soldes', pick: 'Coup de cœur du week-end', picks: 'Coups de cœur', prev: 'Précédent', next: 'Suivant', official: 'Site officiel', share: 'Partager', copy: 'Copier le lien', copied: 'Lien copié', igHint: 'Lien copié. Collez-le dans votre story ou message Instagram.', via: 'via Bon Plan MTL', email: 'Courriel', story: 'Enregistrer pour une story Instagram', storyHint: 'Choisissez ensuite Instagram › Story. Ou touchez « Enregistrer l’image » et ajoutez-la depuis vos photos dans Instagram.', storyOk: 'Image enregistrée. Ouvrez Instagram et ajoutez-la à votre story.', close: 'Fermer', seeAll: 'Voir tous les événements sur Bon Plan MTL', more: 'Détails', src: 'Dates et prix du site officiel. Confirmez toujours avant d’acheter.',
       wait: 'Si un spectacle n’est pas urgent, attendez ces soldes.', foot1: 'Bon Plan MTL · un guide gratuit de la culture à Montréal', updated: 'Mis à jour le', confirm: 'Confirmez toujours sur le site officiel avant d’acheter.',
@@ -859,6 +878,36 @@ var CORE = (function () {
     return el;
   }
 
+  // ---- My price: an event's optional "rates" = {"young": {en, fr}, "student": {en, fr}}, from the official pages. ----
+  function myRates(e) { return ['young', 'student'].filter(function (k) { return state.you.indexOf(k) >= 0 && e.rates && e.rates[k]; }); }
+  function rateParts(e, k) { var m = /^(.*?)\s*\((.+)\)$/.exec(L(e.rates[k])); return m ? [m[1], m[2]] : [L(e.rates[k]), '']; }
+  // The person's own price first, in green, with the usual price line under it.
+  function priceBox(e) {
+    var X = t().fx, mine = myRates(e), reg = priceEl(L(e.price));
+    if (!mine.length) return reg;
+    reg.className = 'preg';
+    return h('div', { class: 'mybox' }, mine.map(function (k) {
+      var m = rateParts(e, k); // "$34 (limited seats)" → a big "$34", then the rest small
+      return h('div', { class: 'price mine' }, [h('b', { text: m[0] }), h('span', { text: (/\d/.test(m[0]) ? ' · ' + (k === 'young' ? X.yourYoung : X.yourStudent) : '') + (m[1] ? ' · ' + m[1] : '') })]);
+    }).concat([reg]));
+  }
+  function renderMyPrice() {
+    var X = t().fx, n = DATA.events.filter(function (e) { return myRates(e).length && view(e).bucket !== 'past'; }).length;
+    var btns = [['young', X.mpYoung], ['student', X.mpStudent]].map(function (o) {
+      var b = h('button', { type: 'button', 'data-you': o[0], 'aria-pressed': String(state.you.indexOf(o[0]) >= 0), text: o[1] });
+      b.addEventListener('click', function () {
+        toggleIn('you', o[0]);
+        try { localStorage.setItem('bpm-you', JSON.stringify(state.you)); } catch (er) {}
+        renderMyPrice(); renderResults();
+        var again = document.querySelector('[data-you="' + o[0] + '"]'); if (again) again.focus({ preventScroll: true });
+      });
+      return b;
+    });
+    document.getElementById('myprice').replaceChildren(
+      h('div', { class: 'mptx' }, [h('b', { text: X.mpTitle }), h('span', { role: 'status', text: !state.you.length ? X.mpOff : n === 1 ? X.mpOn1 : fill(X.mpOn, { n: n }) })]),
+      h('div', { class: 'mpbt', role: 'group', 'aria-label': X.mpTitle }, btns));
+  }
+
   function h(tag, attrs, kids) {
     var el = document.createElement(tag);
     if (attrs) for (var k in attrs) { if (k === 'class') el.className = attrs[k]; else if (k === 'text') el.textContent = attrs[k]; else el.setAttribute(k, attrs[k]); }
@@ -885,6 +934,8 @@ var CORE = (function () {
   })();
   // My plan: events saved with ♡ (kept on this device only).
   state.saved = (function () { try { var a = JSON.parse(localStorage.getItem('bpm-saved') || '[]'); return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } })();
+  // My price: "young" (18–34) and/or "student", chosen once and kept on this device only.
+  state.you = (function () { try { var a = JSON.parse(localStorage.getItem('bpm-you') || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x === 'young' || x === 'student'; }) : []; } catch (e) { return []; } })();
   function saveFilters() { var o = {}; Object.keys(FDEF).forEach(function (k) { o[k] = state[k]; }); try { localStorage.setItem('bpm-filters', JSON.stringify(o)); } catch (e) {} }
   var DATA = null, POSTERS = {}, SLIDE = { timer: null, paused: false };
 
@@ -1007,10 +1058,12 @@ var CORE = (function () {
   // ---- Sharing ----
   // Each event has its own link on this site (/e/<id>). It opens Bon Plan MTL with that event highlighted.
   var SHARED = (function () { var m = location.pathname.match(/^\/e\/([^\/?#]+)/); return m ? decodeURIComponent(m[1]) : qs.get('e'); })();
+  // A shared plan: /plan?ids=<event id>,<event id>… (the link holds only the list of events, nothing about the person).
+  var SHAREDP = /^\/plan\/?$/.test(location.pathname) ? (qs.get('ids') || '').split(',').filter(Boolean).slice(0, 60) : null;
   var SHAREDF = (function () { var m = location.pathname.match(/^\/f\/([^\/?#]+)/); return m ? decodeURIComponent(m[1]) : qs.get('f'); })();
   var SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
-  function shareUrl(e) { return location.origin + (e._f ? '/f/' : '/e/') + encodeURIComponent(e.id); }
-  function shareText(e) { return L(e.title) + ' · ' + L(e.when) + ' · ' + e.where + ' · ' + L(e.price); }
+  function shareUrl(e) { return e._p ? location.origin + planLink(e.ids) : location.origin + (e._f ? '/f/' : '/e/') + encodeURIComponent(e.id); }
+  function shareText(e) { return e._p ? L(e.title) + ' · ' + L(e.when) : L(e.title) + ' · ' + L(e.when) + ' · ' + e.where + ' · ' + L(e.price); }
   function shareBtn(e, cls) {
     var b = h('button', { type: 'button', class: cls, 'aria-label': t().share + ': ' + L(e.title), title: t().share });
     b.innerHTML = SHARE_ICON;
@@ -1068,7 +1121,7 @@ var CORE = (function () {
 
   // ---- Event page on Bon Plan MTL (opens before the official site) ----
   // Opened by: a shared link (/e/<id>), tapping a card on a phone, the event title, or the pick of the weekend.
-  var OPEN = null, OPENF = null, PUSHED = 0, BACKING = false, BASE_TITLE = 'Bon Plan MTL';
+  var OPEN = null, OPENF = null, OPENP = false, PUSHED = 0, BACKING = false, BASE_TITLE = 'Bon Plan MTL';
   function evLink(e) { return '/e/' + encodeURIComponent(e.id); }
   function findEv(id) { return DATA && DATA.events.filter(function (x) { return x.id === id; })[0]; }
   function openEvent(e, push) {
@@ -1080,6 +1133,7 @@ var CORE = (function () {
   function drawSheet() {
     var old = document.querySelector('.sheet-bg'); if (old) old.remove();
     var e = OPEN && findEv(OPEN), fo = !e && OPENF ? findFest(OPENF) : null;
+    if (!e && !fo && OPENP) return drawPlan();
     if (!e && !fo) { document.body.style.overflow = ''; document.title = BASE_TITLE; return; }
     if (fo) return drawFest(fo);
     var v = view(e), tt = t(), past = v.bucket === 'past';
@@ -1101,7 +1155,7 @@ var CORE = (function () {
         h('h1', { text: L(e.title) }),
         h('div', { class: 'meta', text: L(e.when) + ' · ' + e.where }),
         h('div', { class: 'desc', text: L(e.desc) }),
-        past ? h('div', { class: 'price', text: tt.ended }) : priceEl(L(e.price)),
+        past ? h('div', { class: 'price', text: tt.ended }) : priceBox(e),
         showTag ? h('div', { class: 'tag' + (GOOD[e.tag] ? ' good' : '') + (e.tag === 'soldout' ? ' sold' : ''), text: tt.tags[e.tag] || '' }) : null,
         festLine(e),
         h('div', { class: 'acts' }, [h('a', { class: 'off', href: e.url, target: '_blank', rel: 'noopener', text: tt.official }), saveBtn(e, 'save'), shareBtn(e, 'share')]),
@@ -1147,13 +1201,13 @@ var CORE = (function () {
   }
   // Closing goes back one step: an event opened from a festival page returns to that festival page.
   function closeEvent() {
-    if (!OPEN && !OPENF) return;
+    if (!OPEN && !OPENF && !OPENP) return;
     var id = OPEN, fid = OPENF;
-    if (OPEN) OPEN = null; else OPENF = null;
+    if (OPEN) OPEN = null; else if (OPENF) OPENF = null; else OPENP = false;
     closeMenu(); drawSheet();
     if (PUSHED > 0) { PUSHED--; BACKING = true; history.back(); }
-    else history.replaceState(null, '', (OPENF ? '/f/' + encodeURIComponent(OPENF) : '/') + location.search.replace(/([?&])e=[^&]*&?/, '$1').replace(/[?&]$/, ''));
-    if (OPENF) return;
+    else history.replaceState(null, '', (OPENF ? '/f/' + encodeURIComponent(OPENF) : '/') + location.search.replace(/([?&])(?:e|ids)=[^&]*&?/, '$1').replace(/[?&]$/, ''));
+    if (OPENF || OPENP) return;
     var el = document.getElementById(id ? 'ev-' + id : 'fe-' + fid);
     if (el) el.scrollIntoView({ block: 'center' });
   }
@@ -1162,14 +1216,16 @@ var CORE = (function () {
     var m = location.pathname.match(/^\/e\/([^\/?#]+)/), mf = location.pathname.match(/^\/f\/([^\/?#]+)/);
     OPEN = m ? decodeURIComponent(m[1]) : null;
     OPENF = mf ? decodeURIComponent(mf[1]) : (OPEN ? OPENF : null);
+    OPENP = !!SHAREDP && /^\/plan\/?$/.test(location.pathname);
     drawSheet();
   });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeEvent(); });
   function openShared() {
-    if ((!SHARED && !SHAREDF) || openShared.done) return;
+    if ((!SHARED && !SHAREDF && !SHAREDP) || openShared.done) return;
     openShared.done = true;
     if (SHARED && findEv(SHARED)) { OPEN = SHARED; drawSheet(); }
     else if (SHAREDF && findFest(SHAREDF)) { OPENF = SHAREDF; drawSheet(); }
+    else if (SHAREDP && sharedEvents().length) { OPENP = true; drawSheet(); }
     else history.replaceState(null, '', '/');
   }
   function evAnchor(e, attrs, kids) {
@@ -1333,7 +1389,7 @@ var CORE = (function () {
     });
     toast(on ? X.savedToast : X.removedToast);
     renderFilters(); renderResults();
-    if (OPENF && !OPEN) redrawKeepScroll();
+    if ((OPENF || OPENP) && !OPEN) redrawKeepScroll();
   }
   // Above the list when "My plan" is chosen: what it is + one button that puts every saved event in the person's calendar.
   function renderPlanBar() {
@@ -1347,7 +1403,71 @@ var CORE = (function () {
       b.addEventListener('click', function (ev) { ev.stopPropagation(); calMenu(b, cal); });
       kids.push(b);
     }
+    if (list.length) {
+      var sb = h('button', { type: 'button', class: 'calb', 'data-act': 'share-plan' }); sb.innerHTML = SHARE_ICON; sb.append(document.createTextNode(X.planShare));
+      sb.addEventListener('click', function (ev) { ev.stopPropagation(); share(planItem(list), sb); });
+      kids.push(sb);
+    }
     bar.replaceChildren.apply(bar, kids); bar.hidden = false;
+  }
+
+  // ---------- Share my plan ----------
+  function planLink(ids) { return '/plan?ids=' + ids.map(encodeURIComponent).join(','); }
+  function planItem(list) { // what Share sends for a plan
+    var n = list.length, ids = list.map(function (e) { return e.id; }).slice(0, 60), c = function (l) { return n === 1 ? T[l].fx.planCount1 : fill(T[l].fx.planCount, { n: n }); };
+    return { _p: true, id: 'plan', ids: ids, title: { en: T.en.fx.planTitle, fr: T.fr.fx.planTitle }, when: { en: c('en'), fr: c('fr') } };
+  }
+  function sharedEvents() { return (SHAREDP || []).filter(function (id, i, a) { return a.indexOf(id) === i; }).map(findEv).filter(Boolean).sort(function (a, b) { return a.start.localeCompare(b.start); }); }
+  // The page a friend sees when they open the link.
+  function drawPlan() {
+    var tt = t(), X = tt.fx, list = sharedEvents(), coming = list.filter(function (e) { return view(e).bucket !== 'past'; });
+    var x = h('button', { type: 'button', class: 'x', 'aria-label': tt.close, text: '×' });
+    x.addEventListener('click', closeEvent);
+    var done = coming.every(function (e) { return isSaved(e.id); });
+    var all = h('button', { type: 'button', class: 'psall', text: done ? X.planAllSaved : X.planSaveAll });
+    all.disabled = done;
+    all.addEventListener('click', function () {
+      coming.forEach(function (e) { if (!isSaved(e.id)) state.saved.push(e.id); });
+      try { localStorage.setItem('bpm-saved', JSON.stringify(state.saved)); } catch (er) {}
+      toast(X.savedToast); renderFilters(); renderResults(); redrawKeepScroll();
+    });
+    var home = h('button', { type: 'button', class: 'all', text: tt.seeAll }); home.addEventListener('click', closeEvent);
+    var sheet = h('div', { class: 'sheet psheet', tabindex: '-1', role: 'dialog', 'aria-modal': 'true', 'aria-label': X.planGot }, [x, h('div', { class: 'pshead' }, [
+      h('h1', { text: X.planGot }), h('p', { text: (list.length === 1 ? X.planCount1 : fill(X.planCount, { n: list.length })) + ' · ' + X.planGotSub })
+    ]), h('div', { class: 'sbody' }, list.map(function (e) {
+      var past = view(e).bucket === 'past';
+      return h('div', { class: 'psrow' + (past ? ' past' : '') }, [
+        evAnchor(e, null, [
+          h('span', { class: 'psart' }, [POSTERS[e.id] ? h('img', { src: '/posters/' + encodeURIComponent(e.id) + '-card.svg', alt: '' }) : svgArt(e.category)]),
+          h('span', { class: 'pstx' }, [h('span', { class: 'pswh', text: L(e.when) }), h('b', { text: L(e.title) }), h('span', { class: 'vn', text: venueOf(e) + ' · ' + (past ? tt.ended : myRates(e).length ? rateParts(e, myRates(e)[0])[0] : priceShort(e)) })])
+        ]), saveBtn(e, 'fsave')]);
+    }).concat([coming.length ? all : null, home, h('div', { class: 'src', text: tt.src })]))]);
+    var bg = h('div', { class: 'sheet-bg' }, [sheet]);
+    bg.addEventListener('click', function (ev) { if (ev.target === bg) closeEvent(); });
+    document.body.append(bg);
+    document.body.style.overflow = 'hidden';
+    document.title = X.planGot + ' · Bon Plan MTL';
+    sheet.focus({ preventScroll: true });
+  }
+
+  // ---------- Sale reminders ----------
+  // A sale's optional "remind" (MM-DD) = the day to be reminded, just before it usually starts; "last" (MM-DD) = its last day,
+  // used while the sale is on. functions/cal/[id].js makes the .ics file with the same dates.
+  function saleSpec(s) {
+    var on = function (md, y) { return CORE.parse(y + '-' + md); }, y = TODAY.getFullYear();
+    if (s.last && TODAY >= on(s.remind, y) && TODAY <= on(s.last, y)) return { d: on(s.last, y), last: true };
+    return { d: on(s.remind, TODAY < on(s.remind, y) ? y : y + 1), last: false };
+  }
+  function saleBtn(s) {
+    if (!s.id || !s.remind) return null;
+    var X = t().fx, sp = saleSpec(s), ymd = function (d) { return CORE.iso(d).replace(/-/g, ''); };
+    var b = h('button', { type: 'button', class: 'calb', 'data-sale': s.id, 'aria-haspopup': 'true', 'aria-label': (sp.last ? X.remindLast : X.remind) + ': ' + L(s.name) });
+    b.innerHTML = ICAL; b.append(document.createTextNode(sp.last ? X.remindLast : X.remind));
+    // (made only when tapped, like the events' links)
+    var google = function () { return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(fill(sp.last ? X.remindLastName : X.remindName, { s: L(s.name) })) +
+      '&dates=' + ymd(sp.d) + '/' + ymd(CORE.addDays(sp.d, 1)) + '&details=' + encodeURIComponent(L(s.note) + '\n' + (sp.last ? X.remindLastText : X.remindText) + '\n' + location.origin + '/#codes'); };
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); calMenu(b, null, { ics: '/cal/sale-' + encodeURIComponent(s.id) + '?lang=' + state.lang, google: google(), hint: sp.last ? '' : X.remindHint }); });
+    return b;
   }
 
   // ---------- Add to calendar ----------
@@ -1376,18 +1496,19 @@ var CORE = (function () {
     b.addEventListener('click', function (ev) { ev.stopPropagation(); calMenu(b, [e]); });
     return b;
   }
-  function calMenu(btn, list) {
+  // list = the events; or link = {ics, google, hint} ready made (sale reminders).
+  function calMenu(btn, list, link) {
     closeMenu();
-    var X = t().fx, one = list.length === 1;
-    var ics = one ? '/cal/' + encodeURIComponent(list[0].id) + '?lang=' + state.lang : '/cal/plan?lang=' + state.lang + '&ids=' + list.map(function (e) { return encodeURIComponent(e.id); }).join(',');
+    var X = t().fx, one = !!link || list.length === 1;
+    var ics = link ? link.ics : one ? '/cal/' + encodeURIComponent(list[0].id) + '?lang=' + state.lang : '/cal/plan?lang=' + state.lang + '&ids=' + list.map(function (e) { return encodeURIComponent(e.id); }).join(',');
     function item(color, letter, label, href, blank) {
       var a = h('a', blank ? { href: href, target: '_blank', rel: 'noopener' } : { href: href }, [h('span', { class: 'ic', text: letter }), h('span', { text: label })]);
       a.firstChild.style.background = color; a.addEventListener('click', function () { setTimeout(closeMenu, 50); }); return a;
     }
     var kids = [item('#15171C', '', X.apple, ics, false)];
     kids[0].firstChild.innerHTML = ICAL;
-    if (one) kids.push(item('#1A73E8', 'G', X.google, gcalUrl(list[0]), true));
-    kids.push(h('div', { class: 'mhint', text: one ? X.calHint : X.calHintMany + ' ' + X.calHint }));
+    if (one) kids.push(item('#1A73E8', 'G', X.google, link ? link.google : gcalUrl(list[0]), true));
+    kids.push(h('div', { class: 'mhint', text: link ? (link.hint + ' ' + X.calHint).trim() : one ? X.calHint : X.calHintMany + ' ' + X.calHint }));
     var m = h('div', { class: 'smenu cmenu', role: 'menu' }, kids);
     m.addEventListener('click', function (ev) { ev.stopPropagation(); });
     document.body.append(m);
@@ -1415,7 +1536,7 @@ var CORE = (function () {
         h('h4', null, [evAnchor(e, { text: L(e.title) })]),
         (function () { var m = h('div', { class: 'meta', text: L(e.when) + ' · ' + e.where + ' ' }); var d = state.loc ? distOf(e) : null; if (d !== null) { var s = h('span', { class: 'dist' }); s.innerHTML = PIN; s.append(document.createTextNode(fill(t().f.away, { d: d < 10 ? d.toFixed(1) : Math.round(d) }))); m.append(s); } return m; })(),
         h('div', { class: 'meta desc', text: L(e.desc) }),
-        past ? h('div', { class: 'price', text: tt.ended }) : priceEl(L(e.price)),
+        past ? h('div', { class: 'price', text: tt.ended }) : priceBox(e),
         e.tag !== 'free' && !(e.tag === 'soldout' && /sold out|complet/i.test(L(e.price))) ? h('div', { class: 'tag' + (GOOD[e.tag] ? ' good' : '') + (e.tag === 'soldout' ? ' sold' : ''), text: tt.tags[e.tag] || '' }) : null,
         h('div', { class: 'go' }, [h('a', { href: e.url, target: '_blank', rel: 'noopener', text: tt.official }), saveBtn(e, 'save'), shareBtn(e, 'share')])
       ]),
@@ -1975,13 +2096,14 @@ var CORE = (function () {
 
     renderFests();
     renderToggle();
+    renderMyPrice();
     renderFilters();
     renderResults();
 
     // Sale calendar
     var sl = document.getElementById('salesList');
     sl.replaceChildren.apply(sl, DATA.sales.map(function (s) {
-      return h('div', { class: 'item' }, [h('span', { class: 'when', text: L(s.when) }), h('span', { class: 'name', text: L(s.name) }), h('span', { class: 'note', text: L(s.note) })]);
+      return h('div', { class: 'item' }, [h('span', { class: 'when', text: L(s.when) }), h('span', { class: 'name', text: L(s.name) }), h('span', { class: 'note', text: L(s.note) }), saleBtn(s)]);
     }));
 
     var u = CORE.parse(DATA.updated);
@@ -2016,7 +2138,7 @@ var CORE = (function () {
   } else state.near = false;
 
   render();
-  fetch('/posters/meta.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) { POSTERS = m || {}; if (DATA) render(); if (OPEN || OPENF) redrawKeepScroll(); }).catch(function () {});
+  fetch('/posters/meta.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) { POSTERS = m || {}; if (DATA) render(); if (OPEN || OPENF || OPENP) redrawKeepScroll(); }).catch(function () {});
   fetch('/events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); openShared(); })
     .catch(function () { if (!document.querySelector('.plain, .sheet')) document.getElementById('groups').replaceChildren(h('div', { class: 'empty', text: 'Could not load events. Please refresh.' })); });
 })();

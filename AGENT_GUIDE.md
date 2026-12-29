@@ -51,6 +51,12 @@ Deals
 6. **Do not delete events.** Past events stay (the site greys them out automatically).
    Correct a hand-picked event only if the official page shows a change (date, price, venue,
    cancellation — for a cancellation, add " (cancelled)" / " (annulé)" to the title).
+   When a page gives a price for people 18–34 (or "34 and under", "35 and under") or for students, also add it to
+   `rates`, for **My price**: `"rates": {"young": {"en": "$34 (limited seats)", "fr": "34 $ (places limitées)"}}` and/or
+   `"student": {…}`. Only the prices the official page or the organiser's own rates page gives; never work out an
+   amount yourself ("30% off (34 and under)" is fine). A rate for 17 and under does not count as `young`.
+   Remove a rate if the page no longer offers it. In `sales`, keep each `id`; `remind` (MM-DD) is the day of the
+   calendar reminder, just before the sale usually starts, and `last` its last day when it is always the same.
 7. Skip sports, private events, parking/VIP packages and anything not in Montreal.
 8. At most 5 new events per run; pick the best ones and leave the rest for the next run.
 

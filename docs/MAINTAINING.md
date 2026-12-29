@@ -56,13 +56,14 @@ flowchart LR
 | `festivals/watch.json` | The festivals the daily festival watch follows (their program pages). `festivals/state.json` = what it saw last; `festivals/pending.json` = new shows waiting for the festival task. |
 | `scripts/watch_festivals.py` | The free daily festival check (run by `.github/workflows/festival-watch.yml`). |
 | `functions/f/[id].js` | Shared festival links (`/f/<festival id>`): opens that festival's page and gives link previews the festival's poster, dates and number of shows. |
-| `functions/cal/[id].js` | “Add to calendar” files: `/cal/<event id>` for one event, `/cal/plan?ids=…` for everything in My plan (`.ics`, for iPhone, Mac and Outlook). |
+| `functions/plan.js` | Shared plans (`/plan?ids=<event id>,<event id>`): opens the list of events a friend shared, with its own link preview. Search engines are asked not to list it. |
+| `functions/cal/[id].js` | “Add to calendar” files: `/cal/<event id>` for one event, `/cal/plan?ids=…` for everything in My plan, `/cal/sale-<sale id>` for a sale reminder (`.ics`, for iPhone, Mac and Outlook). |
 | `og.png` | The general picture shown in link previews (homepage, or events without their own picture). |
 | `posters/` | Each event's own poster (event page), card drawing (list) and Instagram story picture, made automatically by `scripts/make_posters.js` (no AI: a symbol library + rules that read each event's title). `needs-art.json` lists events that still need their own art (no matching scene, or a scene another event already uses). |
 | `functions/index.js` | The homepage: puts the list of coming events in the page for search engines, and gives WhatsApp a square link picture. |
 | `og-square.png` | The homepage's square link picture for WhatsApp. |
 | `og/` | One preview picture per event (English and French), made automatically by `scripts/make_share_images.js` and the "Posters and share images" GitHub Action whenever `events.json` changes. |
-| `scripts/` | `check_events.py` (checks `events.json`; Cloudflare runs it as the build command, `python3 scripts/check_events.py --live`), `test_check_events.py` (its tests), `make_posters.js` (posters), `check_posters.js` (free check: which events need new art), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |
+| `scripts/` | `check_events.py` (checks `events.json`; Cloudflare runs it as the build command, `python3 scripts/check_events.py --live`), `test_check_events.py` (its tests), `test_site.js` (the button test: opens the site on a computer and a phone and tries every main button; GitHub runs it on every change, see `.github/workflows/site-test.yml`), `make_posters.js` (posters), `check_posters.js` (free check: which events need new art), `make_share_images.js` (link pictures), `fonts/` (open-licence fonts). |
 | `POSTER_ARTIST.md` | How the poster artist and the Saturday review draw new art in the site's style. |
 | `AGENT_GUIDE.md` | The rules the update assistant follows (sources, facts only from official pages, EN + FR, never delete events). |
 | `docs/` | This page, the [feature list](FEATURES.md) and the pictures in the README. |
@@ -98,6 +99,8 @@ Copy one block in `events.json` and change it:
 - `dates` or `closed` (optional): for a run that is not open every day, the only days it is on
   (`["2027-02-11", "2027-02-12"]`) or the days it is closed (`["mon", "2026-12-25"]`)
 - `added`: the day you add it (for the "New" badge)
+- `rates` (optional): what people 18–34 (`young`) and students (`student`) pay, for **My price**:
+  `{"young": {"en": "$34 (limited seats)", "fr": "34 $ (places limitées)"}}`
 - `festival` (optional): the festival's id, for a show that is part of a festival
 - `image`: always `null` (posters are drawn automatically; real posters are never copied)
 

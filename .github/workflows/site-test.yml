@@ -1,0 +1,32 @@
+name: Button test
+
+# Opens the site like a visitor (computer and phone) and tries every main button, on every change that could break one.
+# A red cross on the Actions page names what is broken. See scripts/test_site.js.
+on:
+  push:
+    paths: ["index.html", "events.json", "functions/**", "scripts/test_site.js", ".github/workflows/site-test.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  buttons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the test browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 wrangler@4.177.0
+          npx playwright install --with-deps chromium
+      - name: Try every button
+        run: node scripts/test_site.js

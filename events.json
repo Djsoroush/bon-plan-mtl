@@ -351,8 +351,8 @@
     "fr": "Jusqu’au 30 déc. · tous les jours 14 h · 26 déc. aussi 19 h 30"
    },
    "price": {
-    "en": "$79–194 · ages 18–34: 30% off · limited seats Dec 28",
-    "fr": "79–194 $ · 18–34 ans : 30 % de rabais · places limitées 28 déc."
+    "en": "$79–194 · limited seats Dec 28",
+    "fr": "79–194 $ · places limitées 28 déc."
    },
    "tag": "popular",
    "lang": null,
@@ -599,7 +599,13 @@
    "url": "https://operademontreal.com/en/programs/der-rosenkavalier",
    "added": "2026-12-01",
    "image": null,
-   "min": 34
+   "min": 34,
+   "rates": {
+    "young": {
+     "en": "$34 (limited seats)",
+     "fr": "34 $ (places limitées)"
+    }
+   }
   },
   {
    "id": "pellerin",
@@ -667,7 +673,13 @@
    "url": "https://grandsballets.com/en/performances/detail/cinderella/",
    "added": "2026-12-01",
    "image": null,
-   "min": null
+   "min": null,
+   "rates": {
+    "young": {
+     "en": "30% off (with the $15 Je me pointe! membership)",
+     "fr": "30 % de rabais (avec l’abonnement Je me pointe! à 15 $)"
+    }
+   }
   },
   {
    "id": "concordia-57",
@@ -730,7 +742,13 @@
    "url": "https://grandsballets.com/en/performances/detail/lady-chatterley",
    "added": "2026-12-01",
    "image": null,
-   "min": 69.3
+   "min": 69.3,
+   "rates": {
+    "young": {
+     "en": "30% off (with the $15 Je me pointe! membership)",
+     "fr": "30 % de rabais (avec l’abonnement Je me pointe! à 15 $)"
+    }
+   }
   },
   {
    "id": "rigoletto",
@@ -760,7 +778,13 @@
    "url": "https://www.placedesarts.com/en/event/rigoletto-giuseppe-verdi",
    "added": "2026-12-01",
    "image": null,
-   "min": 34
+   "min": 34,
+   "rates": {
+    "young": {
+     "en": "$34 (limited seats)",
+     "fr": "34 $ (places limitées)"
+    }
+   }
   },
   {
    "id": "alice",
@@ -790,7 +814,13 @@
    "url": "https://grandsballets.com/en/performances/detail/alice-in-wonderland/",
    "added": "2026-12-01",
    "image": null,
-   "min": 69.3
+   "min": 69.3,
+   "rates": {
+    "young": {
+     "en": "30% off (with the $15 Je me pointe! membership)",
+     "fr": "30 % de rabais (avec l’abonnement Je me pointe! à 15 $)"
+    }
+   }
   },
   {
    "id": "holly-cole",
@@ -1300,7 +1330,13 @@
    "lang": null,
    "url": "https://www.placedesarts.com/en/event/o-christmas-tea-a-british-comedy",
    "added": "2026-12-06",
-   "image": null
+   "image": null,
+   "rates": {
+    "student": {
+     "en": "Student rate available",
+     "fr": "Tarif étudiant offert"
+    }
+   }
   },
   {
    "id": "mononc-serge",
@@ -1359,8 +1395,8 @@
     "fr": "5 au 31 déc. · 14 h ou 19 h 30"
    },
    "price": {
-    "en": "From $72.59 · 17 & under $25 · 18–34: 15% off · up to 20% off with promo code SOLDESPDA2026 (selected seats, until Dec 31)",
-    "fr": "À partir de 72,59 $ · 17 ans et moins 25 $ · 18–34 ans : 15 % de rabais · jusqu’à 20 % de rabais avec le code promo SOLDESPDA2026 (places sélectionnées, jusqu’au 31 déc.)"
+    "en": "From $72.59 · 17 & under $25 · up to 20% off with promo code SOLDESPDA2026 (selected seats, until Dec 31)",
+    "fr": "À partir de 72,59 $ · 17 ans et moins 25 $ · jusqu’à 20 % de rabais avec le code promo SOLDESPDA2026 (places sélectionnées, jusqu’au 31 déc.)"
    },
    "min": 25,
    "tag": "promo",
@@ -1539,7 +1575,13 @@
    "url": "https://operademontreal.com/en/programs/atys-dawe-jasmin",
    "added": "2026-12-07",
    "image": null,
-   "min": 35
+   "min": 35,
+   "rates": {
+    "young": {
+     "en": "$34 (limited seats)",
+     "fr": "34 $ (places limitées)"
+    }
+   }
   },
   {
    "id": "janette",
@@ -1602,7 +1644,13 @@
    "image": null,
    "times": [
     "14:30"
-   ]
+   ],
+   "rates": {
+    "young": {
+     "en": "$30 (35 and under, limited seats)",
+     "fr": "30 $ (35 ans et moins, places limitées)"
+    }
+   }
   },
   {
    "id": "osm-metropolis",
@@ -1635,7 +1683,13 @@
    "image": null,
    "times": [
     "19:30"
-   ]
+   ],
+   "rates": {
+    "young": {
+     "en": "$30 (35 and under, limited seats)",
+     "fr": "30 $ (35 ans et moins, places limitées)"
+    }
+   }
   },
   {
    "id": "osm-essentials-express",
@@ -1668,7 +1722,13 @@
    "image": null,
    "times": [
     "19:30"
-   ]
+   ],
+   "rates": {
+    "young": {
+     "en": "$30 (35 and under, limited seats)",
+     "fr": "30 $ (35 ans et moins, places limitées)"
+    }
+   }
   },
   {
    "id": "osm-cirque",
@@ -4186,7 +4246,13 @@
    "lang": null,
    "url": "https://www.montrealenlumiere.com/fr/programmation/danza-contemporanea-de-cuba-e009589",
    "added": "2026-12-12",
-   "image": null
+   "image": null,
+   "rates": {
+    "young": {
+     "en": "30% off (34 and under)",
+     "fr": "30 % de rabais (34 ans et moins)"
+    }
+   }
   },
   {
    "id": "enlumiere27-kohlstedt",
@@ -4486,7 +4552,13 @@
    "lang": null,
    "url": "https://www.dansedanse.ca/en/shows/wayne-mcgregor-deepstaria",
    "added": "2026-12-15",
-   "image": null
+   "image": null,
+   "rates": {
+    "young": {
+     "en": "30% off (34 and under)",
+     "fr": "30 % de rabais (34 ans et moins)"
+    }
+   }
   },
   {
    "id": "gauthier-fireworks",
@@ -4516,7 +4588,13 @@
    "lang": null,
    "url": "https://www.dansedanse.ca/en/shows/gauthier-dance-fireworks",
    "added": "2026-12-15",
-   "image": null
+   "image": null,
+   "rates": {
+    "young": {
+     "en": "30% off (34 and under)",
+     "fr": "30 % de rabais (34 ans et moins)"
+    }
+   }
   },
   {
    "id": "osm-renee-fleming",
@@ -4549,7 +4627,13 @@
    "lang": null,
    "url": "https://osm.ca/en/concert/renee-fleming-voice-of-nature/",
    "added": "2026-12-16",
-   "image": null
+   "image": null,
+   "rates": {
+    "young": {
+     "en": "$30 (35 and under, limited seats)",
+     "fr": "30 $ (35 ans et moins, places limitées)"
+    }
+   }
   },
   {
    "id": "yama-laurent",
@@ -4778,7 +4862,13 @@
    "image": null,
    "times": [
     "20:00"
-   ]
+   ],
+   "rates": {
+    "student": {
+     "en": "Student rate available",
+     "fr": "Tarif étudiant offert"
+    }
+   }
   },
   {
    "id": "dragon2-concert",
@@ -5233,7 +5323,13 @@
     "2027-01-03",
     "2027-01-09",
     "2027-01-10"
-   ]
+   ],
+   "rates": {
+    "student": {
+     "en": "$18.40 (+ taxes and fees)",
+     "fr": "18,40 $ (+ taxes et frais)"
+    }
+   }
   },
   {
    "id": "charlebois-scope2",
@@ -5469,7 +5565,9 @@
    "note": {
     "en": "Selected seats",
     "fr": "Places sélectionnées"
-   }
+   },
+   "id": "harvest",
+   "remind": "09-20"
   },
   {
    "when": {
@@ -5483,7 +5581,9 @@
    "note": {
     "en": "Up to 50% off",
     "fr": "Jusqu’à 50 % de rabais"
-   }
+   },
+   "id": "black-friday",
+   "remind": "11-20"
   },
   {
    "when": {
@@ -5497,7 +5597,9 @@
    "note": {
     "en": "Offers up to 50% off",
     "fr": "Offres jusqu’à 50 % de rabais"
-   }
+   },
+   "id": "mothers-day",
+   "remind": "05-01"
   },
   {
    "when": {
@@ -5511,7 +5613,9 @@
    "note": {
     "en": "Presales for newsletter subscribers",
     "fr": "Préventes pour les abonnés"
-   }
+   },
+   "id": "season-launch",
+   "remind": "04-01"
   },
   {
    "when": {
@@ -5525,7 +5629,10 @@
    "note": {
     "en": "Up to 50% off at Place des Arts",
     "fr": "Jusqu’à 50 % de rabais à la Place des Arts"
-   }
+   },
+   "id": "boxing-day",
+   "remind": "12-26",
+   "last": "12-31"
   }
  ],
  "venues": {

@@ -86,7 +86,10 @@ async function start() {
       await test('♡, My plan and Share my plan', async () => {
         await fresh(); const hearts = name === 'phone' ? '.card .psave' : '.card .save';
         await page.locator(hearts).nth(0).click(); await page.locator(hearts).nth(1).click();
-        await press('[data-fid="chip-saved"]'); need(await shown() === 2, 'My plan does not show the 2 saved events');
+        await page.fill('#q', 'opera'); await page.mouse.wheel(0, 400); await sleep(300); // a search must not hide saved events
+        const mine = name === 'phone' ? '#planFab' : '#planTop'; const box = await page.locator(mine).boundingBox(); need(box && box.height < 60 && box.width < 260, 'the My plan button looks wrong');
+        await press(mine); need(await shown() === 2, 'My plan does not show the 2 saved events');
+        await press(mine); need(await page.inputValue('#q') === 'opera', 'the search does not come back after My plan'); await press(mine);
         await press('#planbar .calb[aria-haspopup]'); need(await count('.smenu a[href^="/cal/plan"]') === 1, '"Add all to my calendar" does not open'); await page.keyboard.press('Escape');
         await press('[data-act="share-plan"]');
         const link = decodeURIComponent((await page.locator('.smenu a[href*="facebook"]').getAttribute('href')).split('u=')[1]);

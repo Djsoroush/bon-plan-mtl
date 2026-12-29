@@ -48,9 +48,13 @@ Nobody is watching when the updates run, so every change is checked for wrong da
 that have a price, missing French and deleted events. If the check finds a problem, Cloudflare refuses the new version and
 the last good one stays online. The checker has [its own tests](scripts/test_check_events.py).
 
+A [button test](scripts/test_site.js) also opens the site on a computer and a phone after every change that could break
+it, tries every main button, and names the one that is broken. It was added after “Add to calendar” had stopped working
+on 48 events without anyone noticing.
+
 ## What it looks like
 
-<p align="center"><img src="docs/screenshot-phone.png" alt="The site on a phone: home page, events list and an event page" width="100%"></p>
+<p align="center"><img src="docs/screenshot-phone.png" alt="The site on a phone: home page, See your price and My plan" width="100%"></p>
 <p align="center"><img src="docs/screenshot-calendar.png" alt="The calendar: a month of event posters, on a computer and on a phone" width="100%"></p>
 
 <details>
@@ -66,12 +70,15 @@ the last good one stays online. The checker has [its own tests](scripts/test_che
 **Filters, with a price slider and a venue list**
 <p align="center"><img src="docs/screenshot-filters.png" alt="The Price panel on a computer and the Venue list on a phone" width="100%"></p>
 
+**My price: the 18–34 or student price first, in green**
+<p align="center"><img src="docs/screenshot-price.png" alt="Event cards showing the $34 price for people aged 18 to 34" width="100%"></p>
+
 **Festivals, with every show by day**
 <p align="center"><img src="docs/screenshot-festivals.png" alt="The Jazz Fest page on a computer and a phone, and the Festivals section in French" width="100%"></p>
 <p align="center"><img src="docs/screenshot-calendar-festival.png" alt="The calendar in June 2027 with the Jazz Fest shows switched on" width="100%"></p>
 
-**My plan: saved events, ready for your calendar**
-<p align="center"><img src="docs/screenshot-plan.png" alt="My plan with Add all to my calendar" width="100%"></p>
+**My plan: saved events, ready to share or to put in your calendar**
+<p align="center"><img src="docs/screenshot-plan.png" alt="My plan on a computer, and the shared plan a friend sees on a phone" width="100%"></p>
 
 **Night mode**
 <p align="center"><img src="docs/screenshot-night.png" alt="The site in night mode on a computer and a phone" width="100%"></p>
@@ -80,8 +87,9 @@ the last good one stays online. The checker has [its own tests](scripts/test_che
 <p align="center"><img src="docs/sharing.png" alt="Link previews for messaging apps and an Instagram story picture" width="100%"></p>
 </details>
 
-**Main features:** search, filters for price, date, deal and venue, “Near me”, a poster calendar, festival pages, a
-saved plan without an account, calendar export, and link previews with each event’s poster.
+**Main features:** search, filters for price, date, deal and venue, your own 18–34 or student price, “Near me”, a poster
+calendar, festival pages, a saved plan you can share without an account, calendar export, sale reminders, and link previews
+with each event’s poster.
 [See all the features](docs/FEATURES.md).
 
 ## How it works
@@ -121,7 +129,6 @@ less AI than creating a new picture every time.
 
 ## Ideas for next
 
-- A weekly message with the five best deals
 - French pages with their own addresses, so French searches can find them
 - Splitting `index.html` into smaller files
 

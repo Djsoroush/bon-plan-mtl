@@ -1,1 +1,37 @@
-[]
+[
+ {
+  "id": "daft-punk-symphonic",
+  "title": "One More Time: Symphonic Tribute to Daft Punk",
+  "category": "music",
+  "scene": "rock",
+  "reason": "shares the \"rock\" scene with wolf-parade"
+ },
+ {
+  "id": "mehdi-bousaidan",
+  "title": "Mehdi Bousaidan: Le garçon et la fenêtre",
+  "category": "shows",
+  "scene": "theatre",
+  "reason": "shares the \"theatre\" scene with janette"
+ },
+ {
+  "id": "osm-nordic-journey",
+  "title": "Nordic Journey with Osmo Vänskä · OSM",
+  "category": "music",
+  "scene": "orchestra",
+  "reason": "shares the \"orchestra\" scene with osm-essentials-express"
+ },
+ {
+  "id": "twilight-new-moon-concert",
+  "title": "The Twilight Saga: New Moon in Concert",
+  "category": "music",
+  "scene": "filmconcert",
+  "reason": "shares the \"filmconcert\" scene with lotr"
+ },
+ {
+  "id": "udem-57",
+  "title": "5 à 7 with Université de Montréal",
+  "category": "free",
+  "scene": "jazz57",
+  "reason": "shares the \"jazz57\" scene with concordia-57"
+ }
+]

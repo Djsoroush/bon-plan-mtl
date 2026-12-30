@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "festivals": [
   {
    "id": "jazzfest-2027",
@@ -347,12 +347,12 @@
    ],
    "recurring": null,
    "when": {
-    "en": "Until Dec 30 · daily 2 p.m. · Dec 26 also 7:30 p.m.",
-    "fr": "Jusqu’au 30 déc. · tous les jours 14 h · 26 déc. aussi 19 h 30"
+    "en": "Last show: Wed, Dec 30 · 2 p.m.",
+    "fr": "Dernière : mer. 30 déc. · 14 h"
    },
    "price": {
-    "en": "$79–194 · limited seats Dec 28",
-    "fr": "79–194 $ · places limitées 28 déc."
+    "en": "$79–175 · last chance",
+    "fr": "79–175 $ · dernière chance"
    },
    "tag": "popular",
    "lang": null,
@@ -631,12 +631,12 @@
    ],
    "recurring": null,
    "when": {
-    "en": "Feb 12–14 and May 7–9 · 10 shows",
-    "fr": "12–14 févr. et 7–9 mai · 10 spectacles"
+    "en": "Feb 12 and May 7–9 · limited seats (Feb 13–14 sold out)",
+    "fr": "12 févr. et 7–9 mai · places limitées (13–14 févr. complet)"
    },
    "price": {
-    "en": "$73.74–85.23",
-    "fr": "73,74–85,23 $"
+    "en": "$73.74–85.23 · limited seats",
+    "fr": "73,74–85,23 $ · places limitées"
    },
    "tag": "unique",
    "lang": "fr",
@@ -4511,11 +4511,11 @@
     "fr": "Ven. 1er janv. · 14 h 30"
    },
    "price": {
-    "en": "$101.99–124.99 · limited seats · up to 20% off with promo code SOLDESPDA2026 (selected seats, until Dec 31)",
-    "fr": "101,99–124,99 $ · places limitées · jusqu’à 20 % de rabais avec le code promo SOLDESPDA2026 (places sélectionnées, jusqu’au 31 déc.)"
+    "en": "Sold out · returned seats may appear",
+    "fr": "Complet · des places peuvent se libérer"
    },
    "min": 101.99,
-   "tag": "onenight",
+   "tag": "soldout",
    "lang": null,
    "url": "https://www.placedesarts.com/en/event/salute-vienna-new-years-concert-0",
    "added": "2026-12-15",
@@ -4941,8 +4941,8 @@
    "id": "pineault-nouveau",
    "category": "shows",
    "title": {
-    "en": "Guillaume Pineault: new show",
-    "fr": "Guillaume Pineault : nouveau spectacle"
+    "en": "Guillaume Pineault: Pleurer dans mon char",
+    "fr": "Guillaume Pineault : Pleurer dans mon char"
    },
    "desc": {
     "en": "Stand-up comedy in French, 1h30 with no intermission",
@@ -4950,24 +4950,28 @@
    },
    "where": "Monument-National",
    "start": "2027-01-26",
-   "end": "2027-01-26",
+   "end": "2027-03-06",
    "recurring": null,
    "when": {
-    "en": "Tue, Jan 26 · 8 p.m.",
-    "fr": "Mar. 26 janv. · 20 h"
+    "en": "Tue, Jan 26 (limited seats) and Sat, Mar 6 (new date) · 8 p.m.",
+    "fr": "Mar. 26 janv. (places limitées) et sam. 6 mars (supplémentaire) · 20 h"
    },
    "price": {
     "en": "$44.50 (taxes and fees included)",
     "fr": "44,50 $ (taxes et frais inclus)"
    },
    "min": 44.5,
-   "tag": "onenight",
+   "tag": "selling",
    "lang": "fr",
    "url": "https://www.placedesarts.com/en/event/guillaume-pineault-nouveau-spectacle",
    "added": "2026-12-23",
    "image": null,
    "times": [
     "20:00"
+   ],
+   "dates": [
+    "2027-01-26",
+    "2027-03-06"
    ]
   },
   {
@@ -5435,6 +5439,177 @@
     "2027-01-23",
     "2027-01-30",
     "2027-02-06"
+   ]
+  },
+  {
+   "id": "mehdi-bousaidan",
+   "category": "shows",
+   "title": {
+    "en": "Mehdi Bousaidan: Le garçon et la fenêtre",
+    "fr": "Mehdi Bousaidan : Le garçon et la fenêtre"
+   },
+   "desc": {
+    "en": "Stand-up comedy in French about childhood, marriage and family, 1h30",
+    "fr": "Humour en français sur l’enfance, le mariage et la famille, 1 h 30"
+   },
+   "where": "Théâtre Maisonneuve",
+   "start": "2027-01-08",
+   "end": "2027-01-08",
+   "recurring": null,
+   "when": {
+    "en": "Fri, Jan 8 · 8 p.m.",
+    "fr": "Ven. 8 janv. · 20 h"
+   },
+   "price": {
+    "en": "$40.99–44.14 · up to 40% off with promo code SOLDESPDA2026 (selected seats, until Dec 31)",
+    "fr": "40,99–44,14 $ · jusqu’à 40 % de rabais avec le code promo SOLDESPDA2026 (places sélectionnées, jusqu’au 31 déc.)"
+   },
+   "min": 40.99,
+   "tag": "promo",
+   "lang": "fr",
+   "url": "https://www.placedesarts.com/en/event/mehdi-bousaidan",
+   "added": "2026-12-30",
+   "image": null,
+   "times": [
+    "20:00"
+   ]
+  },
+  {
+   "id": "osm-nordic-journey",
+   "category": "music",
+   "title": {
+    "en": "Nordic Journey with Osmo Vänskä · OSM",
+    "fr": "Voyage nordique avec Osmo Vänskä · OSM"
+   },
+   "desc": {
+    "en": "Pianist Garrick Ohlsson plays Brahms, then Nielsen’s Symphony No. 5",
+    "fr": "Le pianiste Garrick Ohlsson joue Brahms, suivi de la Symphonie no 5 de Nielsen"
+   },
+   "where": "Maison symphonique",
+   "start": "2027-02-03",
+   "end": "2027-02-04",
+   "recurring": null,
+   "when": {
+    "en": "Feb 3–4 · 7:30 p.m.",
+    "fr": "3 et 4 févr. · 19 h 30"
+   },
+   "price": {
+    "en": "Mystery seats $28–30 (promo code MYST)",
+    "fr": "Places mystère 28–30 $ (code promo MYST)"
+   },
+   "min": 28,
+   "tag": "promo",
+   "lang": null,
+   "url": "https://osm.ca/en/concert/nordic-journey-with-osmo-vanska/",
+   "added": "2026-12-30",
+   "image": null,
+   "times": [
+    "19:30"
+   ],
+   "rates": {
+    "young": {
+     "en": "$30 (35 and under, limited seats)",
+     "fr": "30 $ (35 ans et moins, places limitées)"
+    }
+   }
+  },
+  {
+   "id": "udem-57",
+   "category": "free",
+   "title": {
+    "en": "5 à 7 with Université de Montréal",
+    "fr": "5 à 7 avec l’Université de Montréal"
+   },
+   "desc": {
+    "en": "Free after-work concerts by emerging musicians from the UdeM Faculty of Music",
+    "fr": "Concerts gratuits après le travail par la relève de la Faculté de musique de l’UdeM"
+   },
+   "where": "Place des Arts, Salon urbain",
+   "start": "2027-02-04",
+   "end": "2027-02-06",
+   "recurring": null,
+   "when": {
+    "en": "Feb 4–6 · 5:30 p.m. – 7:30 p.m.",
+    "fr": "4 au 6 févr. · 17 h 30 à 19 h 30"
+   },
+   "price": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "min": 0,
+   "tag": "free",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/5-7-musicaux-with-udm",
+   "added": "2026-12-30",
+   "image": null,
+   "times": [
+    "17:30"
+   ]
+  },
+  {
+   "id": "twilight-new-moon-concert",
+   "category": "music",
+   "title": {
+    "en": "The Twilight Saga: New Moon in Concert",
+    "fr": "The Twilight Saga: New Moon en concert"
+   },
+   "desc": {
+    "en": "The vampire film on a big screen with a live 12-piece ensemble (in English, French subtitles)",
+    "fr": "Le film de vampires sur grand écran avec 12 musiciens en direct (en anglais, sous-titres français)"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-02-11",
+   "end": "2027-02-11",
+   "recurring": null,
+   "when": {
+    "en": "Thu, Feb 11 · 7:30 p.m.",
+    "fr": "Jeu. 11 févr. · 19 h 30"
+   },
+   "price": {
+    "en": "$69.99–109.99 · up to 30% off with promo code SOLDESPDA2026 (selected seats, until Dec 31)",
+    "fr": "69,99–109,99 $ · jusqu’à 30 % de rabais avec le code promo SOLDESPDA2026 (places sélectionnées, jusqu’au 31 déc.)"
+   },
+   "min": 69.99,
+   "tag": "promo",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/twilight-saga-new-moon-in-concert",
+   "added": "2026-12-30",
+   "image": null,
+   "times": [
+    "19:30"
+   ]
+  },
+  {
+   "id": "daft-punk-symphonic",
+   "category": "music",
+   "title": {
+    "en": "One More Time: Symphonic Tribute to Daft Punk",
+    "fr": "One More Time : hommage électro-symphonique à Daft Punk"
+   },
+   "desc": {
+    "en": "Daft Punk hits by the Orchestre FILMharmonique, with electronic sounds and lights",
+    "fr": "Les succès de Daft Punk par l’Orchestre FILMharmonique, avec sons électroniques et éclairages"
+   },
+   "where": "Salle Wilfrid-Pelletier",
+   "start": "2027-03-24",
+   "end": "2027-03-24",
+   "recurring": null,
+   "when": {
+    "en": "Wed, Mar 24 · 7 p.m.",
+    "fr": "Mer. 24 mars · 19 h"
+   },
+   "price": {
+    "en": "$74.99–134.99 · up to 30% off with promo code SOLDESPDA2026 (selected seats, until Dec 31)",
+    "fr": "74,99–134,99 $ · jusqu’à 30 % de rabais avec le code promo SOLDESPDA2026 (places sélectionnées, jusqu’au 31 déc.)"
+   },
+   "min": 74.99,
+   "tag": "promo",
+   "lang": null,
+   "url": "https://www.placedesarts.com/en/event/one-more-time-symphonic-tribute-daft-punk",
+   "added": "2026-12-30",
+   "image": null,
+   "times": [
+    "19:00"
    ]
   }
  ],

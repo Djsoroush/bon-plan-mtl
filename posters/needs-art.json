@@ -1,1 +1,37 @@
-[]
+[
+ {
+  "id": "chiharu-shiota-mmfa",
+  "title": "Chiharu Shiota: The Soul Trembles",
+  "category": "shows",
+  "scene": "shows",
+  "reason": "no matching scene"
+ },
+ {
+  "id": "domesicle-winter-2027",
+  "title": "Dômesicle Winter 2027 at the SAT",
+  "category": "nights",
+  "scene": "dance",
+  "reason": "shares the \"dance\" scene with alvin-ailey"
+ },
+ {
+  "id": "mardis-tranquille",
+  "title": "Les Mardis Tranquille: literary talks",
+  "category": "free",
+  "scene": "free",
+  "reason": "no matching scene"
+ },
+ {
+  "id": "nuits-afrique-57",
+  "title": "5 à 7 with Nuits d’Afrique",
+  "category": "free",
+  "scene": "jazz57",
+  "reason": "shares the \"jazz57\" scene with concordia-57"
+ },
+ {
+  "id": "traviata-concert",
+  "title": "Verdi: La Traviata in Concert",
+  "category": "shows",
+  "scene": "filmconcert",
+  "reason": "shares the \"filmconcert\" scene with lotr"
+ }
+]
